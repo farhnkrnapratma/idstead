@@ -68,18 +68,12 @@ test('nav menu opens its groups and follows an item', async () => {
 }, 60000);
 
 test('pill input adds items on comma and enter and respects limits', async () => {
-    const value = ['alpha'];
     mounted.push(
         mount(PillInput, {
             target: document.body,
             props: {
                 id: 'tags',
-                get value() {
-                    return value;
-                },
-                set value(next: string[]) {
-                    value.splice(0, value.length, ...next);
-                },
+                value: ['alpha'],
                 itemLabel: 'Tag',
                 maxItems: 3,
                 maxItemLength: 8,
@@ -88,25 +82,27 @@ test('pill input adds items on comma and enter and respects limits', async () =>
         })
     );
     await settle();
-    const input = document.querySelector<HTMLInputElement>('input#tags, input');
-    if (input) {
-        for (const text of ['beta', 'gamma', 'delta-that-is-long']) {
-            input.value = text;
-            input.dispatchEvent(new Event('input', { bubbles: true }));
-            input.dispatchEvent(
-                new KeyboardEvent('keydown', { key: ',', bubbles: true, cancelable: true })
-            );
-            flushSync();
-        }
-        input.value = 'x';
+    const input = document.querySelector<HTMLInputElement>('input#tags');
+    if (!input) throw new Error('No tags input');
+    for (const text of ['delta-that-is-long', 'beta', 'gamma']) {
+        input.value = text;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
         input.dispatchEvent(
-            new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })
+            new KeyboardEvent('keydown', { key: ',', bubbles: true, cancelable: true })
         );
-        input.dispatchEvent(new Event('blur', { bubbles: true }));
         flushSync();
-        await settle();
     }
-    expect(value.length).toBeGreaterThan(0);
+    input.value = 'x';
+    input.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })
+    );
+    input.dispatchEvent(new Event('blur', { bubbles: true }));
+    flushSync();
+    await settle();
+    const pills = [...document.querySelectorAll('[role="group"]')].map(pill =>
+        pill.getAttribute('aria-label')
+    );
+    expect(pills).toEqual(['Tag: alpha', 'Tag: delta-th', 'Tag: beta']);
 }, 60000);
 
 test('shortcut catalog lists the keyboard shortcuts when opened', async () => {
@@ -118,7 +114,14 @@ test('shortcut catalog lists the keyboard shortcuts when opened', async () => {
         })
     );
     await settle();
-    expect(document.body.textContent).toBeDefined();
+    const dialog = (document.querySelector('[role="dialog"]')?.textContent ?? '').replace(
+        /\s+/g,
+        ' '
+    );
+    expect(dialog).toContain('Keyboard shortcuts');
+    expect(dialog).toContain('Scroll to top');
+    expect(dialog).toContain('Go to AI disclosure');
+    expect(dialog).not.toContain('/keyboard');
 }, 60000);
 
 test('tooltip opens on hover and on click when enabled', async () => {
@@ -134,13 +137,9 @@ test('tooltip opens on hover and on click when enabled', async () => {
         })
     );
     await settle();
-    const trigger = document.querySelector<HTMLElement>(
-        'button, [data-tooltip-trigger], span, div'
-    );
-    trigger?.dispatchEvent(new Event('pointerenter', { bubbles: true }));
+    const trigger = document.querySelector<HTMLElement>('[role="presentation"]');
     trigger?.click();
     flushSync();
-    await new Promise(resolve => setTimeout(resolve, 20));
     await settle();
-    expect(document.body.textContent).toBeDefined();
+    expect(document.querySelector('[role="tooltip"]')?.textContent?.trim()).toBe('Help text');
 }, 60000);

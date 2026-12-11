@@ -10,6 +10,8 @@ path = [
     "**/*.json",
     "**/*.jsonc",
     "bun.lock",
+    "flake.lock",
+    ".gitflow",
     "run.toml",
     "apps/web/_headers",
     "apps/*/src/app.html",

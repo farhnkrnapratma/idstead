@@ -2,11 +2,16 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { afterEach, expect, test } from 'bun:test';
+import { afterEach, expect, mock, test } from 'bun:test';
 import { flushSync, mount, tick, unmount } from 'svelte';
 import { page } from '$app/state';
 import { lenient } from '../tests/lenient.ts';
 import { exercise } from './support/exercise.ts';
+
+mock.module('$app/env/public', () => ({
+    PUBLIC_API_BASE_URL: 'https://api.example.com',
+    PUBLIC_SITE_URL: 'https://example.com'
+}));
 
 const root = new URL('../', import.meta.url).pathname;
 const files = [...new Bun.Glob('{apps,packages}/**/src/**/*.svelte').scanSync({ cwd: root })]
@@ -60,7 +65,8 @@ for (const file of files) {
     test(`smoke ${file}`, async () => {
         const module = (await import(root + file)) as { default: never };
         const outcomes: boolean[] = [];
-        for (const props of [{}, lenient(), { data: lenient() }] as Record<string, unknown>[]) {
+        const inputs = [{}, lenient(), { data: lenient() }, lenient(2), { data: lenient(2) }];
+        for (const props of inputs as Record<string, unknown>[]) {
             (page as { data: unknown }).data = props.data ?? lenient();
             try {
                 const instance = mount(module.default, { target: document.body, props });
@@ -72,7 +78,7 @@ for (const file of files) {
                 outcomes.push(false);
             }
         }
-        expect(outcomes).toHaveLength(3);
+        expect(outcomes).toContain(true);
     }, 60_000);
 }
 
@@ -113,11 +119,13 @@ for (const file of files) {
             const module = (await import(root + file)) as { default: never };
             const variants = routed ? [{ data: lenient(2) }] : [lenient(2), { data: lenient(2) }];
             (page as unknown as { url: URL }).url = new URL('https://dom.test/' + search);
+            let rendered = 0;
             for (const props of variants as Record<string, unknown>[]) {
                 (page as { data: unknown }).data = props.data ?? lenient(2);
                 try {
                     const instance = mount(module.default, { target: document.body, props });
                     mounted.push(instance);
+                    rendered++;
                     flushSync();
                     for (let round = 0; round < 2; round++) {
                         await tick().catch(() => {});
@@ -133,16 +141,16 @@ for (const file of files) {
                 document.body.innerHTML = '';
             }
             (page as unknown as { url: URL }).url = new URL('https://dom.test/');
+            expect(rendered).toBeGreaterThan(0);
         }, 120_000);
     }
 }
 
 function declaredProps(source: string): string[] {
-    const end = source.indexOf('= $props()');
-    if (end < 0) return [];
-    const start = source.lastIndexOf('let {', end);
-    if (start < 0) return [];
-    const body = source.slice(start + 5, source.lastIndexOf('}', end));
+    const call = source.search(/=\s*\$props\(\)/);
+    if (call < 0) return [];
+    const head = source.slice(0, call).match(/(?:let|const)\s*\{(?![\s\S]*(?:let|const)\s)/);
+    if (!head?.index) return [];
     const names: string[] = [];
     let depth = 0;
     let token = '';
@@ -151,9 +159,12 @@ function declaredProps(source: string): string[] {
         if (match) names.push(match[1]);
         token = '';
     };
-    for (const char of body) {
-        if ('{[(<'.includes(char)) depth++;
-        else if ('}])>'.includes(char)) depth--;
+    for (const char of source.slice(head.index + head[0].length, call)) {
+        if ('{[('.includes(char)) depth++;
+        else if ('}])'.includes(char)) {
+            if (depth === 0) break;
+            depth--;
+        }
         if (char === ',' && depth === 0) flush();
         else token += char;
     }
@@ -173,7 +184,8 @@ const variants = (): unknown[] => [
     {},
     () => {},
     null,
-    undefined
+    undefined,
+    lenient(2)
 ];
 
 const asyncCrashes = new Set([
@@ -196,35 +208,34 @@ for (const file of files) {
         const names = declaredProps(source);
         const module = (await import(root + file)) as { default: never };
         let mountedCount = 0;
-        for (const name of names) {
-            for (const value of variants()) {
-                const props = { ...(lenient() as object), [name]: value } as Record<
-                    string,
-                    unknown
-                >;
+        const cases =
+            names.length > 0
+                ? names.flatMap(name => variants().map(value => ({ [name]: value })))
+                : [{}];
+        for (const override of cases) {
+            const props = { ...(lenient() as object), ...override } as Record<string, unknown>;
+            try {
+                const instance = mount(module.default, {
+                    target: document.body,
+                    props: new Proxy(props, {
+                        get: (target, key) =>
+                            key in target ? target[key as string] : (lenient(0, 0, key) as never)
+                    })
+                });
+                mounted.push(instance);
+                flushSync();
+                exercise(1);
+                await tick().catch(() => {});
+                await new Promise(resolve => setTimeout(resolve, 0));
+                mountedCount++;
+            } catch {}
+            for (const instance of mounted.splice(0)) {
                 try {
-                    const instance = mount(module.default, {
-                        target: document.body,
-                        props: new Proxy(props, {
-                            get: (target, key) =>
-                                key in target ? target[key as string] : (lenient() as never)
-                        })
-                    });
-                    mounted.push(instance);
-                    flushSync();
-                    exercise(1);
-                    await tick().catch(() => {});
-                    await new Promise(resolve => setTimeout(resolve, 0));
-                    mountedCount++;
+                    void unmount(instance);
                 } catch {}
-                for (const instance of mounted.splice(0)) {
-                    try {
-                        void unmount(instance);
-                    } catch {}
-                }
-                document.body.innerHTML = '';
             }
+            document.body.innerHTML = '';
         }
-        expect(mountedCount).toBeGreaterThanOrEqual(0);
+        expect(mountedCount).toBeGreaterThan(0);
     }, 120_000);
 }

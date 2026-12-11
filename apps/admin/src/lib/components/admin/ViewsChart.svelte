@@ -128,21 +128,21 @@ SPDX-License-Identifier: AGPL-3.0-only
                         <ChartColumnBig class="size-3.5" />
                     </Chip>
                 </div>
-                {#if range && onRangeChange}
-                    <div
-                        class="flex items-center gap-1.5"
-                        role="group"
-                        aria-label="Views range">
-                        {#each Object.entries(VIEWS_RANGES) as [id, config] (id)}
-                            <Chip
-                                size="sm"
-                                active={range === id}
-                                onclick={() => onRangeChange?.(id as ViewsRange)}>
-                                {config.label}
-                            </Chip>
-                        {/each}
-                    </div>
-                {/if}
+            {/if}
+            {#if range && onRangeChange}
+                <div
+                    class="flex items-center gap-1.5"
+                    role="group"
+                    aria-label="Views range">
+                    {#each Object.entries(VIEWS_RANGES) as [id, config] (id)}
+                        <Chip
+                            size="sm"
+                            active={range === id}
+                            onclick={() => onRangeChange?.(id as ViewsRange)}>
+                            {config.label}
+                        </Chip>
+                    {/each}
+                </div>
             {/if}
         </div>
     </div>
