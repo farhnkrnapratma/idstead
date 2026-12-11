@@ -7,6 +7,8 @@ bun run typecheck                  # svelte-check (web, admin), tsc (api, jobs, 
 bun run lint                       # biome lint: recommended rules, import boundaries and deprecated imports
 ```
 
+Type checking runs on TypeScript 7.1. `@typescript/native` is `typescript@7`, and its `tsc` is the command every workspace runs. `svelte-check` runs with `--tsgo-experimental-api`, which uses TypeScript 7 for checking and still loads the TypeScript 6 API from the `typescript` package (`@typescript/typescript6`), so both packages stay installed.
+
 CircleCI runs them on every push; run the first three locally before pushing. Biome's `noDeprecatedImports` fails on any import marked `@deprecated`. The codebase uses no deprecated APIs, icons or packages; when a transitive dependency pulls in a deprecated release, pin it with `overrides` in the root `package.json`. Tests live in `tests/` at the repository root and import from `packages/lib/src` and `apps/*/src`.
 
 ## Live API suite

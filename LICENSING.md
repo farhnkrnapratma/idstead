@@ -6,7 +6,7 @@ Idstead keeps software, site content and brand under separate terms. A license f
 | --- | --- | --- |
 | Idstead source code | everything not listed below | [AGPL-3.0-only](LICENSE) |
 | MDRS engine, DOM and editor | `packages/mdrs/**` | [MIT](packages/mdrs/LICENSE-MIT) OR [Apache-2.0](packages/mdrs/LICENSE-APACHE), at your option |
-| Martian Mono and Paper Mono fonts | `packages/ui/src/fonts/*.woff2` | [OFL-1.1](packages/ui/src/fonts/MartianMono-OFL.txt) |
+| Martian Mono font | `packages/ui/src/fonts/*.woff2` | [OFL-1.1](packages/ui/src/fonts/MartianMono-OFL.txt) |
 | EFF short wordlist | `packages/lib/src/data/password-words.json` | [CC-BY-4.0](packages/lib/src/data/password-words.LICENSE.md) |
 | Name, wordmark and logos | `brand/**` and every use of the Idstead name | All Rights Reserved; see [TRADEMARKS.md](TRADEMARKS.md) |
 
