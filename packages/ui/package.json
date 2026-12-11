@@ -21,14 +21,15 @@
     "sideEffects": ["**/*.css"],
     "dependencies": {
         "@blobatar/svelte": "^2.7.0",
-        "@fontsource-variable/archivo": "^5.3.0",
-        "@fontsource-variable/lexend": "^5.3.0",
+        "@fontsource-variable/archivo": "^5.3.1",
+        "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+        "@fontsource-variable/lexend": "^5.3.1",
         "@idstead/domain": "workspace:*",
-        "@lucide/svelte": "^1.80.0",
+        "@lucide/svelte": "^1.90.0",
         "bootstrap-icons": "^1.13.2"
     },
     "peerDependencies": {
-        "@sveltejs/kit": "^3.4.0",
-        "svelte": "^5.59.1"
+        "@sveltejs/kit": "^3.5.2",
+        "svelte": "^5.60.2"
     }
 }

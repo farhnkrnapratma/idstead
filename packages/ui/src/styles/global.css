@@ -5,19 +5,13 @@
  */
 
 @import 'tailwindcss';
+@import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+@import '@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css';
 @import '@fontsource-variable/lexend';
 @import '@fontsource-variable/archivo/wdth.css';
 @import './tokens.css';
 @source '../';
 @import 'bootstrap-icons/font/bootstrap-icons.css';
-
-@font-face {
-    font-family: 'Paper Mono';
-    src: url('../fonts/PaperMono-VF.woff2') format('woff2');
-    font-weight: 100 800;
-    font-style: normal;
-    font-display: swap;
-}
 
 @font-face {
     font-family: 'Martian Mono';
@@ -1125,11 +1119,6 @@
 @layer base {
     .font-sans {
         @apply font-sans;
-    }
-
-    html,
-    .font-sans {
-        font-feature-settings: 'ss01', 'ss02', 'ss03', 'ss04', 'cv01', 'zero';
     }
 
     code,

@@ -6,8 +6,8 @@
     "type": "module",
     "sideEffects": ["**/*.css"],
     "peerDependencies": {
-        "@sveltejs/kit": "^3.4.0",
-        "svelte": "^5.59.1"
+        "@sveltejs/kit": "^3.5.2",
+        "svelte": "^5.60.2"
     },
     "svelte": "./src/index.ts",
     "exports": {
@@ -22,15 +22,15 @@
     },
     "dependencies": {
         "@idstead/ui": "workspace:*",
-        "@lucide/svelte": "^1.80.0",
+        "@lucide/svelte": "^1.90.0",
         "@mdrs/core": "workspace:*",
-        "@mdrs/language-server": "^0.3.0",
+        "@mdrs/language-server": "^0.3.1",
         "d3-scale": "^4.0.3",
         "d3-shape": "^3.2.1",
         "highlight.js": "^11.12.0",
-        "js-yaml": "^5.5.0",
-        "layerchart": "^2.12.0",
-        "mermaid": "^12.3.0"
+        "js-yaml": "^5.6.0",
+        "layerchart": "^2.16.0",
+        "mermaid": "^12.4.1"
     },
     "devDependencies": {
         "@types/d3-scale": "^4.0.9",
