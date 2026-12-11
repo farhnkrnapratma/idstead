@@ -16,11 +16,12 @@
     },
     "dependencies": {
         "@idstead/lib": "workspace:*",
-        "@sentry/cloudflare": "11.17.0"
+        "@sentry/cloudflare": "11.26.0"
     },
     "devDependencies": {
-        "@cloudflare/workers-types": "^5.20261125.1",
+        "@cloudflare/workers-types": "^5.20261209.1",
+        "@typescript/native": "npm:typescript@^7.1.1-rc",
         "typescript": "npm:@typescript/typescript6@^6.0.2",
-        "wrangler": "^4.168.0"
+        "wrangler": "^4.173.1"
     }
 }
