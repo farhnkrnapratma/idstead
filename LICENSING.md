@@ -8,7 +8,6 @@ Idstead keeps software, site content and brand under separate terms. A license f
 | MDRS engine, DOM and editor | `packages/mdrs/**` | [MIT](packages/mdrs/LICENSE-MIT) OR [Apache-2.0](packages/mdrs/LICENSE-APACHE), at your option |
 | Martian Mono and Paper Mono fonts | `packages/ui/src/fonts/*.woff2` | [OFL-1.1](packages/ui/src/fonts/MartianMono-OFL.txt) |
 | EFF short wordlist | `packages/lib/src/data/password-words.json` | [CC-BY-4.0](packages/lib/src/data/password-words.LICENSE.md) |
-| Third-party Claude Code skills | `.claude/skills/**`, `.agents/skills/**` | The license of each upstream project; see [Third-party skills](#third-party-skills) |
 | Name, wordmark and logos | `brand/**` and every use of the Idstead name | All Rights Reserved; see [TRADEMARKS.md](TRADEMARKS.md) |
 
 Every file carries an `SPDX-FileCopyrightText` and `SPDX-License-Identifier` header, or is covered by [`REUSE.toml`](REUSE.toml). The license texts are in [`LICENSES/`](LICENSES). Check compliance with:
@@ -46,14 +45,7 @@ The AGPL-3.0 grants no rights in the Idstead name, wordmark or logos (section 7(
 
 ## Third-party skills
 
-| Skills | Upstream | License |
-| --- | --- | --- |
-| `animate`, `animation-performance`, `animation-vocabulary`, `apple-design`, `break-ui`, `emil-design-eng`, `find-animation-opportunities`, `improve-animations`, `mobile-native`, `prototype`, `review-animations` | `emilkowalski/skill` | MIT |
-| `cloudflare`, `turnstile-spin`, `web-perf`, `workers-best-practices`, `wrangler` | `cloudflare/skills` | Apache-2.0 |
-| `security-audit` | `cloudflare/security-audit-skill` | MIT |
-| `fallow`, `fallow-setup` | fallow | MIT |
-| `task-observer` | see its `LICENSE.txt` | CC-BY-4.0 |
-| `find-docs`, `graphify`, `svelte-code-writer`, `svelte-core-bestpractices`, `web-design-guidelines` | see `skills-lock.json` and each skill's source | Upstream terms (`LicenseRef-Upstream`) |
+Third-party Claude Code skills are not part of this repository. Each one is installed locally from [`skills-lock.json`](skills-lock.json) with `bunx skills add <source> --skill <name> -a claude-code --copy` into a git-ignored `.claude/skills/<name>/` folder, and keeps the license of its upstream project. The skills tracked under `.claude/skills/` are Idstead's own and fall under AGPL-3.0-only.
 
 ## Contributions
 
