@@ -62,6 +62,7 @@ for (const [name, target] of [
     ['mdrsRoutes', 'tooling/mdrsRoutes.test.ts'],
     ['webManifestRoute', 'tooling/webManifestRoute.test.ts'],
     ['shortcutPlacement', 'tooling/shortcutPlacement.test.ts'],
+    ['shortcutStoreDisable', 'tooling/shortcutStoreDisable.test.ts'],
     ['activityLogHelpers', 'tooling/activityLogHelpers.test.ts'],
     ['postEffects', 'tooling/postEffects.test.ts'],
     ['codeBlockPrefsEdges', 'tooling/codeBlockPrefsEdges.test.ts'],

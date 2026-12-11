@@ -171,25 +171,36 @@ describe('MDRS expression operators', () => {
     }
 
     test('evaluates arithmetic, comparisons and equality', async () => {
-        for (const expression of [
-            '6 - 2',
-            '3 * 4',
-            '9 / 3',
-            '7 % 4',
-            '3 > 2',
-            '2 < 3',
-            '2 >= 2',
-            '2 <= 3',
-            '1 == 1',
-            '1 != 2',
-            '-5',
-            '!false',
-            '"a" + "b"',
-            '1 + 2',
-            'true || false',
-            'true && true'
-        ]) {
+        const cases: [string, string][] = [
+            ['6 - 2', '4'],
+            ['3 * 4', '12'],
+            ['9 / 3', '3'],
+            ['7 % 4', '3'],
+            ['3 > 2', 'true'],
+            ['2 < 3', 'true'],
+            ['2 >= 2', 'true'],
+            ['2 <= 3', 'true'],
+            ['1 == 1', 'true'],
+            ['1 != 2', 'true'],
+            ['-5', '-5'],
+            ['!false', 'true'],
+            ['"a" + "b"', 'ab'],
+            ['1 + 2', '3'],
+            ['true || false', 'true'],
+            ['true && true', 'true'],
+            ['2 > 3', 'false'],
+            ['false && true', 'false']
+        ];
+        for (const [expression, expected] of cases) {
             await resultOf(expression);
+            const rendered = await resolveDefines(
+                `:::define\nv: ${expression}\n:::\n\n\${v}`,
+                resolvers
+            );
+            expect({ expression, rendered: rendered.trim() }).toEqual({
+                expression,
+                rendered: expected
+            });
         }
     });
 });
