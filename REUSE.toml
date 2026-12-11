@@ -23,8 +23,6 @@ path = [
     ".claude/settings.json",
     ".claude/launch.json",
     ".claude/skills/api-contract-check/**",
-    ".claude/skills/change-type/**",
-    ".claude/skills/committing-with-commitlint/**",
     ".claude/skills/create-migration/**",
     ".claude/skills/finish-feature/**",
     ".claude/skills/rest-api-best-practices/**",
@@ -88,15 +86,3 @@ path = ".claude/skills/task-observer/**"
 precedence = "override"
 SPDX-FileCopyrightText = "The task-observer authors"
 SPDX-License-Identifier = "CC-BY-4.0"
-
-[[annotations]]
-path = [
-    ".claude/skills/find-docs/**",
-    ".claude/skills/graphify/**",
-    ".claude/skills/svelte-code-writer/**",
-    ".claude/skills/svelte-core-bestpractices/**",
-    ".claude/skills/web-design-guidelines/**",
-]
-precedence = "override"
-SPDX-FileCopyrightText = "The upstream authors"
-SPDX-License-Identifier = "LicenseRef-Upstream"
