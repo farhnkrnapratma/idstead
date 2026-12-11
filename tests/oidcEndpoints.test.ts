@@ -416,6 +416,12 @@ describe('userinfo after a grant is revoked', () => {
             deps
         );
         expect(info.status).toBe(401);
-        expect(info.headers.get('www-authenticate')).toBeDefined();
+        expect(info.headers.get('www-authenticate')).toBe(
+            'Bearer error="invalid_token", error_description="Access was revoked."'
+        );
+        expect(await info.json()).toEqual({
+            error: 'invalid_token',
+            error_description: 'Access was revoked.'
+        });
     });
 });

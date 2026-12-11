@@ -158,6 +158,7 @@ describe('theme stylesheet', () => {
         const link = document.head.querySelector('link[rel="stylesheet"]') as HTMLLinkElement;
         fire(link, 'load');
         await Promise.all([stale, next]);
+        expect(link.getAttribute('href')).toBe('/dark.css');
     });
 });
 

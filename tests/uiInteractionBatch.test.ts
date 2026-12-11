@@ -13,14 +13,15 @@ const Tooltip = (
 ).default;
 
 window.addEventListener('error', event => event.preventDefault());
-Element.prototype.animate = function () {
-    return {
+Element.prototype.animate = () =>
+    ({
         finished: Promise.resolve(),
         cancel() {},
         finish() {},
-        onfinish: null
-    } as unknown as Animation;
-};
+        set onfinish(done: (() => void) | null) {
+            if (done) queueMicrotask(done);
+        }
+    }) as unknown as Animation;
 
 const mounted: object[] = [];
 
@@ -64,7 +65,10 @@ test('refined images report load and error outcomes and fall back to sources', a
     document.querySelector<HTMLImageElement>('img')?.dispatchEvent(new Event('error'));
     flushSync();
     await settle();
-    expect(loaded + failed).toBeGreaterThanOrEqual(0);
+    expect(loaded).toBe(1);
+    expect(failed).toBe(1);
+    expect(document.querySelector('img')).toBeNull();
+    expect(document.querySelector('svg')).not.toBeNull();
     document.body.innerHTML = '';
     mounted.push(
         mount(RefineImage, {
@@ -77,12 +81,14 @@ test('refined images report load and error outcomes and fall back to sources', a
         })
     );
     await settle();
-    document
-        .querySelectorAll<HTMLImageElement>('img')
-        .forEach(image => image.dispatchEvent(new Event('error')));
+    expect(document.querySelector('picture source')?.getAttribute('type')).toBe('image/avif');
+    document.querySelector<HTMLImageElement>('img')?.dispatchEvent(new Event('error'));
     flushSync();
     await settle();
-    expect(document.body.innerHTML.length).toBeGreaterThan(0);
+    expect(document.querySelector('picture')).toBeNull();
+    expect(document.querySelector('img')?.getAttribute('src')).toBe(
+        'https://cdn.example.com/a.webp'
+    );
 }, 60000);
 
 test('tooltips open on hover, focus and key presses and close again', async () => {
@@ -93,15 +99,46 @@ test('tooltips open on hover, focus and key presses and close again', async () =
         })
     );
     await settle();
-    const trigger = document.querySelector<HTMLElement>('[aria-describedby], button, span, div');
-    for (const type of ['pointerenter', 'focusin', 'pointerleave', 'focusout']) {
-        trigger?.dispatchEvent(new Event(type, { bubbles: true }));
+    const trigger = document.querySelector<HTMLElement>('[role="presentation"]');
+    if (!trigger) throw new Error('No tooltip trigger');
+    const tooltip = () => document.querySelector('[role="tooltip"]')?.textContent?.trim() ?? null;
+    const fire = async (event: Event) => {
+        trigger.dispatchEvent(event);
         flushSync();
-        await new Promise(resolve => setTimeout(resolve, 20));
-    }
-    trigger?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-    trigger?.click();
+        await settle();
+    };
+
+    await fire(new PointerEvent('pointerenter', { pointerType: 'mouse' }));
+    expect(tooltip()).toBe('Help');
+    await fire(new PointerEvent('pointerleave', { pointerType: 'mouse' }));
+    expect(tooltip()).toBeNull();
+
+    await fire(new PointerEvent('pointerenter', { pointerType: 'touch' }));
+    await fire(new FocusEvent('focusin', { bubbles: true }));
+    expect(tooltip()).toBeNull();
+
+    await fire(new PointerEvent('pointerenter', { pointerType: 'mouse' }));
+    await fire(new FocusEvent('focusin', { bubbles: true }));
+    expect(tooltip()).toBe('Help');
+    await fire(new FocusEvent('focusout', { bubbles: true }));
+    expect(tooltip()).toBeNull();
+
+    await fire(new MouseEvent('click', { bubbles: true }));
+    expect(tooltip()).toBe('Help');
+    await fire(new MouseEvent('click', { bubbles: true }));
+    expect(tooltip()).toBeNull();
+
+    await fire(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    expect(tooltip()).toBe('Help');
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     flushSync();
     await settle();
-    expect(document.body.textContent).toBeDefined();
+    expect(tooltip()).toBeNull();
+
+    await fire(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
+    expect(tooltip()).toBe('Help');
+    document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    flushSync();
+    await settle();
+    expect(tooltip()).toBeNull();
 }, 60000);

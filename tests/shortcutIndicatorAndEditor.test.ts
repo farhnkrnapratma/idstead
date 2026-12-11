@@ -17,14 +17,13 @@ const EditorCodeArea = (
 ).default;
 
 window.addEventListener('error', event => event.preventDefault());
-Element.prototype.animate = function () {
-    return {
+Element.prototype.animate = () =>
+    ({
         finished: Promise.resolve(),
         cancel() {},
         finish() {},
         onfinish: null
-    } as unknown as Animation;
-};
+    }) as unknown as Animation;
 
 const mounted: object[] = [];
 
@@ -48,11 +47,23 @@ afterEach(() => {
 test('shortcut mode indicator shows while a chord group is armed', async () => {
     mounted.push(mount(ShortcutModeIndicator, { target: document.body, props: {} as never }));
     await settle();
-    shortcutStore.armGroup('args');
+    expect(document.querySelector('[role="status"]')).toBeNull();
+    const release = shortcutStore.registerCommand('Shift+S G', 'GitHub', () => {});
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', code: 'Space', ctrlKey: true }));
     await settle();
-    expect(document.body.textContent).toBeDefined();
+    const leader = document.querySelector('[role="status"]')?.textContent ?? '';
+    expect(leader).toContain('Shortcut mode');
+    expect(leader).toContain('for all shortcuts');
+    shortcutStore.armGroup('social');
+    await settle();
+    release();
+    const status = document.querySelector('[role="status"]')?.textContent ?? '';
+    expect(status).toContain('Social links');
+    expect(status).toContain('Press the key shown on a badge.');
+    expect(status).not.toContain('for all shortcuts');
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     await settle();
+    expect(shortcutStore.leaderArmed).toBe(false);
 }, 60000);
 
 test('editor code area takes input and reports cursor and blur', async () => {

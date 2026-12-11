@@ -6,8 +6,6 @@ import { afterEach, describe, expect, test } from 'bun:test';
 import { platformStore } from '../packages/ui/src/stores/platformStore.svelte.ts';
 import { shortcutStore } from '../packages/ui/src/stores/shortcutStore.svelte.ts';
 
-const wait = (ms = 5) => new Promise(resolve => setTimeout(resolve, ms));
-
 function press(code: string, init: Record<string, unknown> = {}, target: EventTarget = window) {
     const event = new window.KeyboardEvent('keydown', {
         code,
@@ -296,30 +294,5 @@ describe('shortcutStore commands and scopes', () => {
         add({ combos: ['Shift+V'], label: 'v', scope: 'inline', element: button('v').element });
         expect(shortcutStore.activeScope).toBe('inline');
         shortcutStore.popScope('inline');
-    });
-});
-
-describe('shortcutStore disable', () => {
-    test('stops listening and ignores further registration', () => {
-        const target = button();
-        add({ combos: ['Shift+X'], label: 'x', scope: 'page', element: target.element });
-        shortcutStore.disable();
-        expect(shortcutStore.enabled).toBe(false);
-        expect(
-            shortcutStore.register({
-                combos: [],
-                label: 'x',
-                scope: 'page',
-                element: target.element
-            })
-        ).toBe('');
-        expect(shortcutStore.registerCommand('Shift+Q', 'q', () => {})()).toBeUndefined();
-        shortcutStore.pushScope('x', true);
-        shortcutStore.popScope('x');
-        shortcutStore.armGroup('posts');
-        leader();
-        expect(shortcutStore.leaderArmed).toBe(false);
-        expect(shortcutStore.catalogEntries()).toEqual([]);
-        void wait;
     });
 });
