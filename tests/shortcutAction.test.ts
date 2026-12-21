@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { afterEach, expect, test } from 'bun:test';
-import { shortcut } from '../packages/ui/src/utils/shortcut.svelte.ts';
+import { type ShortcutParams, shortcut } from '../packages/ui/src/utils/shortcut.svelte.ts';
 import { shortcutStore } from '../packages/ui/src/stores/shortcutStore.svelte.ts';
 
 window.addEventListener('error', event => event.preventDefault());
@@ -48,29 +48,20 @@ test('shortcut badges place themselves away from neighbours and clip-prone edges
         return rect(0, 0, 0, 0);
     };
     try {
-        const handle = shortcut(host, {
-            combo: 'a',
-            label: 'Open',
-            placement: 'overhang'
-        } as never);
-        cleanups.push(() => handle.destroy());
-        handle.update({ combo: 'a', label: 'Open again', placement: 'inline' } as never);
-        handle.update({ combo: 'b', label: 'Other', placement: 'after', disabled: true } as never);
-        handle.update({
-            group: 'args',
-            chordKey: 'x',
-            label: 'Grouped',
-            placement: 'trailing'
-        } as never);
+        const attach = (params: ShortcutParams) => shortcut(params)(host) as () => void;
+        let detach = attach({ combo: 'a', label: 'Open', placement: 'overhang' });
+        cleanups.push(() => detach());
+        const reattach = (params: ShortcutParams) => {
+            detach();
+            detach = attach(params);
+        };
+        reattach({ combo: 'a', label: 'Open again', placement: 'inline' });
+        reattach({ combo: 'b', label: 'Other', placement: 'after', disabled: true });
+        reattach({ group: 'args', chordKey: 'x', label: 'Grouped', placement: 'trailing' });
         window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Alt', bubbles: true }));
-        handle.update({ combo: 'a', label: 'Open', placement: 'overhang' } as never);
+        reattach({ combo: 'a', label: 'Open', placement: 'overhang' });
         shortcutStore.armGroup('args');
-        handle.update({
-            group: 'args',
-            chordKey: 'x',
-            label: 'Grouped',
-            placement: 'overhang'
-        } as never);
+        reattach({ group: 'args', chordKey: 'x', label: 'Grouped', placement: 'overhang' });
         expect(host).toBeDefined();
     } finally {
         Element.prototype.getBoundingClientRect = originalRect;

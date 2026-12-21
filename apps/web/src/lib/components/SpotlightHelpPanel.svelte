@@ -5,7 +5,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 -->
 
 <script lang="ts">
-    import { portal } from '@idstead/ui/utils/actions.ts';
+    import { portal } from '@idstead/ui/utils/attachments.ts';
     import { elementRef } from '@idstead/ui/utils/elementRef.ts';
     import { cn } from '@idstead/ui/utils/cn.ts';
     import CommandSectionHeading from '@idstead/ui/components/CommandSectionHeading.svelte';
@@ -68,7 +68,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 {/snippet}
 
 <div
-    use:portal
+    {@attach portal()}
     class="fixed inset-0 z-100000 flex items-center justify-center overscroll-contain p-4">
     <button
         type="button"
@@ -110,8 +110,8 @@ SPDX-License-Identifier: AGPL-3.0-only
                         context={category.context} />
                     <div class="flex flex-col gap-0.5">
                         {#each category.commands as cmd (cmd.command)}
-                            {@const cmdIdx = helpCmdIndexMap.get(cmd.command) ?? 0}
-                            {@const CmdIcon = cmd.icon}
+                            {const cmdIdx = $derived(helpCmdIndexMap.get(cmd.command) ?? 0)}
+                            {const CmdIcon = $derived(cmd.icon)}
                             <button
                                 type="button"
                                 data-help-idx={cmdIdx}

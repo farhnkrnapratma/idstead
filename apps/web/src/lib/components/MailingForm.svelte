@@ -136,13 +136,13 @@ SPDX-License-Identifier: AGPL-3.0-only
     </div>
     <div
         bind:this={turnstileEl}
-        use:turnstileWidget={{
+        {@attach turnstileWidget(() => ({
             sitekey: turnstileSiteKey,
             size: 'flexible',
             action,
             theme: 'auto',
             appearance: 'interaction-only',
             execution: 'execute'
-        }}>
+        }))}>
     </div>
 </form>

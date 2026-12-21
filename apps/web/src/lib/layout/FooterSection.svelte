@@ -116,7 +116,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                 rel="noopener noreferrer"
                                 aria-label={item.platform}
                                 title={item.platform}
-                                use:shortcut={{ group: 'social', label: item.platform }}
+                                {@attach shortcut({ group: 'social', label: item.platform })}
                                 class="relative flex size-8 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent text-fg-muted transition-all hover:bg-surface-hover hover:text-fg-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none sm:size-9">
                                 <BrandIcon
                                     icon={item.icon}

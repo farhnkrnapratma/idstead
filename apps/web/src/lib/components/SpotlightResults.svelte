@@ -79,10 +79,10 @@ SPDX-License-Identifier: AGPL-3.0-only
             </div>
             <div class="flex flex-col">
                 {#each filteredHistory as entry, idx (entry.id)}
-                    {@const historyDisplay = getHistoryDisplay(entry)}
-                    {@const EntryIcon = historyDisplay.icon}
-                    {@const historyShortcut = COMMAND_SHORTCUTS[historyDisplay.title.split(' ')[0]]}
-                    {@const historyShortcutKey = historyShortcut ?? ''}
+                    {const historyDisplay = $derived(getHistoryDisplay(entry))}
+                    {const EntryIcon = $derived(historyDisplay.icon)}
+                    {const historyShortcut = $derived(COMMAND_SHORTCUTS[historyDisplay.title.split(' ')[0]])}
+                    {const historyShortcutKey = $derived(historyShortcut ?? '')}
                     <div
                         id="result-{idx}"
                         role="option"
@@ -111,13 +111,13 @@ SPDX-License-Identifier: AGPL-3.0-only
                             </div>
 
                             {#if historyDisplay.title.startsWith('/')}
-                                {@const spaceIdx = historyDisplay.title.indexOf(' ')}
-                                {@const verb =
-                                    spaceIdx === -1 ?
+                                {const spaceIdx = $derived(historyDisplay.title.indexOf(' '))}
+                                {const verb =
+                                    $derived(spaceIdx === -1 ?
                                         historyDisplay.title
-                                    :   historyDisplay.title.slice(0, spaceIdx)}
-                                {@const args =
-                                    spaceIdx === -1 ? '' : historyDisplay.title.slice(spaceIdx)}
+                                    :   historyDisplay.title.slice(0, spaceIdx))}
+                                {const args =
+                                    $derived(spaceIdx === -1 ? '' : historyDisplay.title.slice(spaceIdx))}
                                 <div class="flex min-w-0 flex-1 items-center gap-2">
                                     <span class="shrink-0 text-xs">
                                         {#each getHighlightChunks(verb, rawQuery) as chunk, cIdx (cIdx)}<span
@@ -278,9 +278,9 @@ SPDX-License-Identifier: AGPL-3.0-only
                 </div>
                 <div class="flex flex-col">
                     {#each group.items as item (item.id)}
-                        {@const globalIdx = (indexById.get(item.id) ?? 0) + filteredHistory.length}
-                        {@const ItemIcon =
-                            item.icon ?? CATEGORY_ICONS[item.category] ?? SquareTerminal}
+                        {const globalIdx = $derived((indexById.get(item.id) ?? 0) + filteredHistory.length)}
+                        {const ItemIcon =
+                            $derived(item.icon ?? CATEGORY_ICONS[item.category] ?? SquareTerminal)}
                         <div
                             id="result-{globalIdx}"
                             role="option"
@@ -309,13 +309,13 @@ SPDX-License-Identifier: AGPL-3.0-only
                                 </div>
 
                                 {#if item.title.startsWith('/')}
-                                    {@const spaceIdx = item.title.indexOf(' ')}
-                                    {@const verb =
-                                        spaceIdx === -1 ?
+                                    {const spaceIdx = $derived(item.title.indexOf(' '))}
+                                    {const verb =
+                                        $derived(spaceIdx === -1 ?
                                             item.title
-                                        :   item.title.slice(0, spaceIdx)}
-                                    {@const args =
-                                        spaceIdx === -1 ? '' : item.title.slice(spaceIdx)}
+                                        :   item.title.slice(0, spaceIdx))}
+                                    {const args =
+                                        $derived(spaceIdx === -1 ? '' : item.title.slice(spaceIdx))}
                                     <div class="flex min-w-0 flex-1 items-center gap-2">
                                         <span class="shrink-0 text-xs">
                                             {#each getHighlightChunks(verb, rawQuery) as chunk, cIdx (cIdx)}<span

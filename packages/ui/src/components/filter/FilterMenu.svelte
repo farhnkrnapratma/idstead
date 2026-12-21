@@ -105,7 +105,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                         group.searchable && !searchOnly && 'max-h-48 shrink-0 overflow-y-auto'
                     )}>
                     {#each visibleOptions(group) as option (option.value)}
-                        {@const selected = group.selected.includes(option.value)}
+                        {const selected = $derived(group.selected.includes(option.value))}
                         <button
                             type="button"
                             aria-pressed={selected}

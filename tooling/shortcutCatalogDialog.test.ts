@@ -39,7 +39,7 @@ test('lists the shortcut mode, the catalog key and each registered action', asyn
     const member = document.createElement('button');
     member.setAttribute('aria-label', 'Frobnicate');
     document.body.append(member);
-    const handle = shortcut(member, { combo: 'K', label: 'Frobnicate' } as never);
+    const detach = shortcut({ combo: 'K', label: 'Frobnicate' })(member) as () => void;
     mounted.push(mount(ShortcutCatalogDialog, { target: document.body, props: {} as never }));
     await settle();
     shortcutStore.catalogOpen = true;
@@ -49,5 +49,5 @@ test('lists the shortcut mode, the catalog key and each registered action', asyn
     expect(text).toContain('Shortcut mode');
     expect(text).toContain('Open this list');
     expect(text).toContain('Frobnicate');
-    handle.destroy();
+    detach();
 });

@@ -58,7 +58,7 @@ export function enhanceMarkdownTabs(
 
         let codeControls: ReturnType<typeof createCodeActionControls> | null = null;
         const tabsScope = nextCodeScope('tabs');
-        focusScope(tabsEl, tabsScope);
+        focusScope(tabsScope)(tabsEl);
 
         if (!isContentGroup) {
             let actionsWrapper = tabsEl.querySelector<HTMLElement>('.mdrs-snippets-actions');
@@ -138,12 +138,12 @@ export function enhanceMarkdownTabs(
         tabButtons.forEach((btn, idx) => {
             btn.addEventListener('click', () => selectTab(idx, true));
             if (idx < 9) {
-                shortcut(btn, {
+                shortcut({
                     combo: String(idx + 1),
                     label: `Tab: ${btn.getAttribute('data-mdrs-tab-label') || idx + 1}`,
                     scope: tabsScope,
                     placement: 'inline'
-                });
+                })(btn);
             }
         });
 

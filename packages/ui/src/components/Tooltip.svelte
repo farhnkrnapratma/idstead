@@ -8,7 +8,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     import type { Snippet } from 'svelte';
     import type { Attachment } from 'svelte/attachments';
     import { fade } from 'svelte/transition';
-    import { portal } from '../utils/actions';
+    import { portal } from '../utils/attachments';
     import { cn } from '../utils/cn';
 
     interface Props {
@@ -211,7 +211,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 
 {#if isOpen && !disabled && (content || tooltipSnippet)}
     <div
-        use:portal
+        {@attach portal()}
         {@attach positionTooltip}
         role="tooltip"
         style="top: {coords.top}px; left: {coords.left}px;"

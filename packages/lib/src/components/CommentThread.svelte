@@ -317,17 +317,17 @@ SPDX-License-Identifier: AGPL-3.0-only
 </script>
 
 {#snippet renderNode(node: CommentTreeNode<T>, showReplyToggle: boolean = false)}
-    {@const comment = node.comment}
-    {@const children = node.children}
-    {@const hasChildren = children.length > 0}
-    {@const isExpanded = repliesOpen(node)}
-    {@const replyContainerId = `reply-container-${comment.id}`}
-    {@const author = getCommentAuthor(comment)}
-    {@const commentScope = `comment-${comment.id}`}
+    {const comment = $derived(node.comment)}
+    {const children = $derived(node.children)}
+    {const hasChildren = $derived(children.length > 0)}
+    {const isExpanded = $derived(repliesOpen(node))}
+    {const replyContainerId = $derived(`reply-container-${comment.id}`)}
+    {const author = $derived(getCommentAuthor(comment))}
+    {const commentScope = $derived(`comment-${comment.id}`)}
 
     <div
         id="comment-{comment.id}"
-        use:focusScope={commentScope}
+        {@attach focusScope(commentScope)}
         class={cn(
             'comment-row-wrapper flex min-w-0 items-start gap-2.5 rounded-md transition-shadow sm:gap-3',
             focusCommentId === comment.id ?
@@ -442,7 +442,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                 {#if showReplyToggle && hasChildren}
                     <button
                         type="button"
-                        use:shortcut={{ combo: 'T', scope: commentScope, label: 'Toggle replies' }}
+                        {@attach shortcut({ combo: 'T', scope: commentScope, label: 'Toggle replies' })}
                         class="relative inline-flex cursor-pointer items-center gap-0.5 text-2xs leading-none font-semibold text-fg-muted transition-colors hover:text-fg-accent hover:underline focus-visible:text-fg-accent focus-visible:underline"
                         aria-expanded={isExpanded}
                         aria-controls={replyContainerId}
@@ -519,8 +519,8 @@ SPDX-License-Identifier: AGPL-3.0-only
                 controls && comments.length > 0 && '-mt-px'
             )}>
             {#each visibleTree as rootNode (rootNode.comment.id)}
-                {@const rootReplyContainerId = `reply-container-${rootNode.comment.id}`}
-                {@const rootExpanded = repliesOpen(rootNode)}
+                {const rootReplyContainerId = $derived(`reply-container-${rootNode.comment.id}`)}
+                {const rootExpanded = $derived(repliesOpen(rootNode))}
 
                 <div class="comment-thread-node flex min-w-0 flex-col">
                     {@render renderNode(rootNode, true)}

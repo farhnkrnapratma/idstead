@@ -66,7 +66,7 @@ SPDX-License-Identifier: AGPL-3.0-only
             </Button>
         </div>
     {:else}
-        {@const outcome = data.outcome}
+        {const outcome = $derived(data.outcome)}
         <Card class="flex w-full max-w-sm flex-col gap-5">
             <div class="flex flex-col gap-2">
                 <div

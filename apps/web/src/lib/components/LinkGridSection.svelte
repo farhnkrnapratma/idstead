@@ -72,7 +72,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                         href={item.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        use:shortcut={{ group: shortcutGroup, label: item.label }}
+                        {@attach shortcut({ group: shortcutGroup, label: item.label })}
                         class="group relative flex flex-col gap-0.5 rounded-md glass-card border border-line-subtle p-2 transition-all duration-200 hover:border-accent hover:bg-surface-hover hover:shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring sm:p-3">
                         <div
                             class="flex flex-1 items-center justify-between gap-3 sm:flex-col sm:items-stretch">

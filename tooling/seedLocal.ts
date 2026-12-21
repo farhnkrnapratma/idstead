@@ -111,13 +111,13 @@ export function contentTables(db: Database): string[] {
 }
 
 export function emptyDatabase(db: Database) {
-    db.exec('PRAGMA foreign_keys = OFF');
+    db.run('PRAGMA foreign_keys = OFF');
     const tables = contentTables(db);
     const remaining = () =>
         tables.some(table => (db.query(`SELECT 1 FROM "${table}" LIMIT 1`).get() ?? null) !== null);
     for (let pass = 0; pass < 5 && remaining(); pass++) {
         db.transaction(() => {
-            for (const table of tables) db.exec(`DELETE FROM "${table}"`);
+            for (const table of tables) db.run(`DELETE FROM "${table}"`);
         })();
     }
 }
@@ -242,7 +242,7 @@ function seedViews(db: Database, count: number, posts: Post[], now: number) {
             pastDate(now)
         );
     }
-    db.exec(`INSERT OR REPLACE INTO db_post_stats (post_id, view_count, helpful_yes, helpful_no)
+    db.run(`INSERT OR REPLACE INTO db_post_stats (post_id, view_count, helpful_yes, helpful_no)
              SELECT p.id,
                     (SELECT count(*) FROM db_views v WHERE v.post_id = p.id),
                     (SELECT count(*) FROM db_feedback_events f WHERE f.post_id = p.id AND f.vote = 'yes'),
@@ -301,7 +301,7 @@ function seedSubscribers(db: Database, count: number, now: number) {
 
 export function seedDatabase(db: Database, counts: Counts, seed = 42, now = Date.now()) {
     faker.seed(seed);
-    db.exec('PRAGMA foreign_keys = OFF');
+    db.run('PRAGMA foreign_keys = OFF');
     const template = db
         .query(
             'SELECT storage_path, banner_path, banner_version FROM db_posts ORDER BY published DESC, updated_at DESC LIMIT 1'
@@ -319,7 +319,7 @@ export function seedDatabase(db: Database, counts: Counts, seed = 42, now = Date
             seedViews(db, counts.views, posts, now);
             seedActivity(db, counts.activity, posts, now);
         }
-        db.exec(
+        db.run(
             'UPDATE db_admin_notifications SET read_at = created_at WHERE abs(random()) % 10 < 6'
         );
         seedSubscribers(db, counts.subscribers, now);
@@ -336,8 +336,8 @@ function localDatabasePath(root: string) {
 }
 
 function restoreBaseline(db: Database, baseline: string) {
-    db.exec('PRAGMA foreign_keys = OFF');
-    db.exec(`ATTACH DATABASE '${baseline.replaceAll("'", "''")}' AS baseline`);
+    db.run('PRAGMA foreign_keys = OFF');
+    db.run(`ATTACH DATABASE '${baseline.replaceAll("'", "''")}' AS baseline`);
     db.transaction(() => {
         for (const table of contentTables(db)) {
             const columns = (
@@ -345,13 +345,13 @@ function restoreBaseline(db: Database, baseline: string) {
             )
                 .map(column => `"${column.name}"`)
                 .join(', ');
-            db.exec(`DELETE FROM main."${table}"`);
-            db.exec(
+            db.run(`DELETE FROM main."${table}"`);
+            db.run(
                 `INSERT INTO main."${table}" (${columns}) SELECT ${columns} FROM baseline."${table}"`
             );
         }
     })();
-    db.exec('DETACH DATABASE baseline');
+    db.run('DETACH DATABASE baseline');
 }
 
 if (import.meta.main) {
@@ -366,7 +366,7 @@ if (import.meta.main) {
     const baseline = join(root, '.wrangler/state/seed-baseline.sqlite');
     const db = new Database(path);
     if (!existsSync(baseline)) {
-        db.exec(`VACUUM INTO '${baseline.replaceAll("'", "''")}'`);
+        db.run(`VACUUM INTO '${baseline.replaceAll("'", "''")}'`);
         console.log(`Saved the current local data as ${baseline}.`);
     }
     restoreBaseline(db, baseline);

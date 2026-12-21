@@ -21,7 +21,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
         Image as ImageIcon,
         Italic,
         Keyboard,
-        Link2 as LinkIcon,
+        LinkHorizontal as LinkIcon,
         List,
         ListOrdered,
         ListTodo,

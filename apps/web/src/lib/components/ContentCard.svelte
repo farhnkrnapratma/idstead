@@ -100,9 +100,9 @@ SPDX-License-Identifier: AGPL-3.0-only
                 target={external ? '_blank' : undefined}
                 rel={external ? 'noopener noreferrer' : undefined}
                 aria-busy={isOpening}
-                use:shortcut={shortcutGroup ?
+                {@attach shortcut(shortcutGroup ?
                     { group: shortcutGroup, label: title }
-                :   { disabled: true }}
+                :   { disabled: true })}
                 class="transition-colors after:absolute after:inset-0 after:rounded-md after:content-[''] hover:text-fg-accent focus-visible:outline-none! focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-focus-ring">
                 {title}{#if external}<span class="sr-only"> (opens in new tab)</span>
                     <ArrowUpRight

@@ -306,14 +306,14 @@ SPDX-License-Identifier: AGPL-3.0-only
                             };
                         }}
                         class="turnstile-widget select-none"
-                        use:turnstileWidget={{
+                        {@attach turnstileWidget(() => ({
                             sitekey: turnstileSiteKey,
                             size: 'flexible',
                             action: 'contact-message',
                             theme: 'auto',
                             appearance: 'interaction-only',
                             execution: 'execute'
-                        }}>
+                        }))}>
                     </div>
 
                     <ConsentNotice action="sending this message" />

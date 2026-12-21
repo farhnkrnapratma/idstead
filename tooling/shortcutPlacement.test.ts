@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { afterEach, expect, test } from 'bun:test';
-import { shortcut } from '../packages/ui/src/utils/shortcut.svelte.ts';
+import { type ShortcutParams, shortcut } from '../packages/ui/src/utils/shortcut.svelte.ts';
+import { flushSync } from 'svelte';
 
 window.addEventListener('error', event => event.preventDefault());
 
@@ -16,12 +17,15 @@ function holdAlt() {
     );
 }
 
-function shortcutWithAlt(host: HTMLElement, params: Parameters<typeof shortcut>[1]) {
-    const handle = shortcut(host, params);
-    cleanups.push(() => handle.destroy());
+function shortcutWithAlt(host: HTMLElement, params: ShortcutParams) {
+    let detach = shortcut(params)(host) as () => void;
+    cleanups.push(() => detach());
     holdAlt();
-    handle.update(params);
-    return handle;
+    flushSync();
+    return (next: ShortcutParams) => {
+        detach();
+        detach = shortcut(next)(host) as () => void;
+    };
 }
 
 afterEach(() => {
@@ -89,7 +93,7 @@ test('badge moves away from text it would cover', () => {
             clientRects: () => [rect(0, 0, 200, 40)]
         },
         () => {
-            shortcutWithAlt(host, { combo: 'a', label: 'Open' } as never);
+            shortcutWithAlt(host, { combo: 'a', label: 'Open' });
             expect(host.querySelector('[data-shortcut-hint]')).not.toBeNull();
         }
     );
@@ -105,7 +109,7 @@ test('badge avoids interactive controls under its candidate positions', () => {
             fromPoint: () => control
         },
         () => {
-            shortcutWithAlt(host, { combo: 'a', label: 'Open' } as never);
+            shortcutWithAlt(host, { combo: 'a', label: 'Open' });
             expect(host.querySelector('[data-shortcut-hint]')).not.toBeNull();
         }
     );
@@ -117,7 +121,7 @@ test('badge outside the viewport takes the heaviest penalty and still renders', 
     withLayout(
         { rect: element => (element === host ? rect(0, 0, 200, 40) : rect(-900, -900, 30, 12)) },
         () => {
-            shortcutWithAlt(host, { combo: 'a', label: 'Open' } as never);
+            shortcutWithAlt(host, { combo: 'a', label: 'Open' });
             expect(host.querySelector('[data-shortcut-hint]')).not.toBeNull();
         }
     );
@@ -139,10 +143,10 @@ test('badge in a clipping container is penalised by the clipped area', () => {
                       : rect(90, 30, 40, 20)
         },
         () => {
-            const handle = shortcutWithAlt(host, { combo: 'a', label: 'Open' } as never);
-            handle.update({ combo: 'a', label: 'Open', placement: 'inline' } as never);
+            const reattach = shortcutWithAlt(host, { combo: 'a', label: 'Open' });
+            reattach({ combo: 'a', label: 'Open', placement: 'inline' });
             expect(host.style.paddingInlineEnd).not.toBe('');
-            handle.update({ combo: '', label: 'Open' } as never);
+            reattach({ combo: '', label: 'Open' });
             expect(host.style.paddingInlineEnd).toBe('');
         }
     );

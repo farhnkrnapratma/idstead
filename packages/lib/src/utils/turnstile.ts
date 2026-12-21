@@ -2,6 +2,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import { untrack } from 'svelte';
+import type { Attachment } from 'svelte/attachments';
 import * as env from '$app/env/public';
 
 export const turnstileSiteKey = env.PUBLIC_TURNSTILE_SITE_KEY || '';
@@ -117,157 +119,158 @@ export function ensureTurnstileScript() {
     return turnstileScriptPromise;
 }
 
-export function turnstileWidget(node: HTMLElement, options: TurnstileWidgetOptions) {
-    let destroyed = false;
-    let widgetId: string | undefined;
-    let renderPromise: Promise<void> | undefined;
-    let observer: IntersectionObserver | undefined;
-    const form = node.closest('form');
+export function turnstileWidget(getOptions: () => TurnstileWidgetOptions): Attachment<HTMLElement> {
+    return node => {
+        const options = untrack(getOptions);
+        let destroyed = false;
+        let widgetId: string | undefined;
+        let renderPromise: Promise<void> | undefined;
+        let observer: IntersectionObserver | undefined;
+        const form = node.closest('form');
 
-    const appearance = options.appearance ?? 'interaction-only';
-    const isInteractionOnly = appearance === 'interaction-only';
-    widgetAppearances.set(node, appearance);
-    widgetExecutions.set(node, options.execution ?? 'execute');
+        const appearance = options.appearance ?? 'interaction-only';
+        const isInteractionOnly = appearance === 'interaction-only';
+        widgetAppearances.set(node, appearance);
+        widgetExecutions.set(node, options.execution ?? 'execute');
 
-    function collapseNode() {
-        if (!isInteractionOnly) return;
-        node.style.position = 'absolute';
-        node.style.width = '1px';
-        node.style.height = '0';
-        node.style.minHeight = '0';
-        node.style.opacity = '0';
-        node.style.margin = '0';
-        node.style.padding = '0';
-        node.style.overflow = 'hidden';
-        node.style.pointerEvents = 'none';
-    }
-
-    function expandNode() {
-        node.style.position = 'relative';
-        node.style.width = '100%';
-        node.style.height = 'auto';
-        node.style.minHeight = '65px';
-        node.style.opacity = '1';
-        node.style.margin = '0.5rem 0';
-        node.style.padding = '';
-        node.style.overflow = 'visible';
-        node.style.pointerEvents = 'auto';
-    }
-
-    collapseNode();
-
-    function render() {
-        if (destroyed) return;
-        const key =
-            typeof options?.sitekey === 'string'
-                ? options.sitekey.trim()
-                : typeof turnstileSiteKey === 'string'
-                  ? turnstileSiteKey.trim()
-                  : '';
-
-        if (!key) return;
-
-        if (window.turnstile) {
-            node.innerHTML = '';
-            try {
-                widgetId = window.turnstile.render(node, {
-                    sitekey: key,
-                    action: options.action ?? 'turnstile-spin-v2',
-                    size: options.size ?? 'flexible',
-                    theme: options.theme ?? 'auto',
-                    appearance: options.appearance ?? 'interaction-only',
-                    execution: options.execution ?? 'execute',
-                    'before-interactive-callback': () => {
-                        expandNode();
-                        options['before-interactive-callback']?.();
-                    },
-                    'after-interactive-callback': () => {
-                        collapseNode();
-                        options['after-interactive-callback']?.();
-                    },
-                    callback: (token: string) => {
-                        collapseNode();
-                        const resolver = executionResolvers.get(node);
-                        if (resolver) {
-                            executionResolvers.delete(node);
-                            resolver(token);
-                        }
-                        options.callback?.(token);
-                    },
-                    'error-callback': (err: unknown) => {
-                        collapseNode();
-                        const resolver = executionResolvers.get(node);
-                        if (resolver) {
-                            executionResolvers.delete(node);
-                            resolver('');
-                        }
-                        options['error-callback']?.(err);
-                    },
-                    'expired-callback': () => {
-                        collapseNode();
-                        options['expired-callback']?.();
-                    },
-                    'timeout-callback': () => {
-                        collapseNode();
-                        const resolver = executionResolvers.get(node);
-                        if (resolver) {
-                            executionResolvers.delete(node);
-                            resolver('');
-                        }
-                        options['timeout-callback']?.();
-                    }
-                });
-            } catch (err) {
-                console.error('Turnstile render error:', err);
-            }
-        } else {
-            throw new Error('Turnstile API was unavailable after loading.');
+        function collapseNode() {
+            if (!isInteractionOnly) return;
+            node.style.position = 'absolute';
+            node.style.width = '1px';
+            node.style.height = '0';
+            node.style.minHeight = '0';
+            node.style.opacity = '0';
+            node.style.margin = '0';
+            node.style.padding = '0';
+            node.style.overflow = 'hidden';
+            node.style.pointerEvents = 'none';
         }
-    }
 
-    function failPending(error: unknown) {
-        if (destroyed) return;
+        function expandNode() {
+            node.style.position = 'relative';
+            node.style.width = '100%';
+            node.style.height = 'auto';
+            node.style.minHeight = '65px';
+            node.style.opacity = '1';
+            node.style.margin = '0.5rem 0';
+            node.style.padding = '';
+            node.style.overflow = 'visible';
+            node.style.pointerEvents = 'auto';
+        }
+
         collapseNode();
-        const resolver = executionResolvers.get(node);
-        if (resolver) {
-            executionResolvers.delete(node);
-            resolver('');
+
+        function render() {
+            if (destroyed) return;
+            const key =
+                typeof options?.sitekey === 'string'
+                    ? options.sitekey.trim()
+                    : typeof turnstileSiteKey === 'string'
+                      ? turnstileSiteKey.trim()
+                      : '';
+
+            if (!key) return;
+
+            if (window.turnstile) {
+                node.innerHTML = '';
+                try {
+                    widgetId = window.turnstile.render(node, {
+                        sitekey: key,
+                        action: options.action ?? 'turnstile-spin-v2',
+                        size: options.size ?? 'flexible',
+                        theme: options.theme ?? 'auto',
+                        appearance: options.appearance ?? 'interaction-only',
+                        execution: options.execution ?? 'execute',
+                        'before-interactive-callback': () => {
+                            expandNode();
+                            options['before-interactive-callback']?.();
+                        },
+                        'after-interactive-callback': () => {
+                            collapseNode();
+                            options['after-interactive-callback']?.();
+                        },
+                        callback: (token: string) => {
+                            collapseNode();
+                            const resolver = executionResolvers.get(node);
+                            if (resolver) {
+                                executionResolvers.delete(node);
+                                resolver(token);
+                            }
+                            options.callback?.(token);
+                        },
+                        'error-callback': (err: unknown) => {
+                            collapseNode();
+                            const resolver = executionResolvers.get(node);
+                            if (resolver) {
+                                executionResolvers.delete(node);
+                                resolver('');
+                            }
+                            options['error-callback']?.(err);
+                        },
+                        'expired-callback': () => {
+                            collapseNode();
+                            options['expired-callback']?.();
+                        },
+                        'timeout-callback': () => {
+                            collapseNode();
+                            const resolver = executionResolvers.get(node);
+                            if (resolver) {
+                                executionResolvers.delete(node);
+                                resolver('');
+                            }
+                            options['timeout-callback']?.();
+                        }
+                    });
+                } catch (err) {
+                    console.error('Turnstile render error:', err);
+                }
+            } else {
+                throw new Error('Turnstile API was unavailable after loading.');
+            }
         }
-        console.error('Turnstile script failed to load:', error);
-        options['error-callback']?.(error);
-    }
 
-    function stopWatching() {
-        observer?.disconnect();
-        observer = undefined;
-        form?.removeEventListener('focusin', renderNow);
-    }
+        function failPending(error: unknown) {
+            if (destroyed) return;
+            collapseNode();
+            const resolver = executionResolvers.get(node);
+            if (resolver) {
+                executionResolvers.delete(node);
+                resolver('');
+            }
+            console.error('Turnstile script failed to load:', error);
+            options['error-callback']?.(error);
+        }
 
-    function renderNow() {
-        stopWatching();
-        pendingRenders.delete(node);
-        renderPromise ??= ensureTurnstileScript().then(render).catch(failPending);
-        return renderPromise;
-    }
+        function stopWatching() {
+            observer?.disconnect();
+            observer = undefined;
+            form?.removeEventListener('focusin', renderNow);
+        }
 
-    pendingRenders.set(node, renderNow);
-    void ensureTurnstileScript().catch(() => {});
+        function renderNow() {
+            stopWatching();
+            pendingRenders.delete(node);
+            renderPromise ??= ensureTurnstileScript().then(render).catch(failPending);
+            return renderPromise;
+        }
 
-    if (typeof IntersectionObserver === 'undefined') {
-        void renderNow();
-    } else {
-        observer = new IntersectionObserver(
-            entries => {
-                if (entries.some(entry => entry.isIntersecting)) void renderNow();
-            },
-            { rootMargin: LAZY_RENDER_MARGIN }
-        );
-        observer.observe(form ?? node);
-        form?.addEventListener('focusin', renderNow);
-    }
+        pendingRenders.set(node, renderNow);
+        void ensureTurnstileScript().catch(() => {});
 
-    return {
-        destroy() {
+        if (typeof IntersectionObserver === 'undefined') {
+            void renderNow();
+        } else {
+            observer = new IntersectionObserver(
+                entries => {
+                    if (entries.some(entry => entry.isIntersecting)) void renderNow();
+                },
+                { rootMargin: LAZY_RENDER_MARGIN }
+            );
+            observer.observe(form ?? node);
+            form?.addEventListener('focusin', renderNow);
+        }
+
+        return () => {
             destroyed = true;
             stopWatching();
             pendingRenders.delete(node);
@@ -283,7 +286,7 @@ export function turnstileWidget(node: HTMLElement, options: TurnstileWidgetOptio
                     window.turnstile.remove(node);
                 } catch {}
             }
-        }
+        };
     };
 }
 

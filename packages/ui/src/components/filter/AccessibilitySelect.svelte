@@ -7,7 +7,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 <script lang="ts">
     import { untrack } from 'svelte';
     import { buttonKey } from '../../shortcuts.ts';
-    import { Info, PersonStanding, ToggleLeft, ToggleRight } from '@lucide/svelte';
+    import { Info, PersonArmsSpread, ToggleLeft, ToggleRight } from '@lucide/svelte';
     import { cn } from '../../utils/cn';
     import { popoverPosition } from '../../utils/popoverPosition';
     import Badge from '../Badge.svelte';
@@ -121,7 +121,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                 'border-line-subtle bg-surface hover:border-accent hover:bg-surface-hover sm:h-9 sm:w-9',
                 isOpen && 'border-accent text-fg-accent'
             )}>
-            <PersonStanding class="size-4" />
+            <PersonArmsSpread class="size-4" />
         </IconButton>
 
         {#if isOpen}
@@ -136,11 +136,11 @@ SPDX-License-Identifier: AGPL-3.0-only
                 aria-labelledby="a11y-settings-heading"
                 data-shortcut-scope={SHORTCUT_SCOPE}
                 {@attach modalShortcutScope}
-                use:popoverPosition={{
+                {@attach popoverPosition({
                     placement: dropdownDirection === 'up' ? 'top-end' : 'bottom-end',
                     offset: 8,
                     padding: 8
-                }}
+                })}
                 class={cn(
                     'absolute z-70 flex w-72 max-w-[calc(100vw-1.5rem)] flex-col popover-surface p-4 leading-normal'
                 )}>
@@ -203,8 +203,8 @@ SPDX-License-Identifier: AGPL-3.0-only
                         role="group"
                         aria-labelledby="a11y-settings-heading">
                         {#each A11Y_TOGGLES as item, index (item.key)}
-                            {@const checked = a11yStore.current[item.key]}
-                            {@const fromDevice = a11yStore.enabledByDevice(item.key)}
+                            {const checked = $derived(a11yStore.current[item.key])}
+                            {const fromDevice = $derived(a11yStore.enabledByDevice(item.key))}
                             <div class="group/item flex items-center justify-between gap-2 py-0.5">
                                 <span
                                     class="flex min-w-0 items-center gap-1.5 truncate text-xs font-normal text-fg-secondary transition-colors group-hover/item:text-fg">
@@ -219,7 +219,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                     role="switch"
                                     aria-checked={checked}
                                     aria-keyshortcuts={String(index + 1)}
-                                    use:shortcut={{ combo: String(index + 1), label: item.label }}
+                                    {@attach shortcut({ combo: String(index + 1), label: item.label })}
                                     aria-label="{item.label}: {item.description}{fromDevice ?
                                         ', turned on by your device settings'
                                     :   ''}"

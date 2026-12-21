@@ -11,7 +11,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     import { untrack, type Snippet } from 'svelte';
     import { TriangleAlert, X } from '@lucide/svelte';
     import { cn } from '../utils/cn';
-    import { portal } from '../utils/actions';
+    import { portal } from '../utils/attachments';
     import { lockScroll } from '../utils/scroll';
 
     interface Props {
@@ -150,7 +150,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 
 {#if isOpen}
     <div
-        use:portal
+        {@attach portal()}
         class="fixed inset-0 z-100 flex items-center justify-center overscroll-contain p-4">
         <button
             type="button"
@@ -181,11 +181,11 @@ SPDX-License-Identifier: AGPL-3.0-only
                     type="button"
                     onclick={onClose}
                     aria-label="Close dialog"
-                    use:shortcut={{
+                    {@attach shortcut({
                         combo: buttonKey('dialogClose'),
                         label: 'Close dialog',
                         scope: trapShortcuts ? shortcutScope : undefined
-                    }}
+                    })}
                     class={cn(
                         'absolute inline-flex aspect-square h-[1lh] cursor-pointer items-center justify-center rounded-md text-base leading-tight text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg focus-visible:outline-2 focus-visible:outline-focus-ring',
                         compact ? 'top-5 right-3.5' : 'top-6 right-4'

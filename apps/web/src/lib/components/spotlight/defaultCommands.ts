@@ -45,7 +45,7 @@ import {
     AtSign,
     Workflow,
     Bot,
-    PersonStanding,
+    PersonArmsSpread,
     Rocket
 } from '@lucide/svelte';
 import type { SpotlightItem } from './types';
@@ -202,7 +202,7 @@ export function createDefaultCommands(ctx: SpotlightCommandContext): SpotlightIt
             subtitle: 'Configure accessibility and display preferences.',
             requiresArgs: true,
             autocompleteQuery: '/a11y ',
-            icon: PersonStanding,
+            icon: PersonArmsSpread,
             badge: 'Accessibility'
         },
         {

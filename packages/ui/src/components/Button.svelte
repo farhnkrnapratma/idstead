@@ -199,7 +199,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     tabindex={href && inactive ? -1 : undefined}
     title={resolvedTitle}
     aria-label={resolvedAriaLabel}
-    use:shortcut={{
+    {@attach shortcut({
         combo: keyboardShortcut,
         group: shortcutGroup,
         chordKey: shortcutChordKey,
@@ -207,7 +207,7 @@ SPDX-License-Identifier: AGPL-3.0-only
         label: shortcutLabel ?? resolvedAriaLabel ?? label,
         placement: shortcutPlacement,
         disabled: inactive
-    }}
+    })}
     class={cn(
         baseStyles,
         'touch-target relative',

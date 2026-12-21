@@ -534,7 +534,7 @@ export function createCodeActionControls(
     if (shortcutScope) {
         const bind = (node: HTMLElement, params: ShortcutParams) =>
             queueMicrotask(() => {
-                if (node.isConnected) shortcut(node, params);
+                if (node.isConnected) shortcut(params)(node);
             });
         const blockKey = (
             node: HTMLElement,
@@ -716,7 +716,7 @@ export function enhanceCodeBlocks(
         }
 
         pre.parentNode?.insertBefore(codeContainer, pre);
-        if (blockScope) focusScope(codeContainer, blockScope);
+        if (blockScope) focusScope(blockScope)(codeContainer);
         if (headerBar) codeContainer.appendChild(headerBar);
         codeContainer.appendChild(codeBody);
 

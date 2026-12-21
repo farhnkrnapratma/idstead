@@ -90,7 +90,9 @@ describe('turnstileWidget', () => {
         const { api, calls } = fakeApi();
         win.turnstile = api;
         const node = mountForm();
-        const widget = turnstileWidget(node, { sitekey: ' key ', action: 'login' });
+        const widget = turnstileWidget(() => ({ sitekey: ' key ', action: 'login' }))(
+            node
+        ) as () => void;
         expect(node.style.opacity).toBe('0');
         FakeObserver.last!.callback([{ isIntersecting: false }]);
         await flush();
@@ -106,7 +108,7 @@ describe('turnstileWidget', () => {
             execution: 'execute'
         });
         expect(FakeObserver.last!.disconnected).toBe(true);
-        widget.destroy();
+        widget();
         expect(calls.remove).toEqual(['widget-1']);
     });
 
@@ -115,7 +117,7 @@ describe('turnstileWidget', () => {
         const { api, calls } = fakeApi();
         win.turnstile = api;
         scope.IntersectionObserver = undefined;
-        turnstileWidget(mountForm(), { sitekey: 'key', appearance: 'always' });
+        turnstileWidget(() => ({ sitekey: 'key', appearance: 'always' }))(mountForm());
         await flush();
         expect(calls.render).toHaveLength(1);
         expect(calls.render[0].appearance).toBe('always');
@@ -126,7 +128,7 @@ describe('turnstileWidget', () => {
         const { api, calls } = fakeApi();
         win.turnstile = api;
         scope.IntersectionObserver = undefined;
-        turnstileWidget(mountForm(), { sitekey: '  ' });
+        turnstileWidget(() => ({ sitekey: '  ' }))(mountForm());
         await flush();
         expect(calls.render).toHaveLength(0);
     });
@@ -135,8 +137,8 @@ describe('turnstileWidget', () => {
         const { turnstileWidget } = await load();
         const { api, calls } = fakeApi();
         win.turnstile = api;
-        const widget = turnstileWidget(mountForm(), { sitekey: 'key' });
-        widget.destroy();
+        const widget = turnstileWidget(() => ({ sitekey: 'key' }))(mountForm()) as () => void;
+        widget();
         FakeObserver.last!.callback([{ isIntersecting: true }]);
         await flush();
         expect(calls.render).toHaveLength(0);
@@ -153,7 +155,7 @@ describe('turnstileWidget', () => {
         const error = console.error;
         console.error = (...args: unknown[]) => void logged.push(args);
         try {
-            turnstileWidget(mountForm(), { sitekey: 'key' });
+            turnstileWidget(() => ({ sitekey: 'key' }))(mountForm());
             await flush();
         } finally {
             console.error = error;
@@ -174,10 +176,10 @@ describe('turnstileWidget', () => {
         const logged = console.error;
         console.error = () => {};
         try {
-            turnstileWidget(mountForm(), {
+            turnstileWidget(() => ({
                 sitekey: 'key',
                 'error-callback': error => void errors.push(error)
-            });
+            }))(mountForm());
             await flush();
         } finally {
             console.error = logged;
@@ -196,17 +198,17 @@ describe('turnstileWidget', () => {
         win.turnstile = api;
         scope.IntersectionObserver = undefined;
         const node = mountForm();
-        const widget = turnstileWidget(node, { sitekey: 'key' });
+        const widget = turnstileWidget(() => ({ sitekey: 'key' }))(node) as () => void;
         await flush();
         api.remove = () => {
             throw new Error('x');
         };
-        widget.destroy();
-        const other = turnstileWidget(mountForm(), { sitekey: '' });
+        widget();
+        const other = turnstileWidget(() => ({ sitekey: '' }))(mountForm()) as () => void;
         api.remove = () => {
             throw new Error('y');
         };
-        other.destroy();
+        other();
         expect(calls.render).toHaveLength(1);
     });
 });
@@ -231,7 +233,7 @@ describe('resetTurnstile', () => {
         win.turnstile = api;
         scope.IntersectionObserver = undefined;
         const node = mountForm();
-        turnstileWidget(node, { sitekey: 'key' });
+        turnstileWidget(() => ({ sitekey: 'key' }))(node);
         node.style.opacity = '1';
         resetTurnstile(node);
         expect(node.style.opacity).toBe('0');
@@ -242,7 +244,7 @@ describe('resetTurnstile', () => {
         const { resetTurnstile, turnstileWidget } = await load();
         scope.IntersectionObserver = undefined;
         const node = mountForm();
-        turnstileWidget(node, { sitekey: 'key', appearance: 'always' });
+        turnstileWidget(() => ({ sitekey: 'key', appearance: 'always' }))(node);
         node.style.opacity = '1';
         resetTurnstile(node);
         expect(node.style.opacity).toBe('1');
