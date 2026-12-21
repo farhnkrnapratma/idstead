@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-import { type Tokens } from 'marked';
+import type { Tokens } from 'marked';
 
 export function cleanListItemHtml(html: string, loose: boolean): string {
     let cleaned = html.trim();

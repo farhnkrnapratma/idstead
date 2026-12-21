@@ -5,14 +5,13 @@
 import { afterEach, beforeEach, expect, mock, test } from 'bun:test';
 
 window.addEventListener('error', event => event.preventDefault());
-Element.prototype.animate = function () {
-    return {
+Element.prototype.animate = () =>
+    ({
         finished: Promise.resolve(),
         cancel() {},
         finish() {},
         onfinish: null
-    } as unknown as Animation;
-};
+    }) as unknown as Animation;
 process.on('uncaughtException', () => {});
 process.on('unhandledRejection', () => {});
 import { flushSync, mount, tick, unmount } from 'svelte';

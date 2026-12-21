@@ -6,7 +6,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 
 <script lang="ts">
     import MailingDialog from './MailingDialog.svelte';
-    import { type MailingCommand } from '#lib/mailing.ts';
+    import type { MailingCommand } from '#lib/mailing.ts';
     let mailingRequest = $state<MailingCommand | null>(null);
     import { onMount, tick } from 'svelte';
     import { spotlightStore } from '../stores/spotlightStore.svelte';

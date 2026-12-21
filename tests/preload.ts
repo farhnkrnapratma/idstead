@@ -73,12 +73,19 @@ Bun.plugin({
         }
         const noop = () => {};
         const asyncNoop = async () => {};
-        build.module('$app/env', () => ({
-            exports: { browser: true, dev: false, building: false, version: 'test' },
+        const appEnv: Record<string, Record<string, unknown>> = {
+            '$app/env': { browser: true, dev: false, building: false, version: 'test' },
+            '$app/env/public': {},
+            '$app/env/private': {}
+        };
+        build.onResolve({ filter: /^\$app\/env(\/public|\/private)?$/ }, ({ path }) => ({
+            path,
+            namespace: 'app-env'
+        }));
+        build.onLoad({ filter: /.*/, namespace: 'app-env' }, ({ path }) => ({
+            exports: appEnv[path] ?? {},
             loader: 'object'
         }));
-        build.module('$app/env/public', () => ({ exports: {}, loader: 'object' }));
-        build.module('$app/env/private', () => ({ exports: {}, loader: 'object' }));
         build.module('$app/state', () => ({
             exports: {
                 page: {

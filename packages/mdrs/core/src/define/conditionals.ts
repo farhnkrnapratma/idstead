@@ -45,8 +45,7 @@ const MAX_BLOCK_DEPTH = 16;
 const MAX_INLINE_DEPTH = 8;
 
 type Directive =
-    | { kind: 'if' | 'elif'; condition: string }
-    | { kind: 'else' | 'endif'; condition?: never };
+    { kind: 'if' | 'elif'; condition: string } | { kind: 'else' | 'endif'; condition?: never };
 
 const BLOCK_DIRECTIVE_LINE_RE = /^ {0,3}:::(if|elif|else|endif)(?:[ \t]+(\S.*?))?[ \t]*$/i;
 

@@ -6,8 +6,8 @@
     "type": "module",
     "sideEffects": ["**/*.css"],
     "peerDependencies": {
-        "@sveltejs/kit": "^3.5.2",
-        "svelte": "^5.60.2"
+        "@sveltejs/kit": "^3.5.3",
+        "svelte": "^5.63.0"
     },
     "svelte": "./src/index.ts",
     "exports": {
@@ -20,11 +20,11 @@
     "dependencies": {
         "@idstead/domain": "workspace:*",
         "@idstead/ui": "workspace:*",
-        "@lucide/svelte": "^1.90.0",
+        "@lucide/svelte": "^1.94.0",
         "@mdrs/core": "workspace:*",
         "@mdrs/dom": "workspace:*",
         "@mdrs/language-server": "^0.3.1",
-        "highlight.js": "^11.12.0",
+        "highlight.js": "^11.13.0",
         "katex": "^0.19.1"
     }
 }

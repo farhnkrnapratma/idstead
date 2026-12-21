@@ -275,12 +275,7 @@ export function shortcutKeyParts(spec: string, platform: Platform = 'other'): st
 }
 
 export type KeyIcon =
-    | 'Command'
-    | 'Option'
-    | 'ChevronUp'
-    | 'CornerDownLeft'
-    | 'ArrowRightToLine'
-    | 'ArrowBigUpDash';
+    'Command' | 'Option' | 'ChevronUp' | 'CornerDownLeft' | 'ArrowRightToLine' | 'ArrowBigUpDash';
 
 export interface KeyLabel {
     text: string;

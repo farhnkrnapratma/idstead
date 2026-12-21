@@ -23,8 +23,7 @@ export interface BannerInput {
 }
 
 type BannerSegment =
-    | { kind: 'text'; text: string; x: number }
-    | { kind: 'icon'; x: number; size: number };
+    { kind: 'text'; text: string; x: number } | { kind: 'icon'; x: number; size: number };
 
 export interface BannerRow {
     font: BannerFont;
@@ -180,7 +179,14 @@ export function bannerLayout(input: BannerInput, measure: Measure, hasIcon: bool
 }
 
 export function avatarSeed(name: string, profileId?: string | null): string {
-    return name.trim() || profileId || crypto.randomUUID();
+    return (
+        name.trim() ||
+        profileId ||
+        'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, token => {
+            const value = Math.floor(Math.random() * 16);
+            return (token === 'x' ? value : (value & 0x3) | 0x8).toString(16);
+        })
+    );
 }
 
 export async function fallbackFingerprint(

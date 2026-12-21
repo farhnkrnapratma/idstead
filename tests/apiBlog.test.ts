@@ -12,7 +12,7 @@ import {
     publicPostMeta,
     type ApiContext
 } from '../packages/lib/src/server/api/blog.ts';
-import { ApiRequestError } from '../packages/lib/src/server/api/params.ts';
+import type { ApiRequestError } from '../packages/lib/src/server/api/params.ts';
 
 const POST = {
     id: '0f8fad5b-d9cb-469f-a165-70867728950e',
