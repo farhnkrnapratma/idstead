@@ -29,14 +29,14 @@ SPDX-License-Identifier: AGPL-3.0-only
     <button
         type="button"
         onclick={() => consentStore.openCustomizeModal()}
-        use:shortcut={{ combo: item.combo, label: item.label }}
+        {@attach shortcut({ combo: item.combo, label: item.label })}
         class={linkClass}>
         {item.label}
     </button>
 {:else}
     <a
         href={item.href}
-        use:shortcut={{ combo: item.combo, label: item.label }}
+        {@attach shortcut({ combo: item.combo, label: item.label })}
         class={linkClass}>
         {item.label}
     </a>

@@ -282,26 +282,6 @@ function register(entry: Omit<ShortcutEntry, 'id' | 'order'>): string {
     return id;
 }
 
-function update(id: string, patch: Partial<Omit<ShortcutEntry, 'id'>>) {
-    const existing = entries.get(id);
-    if (!existing) return;
-    const sameCombos =
-        !patch.combos ||
-        (existing.combos.length === patch.combos.length &&
-            existing.combos.every((c, i) => c === patch.combos![i]));
-    if (
-        sameCombos &&
-        (patch.group === undefined || existing.group === patch.group) &&
-        (patch.chordKey === undefined || existing.chordKey === patch.chordKey) &&
-        (patch.label === undefined || existing.label === patch.label) &&
-        (patch.scope === undefined || existing.scope === patch.scope) &&
-        (patch.element === undefined || existing.element === patch.element)
-    ) {
-        return;
-    }
-    entries.set(id, { ...existing, ...patch });
-}
-
 function unregister(id: string) {
     entries.delete(id);
 }
@@ -424,7 +404,6 @@ export const shortcutStore = {
         catalogOpen = value;
     },
     register,
-    update,
     unregister,
     registerCommand,
     runCommand,

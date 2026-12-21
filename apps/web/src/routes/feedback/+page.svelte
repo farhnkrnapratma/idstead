@@ -16,7 +16,7 @@ SPDX-License-Identifier: AGPL-3.0-only
         PenLine,
         CodeXml,
         ClockFading,
-        Link2Off,
+        LinkHorizontalOff,
         Bug,
         CircleQuestionMark,
         MessageSquareWarning
@@ -140,7 +140,7 @@ SPDX-License-Identifier: AGPL-3.0-only
         {
             value: 'Broken link',
             label: 'Broken links',
-            icon: Link2Off,
+            icon: LinkHorizontalOff,
             description: '404 links, invalid references, or missing static download files.'
         },
         {
@@ -326,10 +326,10 @@ SPDX-License-Identifier: AGPL-3.0-only
                                 <button
                                     type="button"
                                     onclick={() => selectCategory(category.value)}
-                                    use:shortcut={{
+                                    {@attach shortcut({
                                         combo: String(index + 1),
                                         label: category.label
-                                    }}
+                                    })}
                                     class="group relative flex cursor-pointer flex-col gap-1.5 rounded-md border border-line-subtle bg-surface p-3.5 text-left transition-all hover:border-accent hover:bg-surface-hover focus-visible:border-accent focus-visible:outline-none"
                                     aria-label="Select category: {category.label}">
                                     <div class="flex items-center gap-2">
@@ -487,14 +487,14 @@ SPDX-License-Identifier: AGPL-3.0-only
                                 };
                             }}
                             class="turnstile-widget select-none"
-                            use:turnstileWidget={{
+                            {@attach turnstileWidget(() => ({
                                 sitekey: turnstileSiteKey,
                                 action: 'feedback',
                                 size: 'flexible',
                                 theme: 'auto',
                                 appearance: 'interaction-only',
                                 execution: 'execute'
-                            }}>
+                            }))}>
                         </div>
                     {/if}
 

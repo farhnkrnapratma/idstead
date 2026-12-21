@@ -60,7 +60,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     class={className}>
     {#snippet trigger({ isOpen, toggle })}
         {#if triggerIcon}
-            {@const TriggerIcon = triggerIcon}
+            {const TriggerIcon = $derived(triggerIcon)}
             <IconButton
                 ariaLabel={label}
                 size="sm"

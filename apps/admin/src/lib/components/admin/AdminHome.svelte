@@ -425,7 +425,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                         data={feed.data.items as unknown as Record<string, unknown>[]}
                         onRowSelect={row => onNavigate(area, String(row.id))}>
                         {#snippet cell(row, key)}
-                            {@const item = row as unknown as WorkspaceRow}
+                            {const item = $derived(row as unknown as WorkspaceRow)}
                             {#if key === 'page'}
                                 <span title={item.title}>{item.title}</span>
                             {:else if key === 'author'}

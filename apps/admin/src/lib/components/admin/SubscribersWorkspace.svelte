@@ -314,7 +314,7 @@ SPDX-License-Identifier: AGPL-3.0-only
             </FilterToolbar>
         {/snippet}
         {#snippet cell(row, key)}
-            {@const item = subscriber(row)}
+            {const item = $derived(subscriber(row))}
             {#if key === 'status'}
                 <Badge variant={STATUS_VARIANTS[item.status]}>{STATUS_LABELS[item.status]}</Badge>
             {:else if key === 'created_at'}

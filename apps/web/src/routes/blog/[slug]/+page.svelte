@@ -823,8 +823,8 @@ SPDX-License-Identifier: AGPL-3.0-only
                         </h3>
                         <div class="relative z-0 grid grid-cols-1 gap-3 sm:auto-rows-fr sm:gap-4">
                             {#each relatedPosts as related (related.id)}
-                                {@const relatedScope = `related-${related.id}`}
-                                <div use:focusScope={relatedScope}>
+                                {const relatedScope = $derived(`related-${related.id}`)}
+                                <div {@attach focusScope(relatedScope)}>
                                     <ContentCard
                                         {...postCard({
                                             ...related,
@@ -931,14 +931,14 @@ SPDX-License-Identifier: AGPL-3.0-only
                                         node => (turnstileEl = node)
                                     )}
                                     class="turnstile-widget select-none"
-                                    use:turnstileWidget={{
+                                    {@attach turnstileWidget(() => ({
                                         sitekey: turnstileSiteKey,
                                         size: 'flexible',
                                         action: 'blog-comment',
                                         theme: 'auto',
                                         appearance: 'interaction-only',
                                         execution: 'execute'
-                                    }}>
+                                    }))}>
                                 </div>
 
                                 <ConsentNotice action="posting a comment" />
@@ -1003,11 +1003,11 @@ SPDX-License-Identifier: AGPL-3.0-only
                                         feedbackMessage = null;
                                         commentContent = '';
                                     }}
-                                    use:shortcut={{
+                                    {@attach shortcut({
                                         combo: 'R',
                                         scope: `comment-${comment.id}`,
                                         label: 'Reply'
-                                    }}
+                                    })}
                                     class="relative cursor-pointer font-bold text-fg-muted transition-colors hover:text-fg-accent focus-visible:outline-none">
                                     Reply
                                 </button>
@@ -1093,14 +1093,14 @@ SPDX-License-Identifier: AGPL-3.0-only
                                                 node => (turnstileEl = node)
                                             )}
                                             class="turnstile-widget select-none"
-                                            use:turnstileWidget={{
+                                            {@attach turnstileWidget(() => ({
                                                 sitekey: turnstileSiteKey,
                                                 size: 'flexible',
                                                 action: 'blog-comment-reply',
                                                 theme: 'auto',
                                                 appearance: 'interaction-only',
                                                 execution: 'execute'
-                                            }}>
+                                            }))}>
                                         </div>
 
                                         <ConsentNotice action="posting a reply" />

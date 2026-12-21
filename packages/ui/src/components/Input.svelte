@@ -119,13 +119,13 @@ SPDX-License-Identifier: AGPL-3.0-only
         bind:value
         {disabled}
         placeholder={field.isFloating ? ' ' : placeholder}
-        use:shortcut={{
+        {@attach shortcut({
             combo: keyboardShortcut,
             scope: shortcutScope,
             label: shortcutLabel,
             placement: 'inline',
             disabled: Boolean(disabled)
-        }}
+        })}
         class={cn(
             'border border-line-subtle bg-surface text-fg shadow-button-surface transition-colors focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 ',
             fullWidth ? 'w-full min-w-0' : '',

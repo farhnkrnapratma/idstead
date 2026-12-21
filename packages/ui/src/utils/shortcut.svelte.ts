@@ -2,6 +2,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import { untrack } from 'svelte';
+import type { Attachment } from 'svelte/attachments';
 import { shortcutStore } from '../stores/shortcutStore.svelte.ts';
 import { platformStore } from '../stores/platformStore.svelte.ts';
 import { keyLabel, sequenceStep } from '../shortcuts.ts';
@@ -147,135 +149,133 @@ function resolveLabel(node: HTMLElement, label?: string): string {
     );
 }
 
-export function shortcut(node: HTMLElement, params: ShortcutParams = {}) {
-    let id: string | null = null;
-    let badge: HTMLElement | null = null;
-    let rendered = '';
-    let placedFor = '';
-    let reservedPadding: string | null = null;
-    let placement: keyof typeof HINT_PLACEMENT = params.placement ?? 'overhang';
+export function shortcut(params: ShortcutParams = {}): Attachment<HTMLElement> {
+    return node =>
+        untrack(() => {
+            let id: string | null = null;
+            let badge: HTMLElement | null = null;
+            let rendered = '';
+            let placedFor = '';
+            let reservedPadding: string | null = null;
+            const placement: keyof typeof HINT_PLACEMENT = params.placement ?? 'overhang';
 
-    const detach = () => {
-        if (id) shortcutStore.unregister(id);
-        id = null;
-    };
+            const detach = () => {
+                if (id) shortcutStore.unregister(id);
+                id = null;
+            };
 
-    const attach = (next: ShortcutParams) => {
-        const combos = comboList(next.combo);
-        if (!shortcutStore.enabled || next.disabled || (combos.length === 0 && !next.group)) {
-            detach();
-            renderHint();
-            return;
-        }
+            const attach = (next: ShortcutParams) => {
+                const combos = comboList(next.combo);
+                if (
+                    !shortcutStore.enabled ||
+                    next.disabled ||
+                    (combos.length === 0 && !next.group)
+                ) {
+                    detach();
+                    renderHint();
+                    return;
+                }
 
-        const sequence = next.group ? null : sequenceStep(combos[0] ?? '');
-        const entry = {
-            combos: sequence ? [] : combos,
-            group: sequence?.group ?? next.group,
-            chordKey: sequence?.key ?? next.chordKey?.toLowerCase(),
-            label: resolveLabel(node, next.label),
-            scope: next.scope ?? inheritedScope(node),
-            element: node
-        };
+                const sequence = next.group ? null : sequenceStep(combos[0] ?? '');
+                const entry = {
+                    combos: sequence ? [] : combos,
+                    group: sequence?.group ?? next.group,
+                    chordKey: sequence?.key ?? next.chordKey?.toLowerCase(),
+                    label: resolveLabel(node, next.label),
+                    scope: next.scope ?? inheritedScope(node),
+                    element: node
+                };
 
-        if (id) shortcutStore.update(id, entry);
-        else id = shortcutStore.register(entry);
-        renderHint();
-    };
+                id = shortcutStore.register(entry);
+                renderHint();
+            };
 
-    const renderHint = () => {
-        void shortcutStore.altHeld;
-        void shortcutStore.leaderArmed;
-        void shortcutStore.pendingGroup;
-        const platform = platformStore.current;
-        const parts = (id ? shortcutStore.hintFor(id) : []).map(token =>
-            badgeText(token, platform)
-        );
-        if (parts.length === 0) {
-            removeBadge();
-            return;
-        }
-        if (!badge) {
-            badge = document.createElement('span');
-            badge.setAttribute('aria-hidden', 'true');
-            badge.dataset.shortcutHint = '';
-        }
-        const signature = parts.join(' ');
-        if (signature !== rendered) {
-            badge.replaceChildren(
-                ...parts.map(part => {
-                    const segment = document.createElement('kbd');
-                    segment.className = `${KEY_SEGMENT_CLASS} ${HINT_TONE}`;
-                    segment.textContent = part;
-                    return segment;
-                })
-            );
-            rendered = signature;
-        }
-        const moved = badge.parentElement !== node;
-        if (moved) node.appendChild(badge);
-        if (moved || signature !== placedFor) place(signature);
-    };
+            const renderHint = () => {
+                void shortcutStore.altHeld;
+                void shortcutStore.leaderArmed;
+                void shortcutStore.pendingGroup;
+                const platform = platformStore.current;
+                const parts = (id ? shortcutStore.hintFor(id) : []).map(token =>
+                    badgeText(token, platform)
+                );
+                if (parts.length === 0) {
+                    removeBadge();
+                    return;
+                }
+                if (!badge) {
+                    badge = document.createElement('span');
+                    badge.setAttribute('aria-hidden', 'true');
+                    badge.dataset.shortcutHint = '';
+                }
+                const signature = parts.join(' ');
+                if (signature !== rendered) {
+                    badge.replaceChildren(
+                        ...parts.map(part => {
+                            const segment = document.createElement('kbd');
+                            segment.className = `${KEY_SEGMENT_CLASS} ${HINT_TONE}`;
+                            segment.textContent = part;
+                            return segment;
+                        })
+                    );
+                    rendered = signature;
+                }
+                const moved = badge.parentElement !== node;
+                if (moved) node.appendChild(badge);
+                if (moved || signature !== placedFor) place(signature);
+            };
 
-    const place = (signature: string) => {
-        if (!badge) return;
-        const current = badge;
-        current.className = `${HINT_BASE} ${HINT_POSITIONS.topEnd}`;
-        const narrow = current.offsetWidth > node.offsetWidth - 8;
-        const options = candidatesFor(placement, narrow);
-        let chosen = options[0];
-        let best = Infinity;
-        for (const option of options) {
-            current.className = `${HINT_BASE} ${HINT_POSITIONS[option]}`;
-            const rect = current.getBoundingClientRect();
-            const score =
-                (collides(current, rect) ? 1e6 : 0) +
-                clippedArea(current, rect) * 10 +
-                (option === 'inline' ? 0 : coverage(current, rect));
-            if (score < best) {
-                best = score;
-                chosen = option;
-            }
-            if (score === 0) break;
-        }
-        current.className = `${HINT_BASE} ${HINT_POSITIONS[chosen]}`;
-        if (chosen === 'inline') {
-            reservedPadding ??= node.style.paddingInlineEnd;
-            node.style.paddingInlineEnd = `${current.offsetWidth + 8}px`;
-        }
-        placedFor = signature;
-    };
+            const place = (signature: string) => {
+                if (!badge) return;
+                const current = badge;
+                current.className = `${HINT_BASE} ${HINT_POSITIONS.topEnd}`;
+                const narrow = current.offsetWidth > node.offsetWidth - 8;
+                const options = candidatesFor(placement, narrow);
+                let chosen = options[0];
+                let best = Infinity;
+                for (const option of options) {
+                    current.className = `${HINT_BASE} ${HINT_POSITIONS[option]}`;
+                    const rect = current.getBoundingClientRect();
+                    const score =
+                        (collides(current, rect) ? 1e6 : 0) +
+                        clippedArea(current, rect) * 10 +
+                        (option === 'inline' ? 0 : coverage(current, rect));
+                    if (score < best) {
+                        best = score;
+                        chosen = option;
+                    }
+                    if (score === 0) break;
+                }
+                current.className = `${HINT_BASE} ${HINT_POSITIONS[chosen]}`;
+                if (chosen === 'inline') {
+                    reservedPadding ??= node.style.paddingInlineEnd;
+                    node.style.paddingInlineEnd = `${current.offsetWidth + 8}px`;
+                }
+                placedFor = signature;
+            };
 
-    const removeBadge = () => {
-        badge?.remove();
-        badge = null;
-        rendered = '';
-        placedFor = '';
-        if (reservedPadding !== null) {
-            node.style.paddingInlineEnd = reservedPadding;
-            reservedPadding = null;
-        }
-    };
+            const removeBadge = () => {
+                badge?.remove();
+                badge = null;
+                rendered = '';
+                placedFor = '';
+                if (reservedPadding !== null) {
+                    node.style.paddingInlineEnd = reservedPadding;
+                    reservedPadding = null;
+                }
+            };
 
-    attach(params);
+            attach(params);
 
-    const stopEffect = $effect.root(() => {
-        $effect(() => {
-            renderHint();
+            const stopEffect = $effect.root(() => {
+                $effect(() => {
+                    renderHint();
+                });
+            });
+
+            return () => {
+                stopEffect();
+                removeBadge();
+                detach();
+            };
         });
-    });
-
-    return {
-        update(next: ShortcutParams = {}) {
-            const nextPlacement = next.placement ?? 'overhang';
-            if (nextPlacement !== placement) placedFor = '';
-            placement = nextPlacement;
-            attach(next);
-        },
-        destroy() {
-            stopEffect();
-            removeBadge();
-            detach();
-        }
-    };
 }

@@ -8,7 +8,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     import FieldLabelText from './FieldLabelText.svelte';
     import { resolveFormField } from './formField.svelte.ts';
     import type { HTMLTextareaAttributes } from 'svelte/elements';
-    import { autoResize } from '../utils/actions.ts';
+    import { autoResize } from '../utils/attachments.ts';
     import { cn } from '../utils/cn';
 
     interface Props extends HTMLTextareaAttributes {
@@ -55,7 +55,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     {#if useAutoResize}
         <textarea
             id={fieldId}
-            use:autoResize={value}
+            {@attach autoResize(value)}
             bind:value
             {rows}
             {disabled}

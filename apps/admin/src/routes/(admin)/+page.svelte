@@ -3856,12 +3856,12 @@ SPDX-License-Identifier: AGPL-3.0-only
                                                     <div
                                                         class="flex flex-wrap items-center gap-1.5 pt-1">
                                                         {#each post.tags as tag (tag)}
-                                                            {@const cleanTag =
-                                                                decodeHtmlEntities(tag)}
-                                                            {@const isSelected =
-                                                                filterStore.filters[
+                                                            {const cleanTag =
+                                                                $derived(decodeHtmlEntities(tag))}
+                                                            {const isSelected =
+                                                                $derived(filterStore.filters[
                                                                     'tag'
-                                                                ]?.includes(tag) ?? false}
+                                                                ]?.includes(tag) ?? false)}
                                                             <Tag
                                                                 variant={isSelected ?
                                                                     'accent-active'

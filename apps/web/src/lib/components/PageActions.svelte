@@ -13,7 +13,7 @@ SPDX-License-Identifier: AGPL-3.0-only
         CopyCheck,
         FileText,
         Hash,
-        Link2,
+        LinkHorizontal,
         ScanText,
         TextAlignStart
     } from '@lucide/svelte';
@@ -160,7 +160,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                         id: 'url',
                         label: 'Copy URL',
                         description: 'Link to this page',
-                        icon: Link2,
+                        icon: LinkHorizontal,
                         shortcut: {
                             group: 'copy',
                             chordKey: argKey('/copy', 'url'),
@@ -265,7 +265,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                 rel={item.external ? 'noopener noreferrer' : undefined}
                 data-sveltekit-reload={item.external ? undefined : true}
                 tabindex="-1"
-                use:shortcut={item.shortcut}>
+                {@attach shortcut(item.shortcut)}>
                 {item.label}
             </a>
         {:else}
@@ -273,7 +273,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                 type="button"
                 tabindex="-1"
                 onclick={item.run}
-                use:shortcut={item.shortcut}>
+                {@attach shortcut(item.shortcut)}>
                 {item.label}
             </button>
         {/if}
@@ -287,7 +287,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     <button
         type="button"
         onclick={copyPage}
-        use:shortcut={{ group: 'copy', chordKey: argKey('/copy', 'md'), label: 'Copy page' }}
+        {@attach shortcut({ group: 'copy', chordKey: argKey('/copy', 'md'), label: 'Copy page' })}
         class="relative inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-l-md border border-line-subtle bg-surface px-2.5 text-xs font-medium text-fg-secondary transition-colors hover:z-10 hover:border-accent hover:bg-surface-hover hover:text-fg-accent focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none max-sm:w-8 max-sm:justify-center max-sm:px-0">
         {#if copied === 'markdown'}
             <CopyCheck class="size-3.5 text-fg-accent" />
@@ -305,7 +305,7 @@ SPDX-License-Identifier: AGPL-3.0-only
             <button
                 type="button"
                 onclick={toggle}
-                use:shortcut={{ combo: buttonKey('moreActions'), label: 'More page actions' }}
+                {@attach shortcut({ combo: buttonKey('moreActions'), label: 'More page actions' })}
                 aria-label="More page actions"
                 aria-expanded={isOpen}
                 aria-haspopup="dialog"
@@ -330,10 +330,10 @@ SPDX-License-Identifier: AGPL-3.0-only
                         <hr class="my-0.5 border-line-subtle" />
                     {/if}
                     {#each group as item (item.id)}
-                        {@const rowClass = cn(
+                        {const rowClass = $derived(cn(
                             'flex w-full cursor-pointer items-center gap-3 px-3 py-1.5 text-left no-underline transition-colors focus-visible:outline-none',
                             MENU_ITEM_TONE_CLASSES.default
-                        )}
+                        ))}
                         {#if item.href}
                             <a
                                 href={item.href}
@@ -341,7 +341,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                 rel={item.external ? 'noopener noreferrer' : undefined}
                                 data-sveltekit-reload={item.external ? undefined : true}
                                 onclick={close}
-                                use:shortcut={item.shortcut}
+                                {@attach shortcut(item.shortcut)}
                                 class={rowClass}>
                                 <span
                                     class="inline-flex size-7 shrink-0 items-center justify-center rounded-md border border-line-subtle text-fg-secondary">
@@ -369,7 +369,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                     close();
                                     item.run?.();
                                 }}
-                                use:shortcut={item.shortcut}
+                                {@attach shortcut(item.shortcut)}
                                 class={rowClass}>
                                 <span
                                     class="inline-flex size-7 shrink-0 items-center justify-center rounded-md border border-line-subtle text-fg-secondary">

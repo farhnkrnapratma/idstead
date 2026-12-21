@@ -130,7 +130,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
         </div>
         <div class="mdrs-snippets-actions">
             {#if current.downloadUrl}
-                {@const url = current.downloadUrl}
+                {const url = $derived(current.downloadUrl)}
                 <button
                     type="button"
                     class={CODE_ICON_BUTTON_CLASS}

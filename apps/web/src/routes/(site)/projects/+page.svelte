@@ -177,7 +177,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     siteUrl={data.author?.siteUrl || ''} />
 
 {#snippet filterableTag(tag: string)}
-    {@const isSelected = projectFilterStore.filters['tag']?.includes(tag) ?? false}
+    {const isSelected = $derived(projectFilterStore.filters['tag']?.includes(tag) ?? false)}
     <Tag
         variant={isSelected ? 'accent-active' : 'accent'}
         onclick={() => projectFilterStore.toggleMultiFilter('tag', tag)}
@@ -270,7 +270,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                         onClearFilters={() => projectFilterStore.clearAllFilters()} />
                 {:else}
                     <div
-                        use:staggerChildren
+                        {@attach staggerChildren}
                         class="stagger-children relative z-0 mt-2 grid grid-cols-1 gap-4 sm:auto-rows-fr">
                         {#each paginatedProjectList as project (project.name)}
                             {#snippet languageTag()}

@@ -51,7 +51,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                 )}>
                 <span class="flex min-w-0 items-center gap-2.5">
                     {#if item.componentIcon}
-                        {@const Icon = item.componentIcon}
+                        {const Icon = $derived(item.componentIcon)}
                         <span
                             class="flex size-8 shrink-0 items-center justify-center rounded-md border border-accent/30 bg-accent-subtle text-fg-accent">
                             <Icon class="size-4" />
@@ -92,7 +92,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                 onclick={item.onclick}
                 class="group flex min-w-0 cursor-pointer flex-col items-start gap-1.5 rounded-md border border-line-subtle bg-surface p-3 text-left transition-colors hover:border-accent hover:bg-accent-subtle/20 focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-focus-ring sm:p-4">
                 {#if item.componentIcon}
-                    {@const Icon = item.componentIcon}
+                    {const Icon = $derived(item.componentIcon)}
                     <span
                         class="flex size-8 items-center justify-center rounded-md border border-accent/30 bg-accent-subtle text-fg-accent">
                         <Icon class="size-4" />

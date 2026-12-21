@@ -307,9 +307,9 @@ SPDX-License-Identifier: AGPL-3.0-only
             </svg>
 
             {#each headings as heading, index (heading.id + '-' + index)}
-                {@const isActive = activeHeadingId === heading.id}
-                {@const depth = depths[index] ?? 0}
-                {@const previousDepth = index > 0 ? (depths[index - 1] ?? 0) : depth}
+                {const isActive = $derived(activeHeadingId === heading.id)}
+                {const depth = $derived(depths[index] ?? 0)}
+                {const previousDepth = $derived(index > 0 ? (depths[index - 1] ?? 0) : depth)}
 
                 <li>
                     {#if depth !== previousDepth}
@@ -359,11 +359,11 @@ SPDX-License-Identifier: AGPL-3.0-only
         class="sr-only"
         tabindex="-1"
         onclick={() => navigateToHeading(permalinkHeadingId)}
-        use:shortcut={{
+        {@attach shortcut({
             combo: buttonKey('permalinkHeading'),
             label: 'Go to linked section',
             disabled: !permalinkHeadingId
-        }}>
+        })}>
         Go to linked section
     </button>
     {#if collapsible}

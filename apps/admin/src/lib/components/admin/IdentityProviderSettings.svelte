@@ -285,7 +285,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                 </Button>
             {/snippet}
             {#snippet cell(row, key)}
-                {@const client = row as unknown as OidcClient}
+                {const client = $derived(row as unknown as OidcClient)}
                 {#if key === 'name'}
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="font-semibold text-fg">{client.name}</span>
@@ -343,7 +343,7 @@ SPDX-License-Identifier: AGPL-3.0-only
             columns={grantColumns}
             data={grants as unknown as Record<string, unknown>[]}>
             {#snippet cell(row, key)}
-                {@const grant = row as unknown as OidcGrant}
+                {const grant = $derived(row as unknown as OidcGrant)}
                 {#if key === 'clientName'}
                     <span class="font-semibold text-fg">{grant.clientName}</span>
                 {:else if key === 'scopes'}

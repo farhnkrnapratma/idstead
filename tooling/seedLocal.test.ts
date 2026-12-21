@@ -14,7 +14,7 @@ function migratedDatabase() {
     for (const file of readdirSync(dir)
         .filter(name => name.endsWith('.sql'))
         .sort()) {
-        db.exec(readFileSync(join(dir, file), 'utf8'));
+        db.run(readFileSync(join(dir, file), 'utf8'));
     }
     return db;
 }

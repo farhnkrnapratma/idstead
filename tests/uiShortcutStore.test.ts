@@ -105,26 +105,15 @@ describe('shortcutStore entries', () => {
         expect(target.clicks()).toBe(1);
     });
 
-    test('prefers a visible duplicate and survives update and unregister', () => {
+    test('prefers a visible duplicate', () => {
         const hidden = button('h', false);
         const shown = button('s', true);
-        const first = add({
-            combos: ['Shift+X'],
-            label: 'x',
-            scope: 'page',
-            element: hidden.element
-        });
+        add({ combos: ['Shift+X'], label: 'x', scope: 'page', element: hidden.element });
         add({ combos: ['Shift+X'], label: 'x', scope: 'page', element: shown.element });
-        shortcutStore.update(first, { label: 'x' });
-        shortcutStore.update(first, { combos: ['Shift+X'], group: undefined, chordKey: undefined });
-        shortcutStore.update('missing', { label: 'x' });
         leader();
         press('KeyX', { shiftKey: true });
         expect(shown.clicks()).toBe(1);
-        shortcutStore.update(first, { label: 'renamed', combos: ['Shift+W'], scope: 'page' });
-        leader();
-        press('KeyW', { shiftKey: true });
-        expect(hidden.clicks()).toBe(1);
+        expect(hidden.clicks()).toBe(0);
     });
 
     test('drops disconnected entries when registering new ones', () => {

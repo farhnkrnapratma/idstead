@@ -25,7 +25,7 @@ describe('turnstile with a configured site key', () => {
         const { api, calls } = fakeApi();
         win.turnstile = api;
         const node = mountForm();
-        turnstileWidget(node, { sitekey: undefined as never });
+        turnstileWidget(() => ({ sitekey: undefined as never }))(node);
         node.closest('form')!.dispatchEvent(new window.Event('focusin'));
         await flush();
         expect(calls.render[0]).toMatchObject({ sitekey: 'site', action: 'turnstile-spin-v2' });
@@ -38,7 +38,7 @@ describe('turnstile with a configured site key', () => {
         scope.IntersectionObserver = undefined;
         const seen: string[] = [];
         const node = mountForm();
-        turnstileWidget(node, {
+        turnstileWidget(() => ({
             sitekey: 'key',
             'before-interactive-callback': () => void seen.push('before'),
             'after-interactive-callback': () => void seen.push('after'),
@@ -46,7 +46,7 @@ describe('turnstile with a configured site key', () => {
             'error-callback': () => void seen.push('error'),
             'expired-callback': () => void seen.push('expired'),
             'timeout-callback': () => void seen.push('timeout')
-        });
+        }))(node);
         await flush();
         const options = calls.render[0];
         options['before-interactive-callback']!();
@@ -88,10 +88,10 @@ describe('turnstile with a configured site key', () => {
         const logged = console.error;
         console.error = () => {};
         try {
-            turnstileWidget(node, {
+            turnstileWidget(() => ({
                 sitekey: 'key',
                 'error-callback': error => void errors.push(error)
-            });
+            }))(node);
             const pending = executeTurnstile(node);
             await flush();
             document.head.querySelector('script')!.dispatchEvent(new window.Event('error'));
@@ -131,7 +131,7 @@ describe('turnstile with a configured site key', () => {
         win.turnstile = api;
         scope.IntersectionObserver = undefined;
         const node = mountForm();
-        turnstileWidget(node, { sitekey: 'key', execution: 'render' });
+        turnstileWidget(() => ({ sitekey: 'key', execution: 'render' }))(node);
         await flush();
         const pending = executeTurnstile(node);
         await flush();

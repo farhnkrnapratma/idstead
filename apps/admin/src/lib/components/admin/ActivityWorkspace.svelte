@@ -764,8 +764,8 @@ SPDX-License-Identifier: AGPL-3.0-only
                         :   'bg-notification-unread hover:bg-notification-unread-hover'}
                     onRowSelect={row => openEvent(row as unknown as WorkspaceRow)}>
                     {#snippet cell(row, key)}
-                        {@const entry = row as unknown as WorkspaceRow}
-                        {@const event = entry.event as AdminNotificationRow}
+                        {const entry = $derived(row as unknown as WorkspaceRow)}
+                        {const event = $derived(entry.event as AdminNotificationRow)}
                         {#if key === 'activity'}
                             <span class="flex items-center gap-1.5">
                                 <ActivityBadge
@@ -840,7 +840,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                     data={rows as unknown as Record<string, unknown>[]}
                     onRowSelect={row => open(row as unknown as WorkspaceRow)}>
                     {#snippet cell(row, key)}
-                        {@const item = row as unknown as WorkspaceRow}
+                        {const item = $derived(row as unknown as WorkspaceRow)}
                         {#if key === 'page'}
                             <span title={item.title}>{item.title}</span>
                         {:else if key === 'author'}
@@ -907,7 +907,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                         </Card>
                     {/if}
                     {#if area === 'reports' && detail.data.context}
-                        {@const commenter = detail.data.context.author || 'Anonymous'}
+                        {const commenter = $derived(detail.data.context.author || 'Anonymous')}
                         <Card density="compact">
                             <div class="flex items-start gap-2.5 sm:gap-3">
                                 <Avatar
@@ -1082,7 +1082,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                 onclick={() => updateDetail({})}>
                 Showing one event · Show all
             </Button>{/if}
-        {@const empty = !detail.data.items.length}
+        {const empty = $derived(!detail.data.items.length)}
         {#if area === 'notifications'}
             <DataTable
                 title={historyTitle}
@@ -1097,8 +1097,8 @@ SPDX-License-Identifier: AGPL-3.0-only
                     :   'bg-notification-unread hover:bg-notification-unread-hover'}
                 onRowSelect={row => openHistoryEvent(row as unknown as WorkspaceRow)}>
                 {#snippet cell(row, key)}
-                    {@const entry = row as unknown as WorkspaceRow}
-                    {@const event = entry.event as AdminNotificationRow}
+                    {const entry = $derived(row as unknown as WorkspaceRow)}
+                    {const event = $derived(entry.event as AdminNotificationRow)}
                     {#if key === 'activity'}
                         <ActivityBadge
                             kind={event.kind}
@@ -1194,7 +1194,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                     :   ''}
                 data={detail.data.items as unknown as Record<string, unknown>[]}>
                 {#snippet cell(row, key)}
-                    {@const item = row as unknown as WorkspaceRow}
+                    {const item = $derived(row as unknown as WorkspaceRow)}
                     {#if key === 'reason'}
                         <Badge
                             variant="custom"
@@ -1402,9 +1402,9 @@ SPDX-License-Identifier: AGPL-3.0-only
 {#snippet detailPagination()}{@render pagination(true)}{/snippet}
 
 {#snippet pagination(isDetail: boolean)}
-    {@const feed = isDetail ? detail : list}
-    {@const total = feed.data?.total ?? 0}
-    {@const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE))}
+    {const feed = $derived(isDetail ? detail : list)}
+    {const total = $derived(feed.data?.total ?? 0)}
+    {const totalPages = $derived(Math.max(1, Math.ceil(total / PAGE_SIZE)))}
     {#if feed.data}
         <Pagination
             page={Number(params.get(isDetail ? 'detailPage' : 'page') ?? '1')}
