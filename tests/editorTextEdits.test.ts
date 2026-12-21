@@ -9,8 +9,9 @@ import {
     cursorPosition,
     placeBlock,
     placeDefine,
-    insertIndent,
+    replaceRange,
     offsetAt,
+    shiftLines,
     toggleLinePrefix,
     verbatimFence,
     wrapSelection
@@ -107,12 +108,27 @@ describe('editor text edits', () => {
         expect(verbatimFence('a\n  :::::details\n::')).toBe('::::::');
     });
 
-    test('insertIndent replaces the selection with the indent', () => {
-        expect(insertIndent('ab', 1, 1, '    ')).toEqual({
+    test('replaceRange replaces the selection with the text', () => {
+        expect(replaceRange('ab', 1, 1, '    ')).toEqual({
             value: 'a    b',
             selectionStart: 5,
             selectionEnd: 5
         });
+    });
+
+    test('shiftLines indents and outdents every selected line', () => {
+        expect(shiftLines('a\nb\nc', 0, 3, '  ', false)).toEqual({
+            value: '  a\n  b\nc',
+            selectionStart: 2,
+            selectionEnd: 7
+        });
+        expect(shiftLines('  a\n b\n\tc', 1, 9, '  ', true)).toEqual({
+            value: 'a\nb\nc',
+            selectionStart: 0,
+            selectionEnd: 5
+        });
+        expect(shiftLines('    a', 4, 4, '\t', true).value).toBe('a');
+        expect(shiftLines('a', 1, 1, '  ', true).value).toBe('a');
     });
 
     test('continueBlock continues bullets, numbers, tasks and quotes', () => {

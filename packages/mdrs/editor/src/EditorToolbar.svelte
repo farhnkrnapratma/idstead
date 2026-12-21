@@ -5,227 +5,118 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 -->
 
 <script lang="ts">
-    import {
-        Baseline,
-        Bold,
-        ChevronDown,
-        Code,
-        Heading,
-        Heading1,
-        Heading2,
-        Heading3,
-        Heading4,
-        Heading5,
-        Heading6,
-        Highlighter,
-        Image as ImageIcon,
-        Italic,
-        Keyboard,
-        LinkHorizontal as LinkIcon,
-        List,
-        ListOrdered,
-        ListTodo,
-        Minus,
-        Quote,
-        SquareCode,
-        Strikethrough,
-        Subscript,
-        Superscript,
-        Table as TableIcon,
-        Underline,
-        Video
-    } from '@lucide/svelte';
-    import type { DropdownAction } from '@idstead/ui/components/Dropdown.svelte';
-    import { assetAltText } from '@idstead/domain/assetNaming.ts';
-    import type { Component } from 'svelte';
-    import Dropdown from '@idstead/ui/components/Dropdown.svelte';
-    import { assetMarkdown } from './textEdits';
+    import { cn } from '@idstead/ui/utils/cn.ts';
+    import EditorMenu from './EditorMenu.svelte';
+    import type { EditorMenu as Menu, EditorMenuItem, EditorMode } from './menu';
 
     interface Props {
-        insert: (prefix: string, suffix?: string) => void;
-        prefixLines: (prefix: string) => void;
-        insertBlock: (opening: string, closing?: string) => void;
-        onImageUpload?: (file: File) => Promise<string | null>;
-        onVideoUpload?: (file: File) => Promise<string | null>;
+        mode?: EditorMode;
+        menus: () => Menu[];
     }
 
-    let {
-        insert,
-        prefixLines,
-        insertBlock,
-        onImageUpload, onVideoUpload }: Props = $props();
+    let { mode = $bindable('editor'), menus }: Props = $props();
 
-    let imageFileInput = $state<HTMLInputElement | null>(null);
-    let videoFileInput = $state<HTMLInputElement | null>(null);
+    let open = $state<string | null>(null);
+    const triggers: Record<string, HTMLButtonElement> = $state({});
+    const names = $derived(menus().map(menu => menu.name));
+    const openMenu = $derived(open ? menus().find(menu => menu.name === open) : undefined);
 
-    function handleImageClick() {
-        if (onImageUpload) imageFileInput?.click();
-        else insert('![', '](url)');
+    const tab = (active: boolean) =>
+        cn(
+            'editor-tab touch-target relative inline-flex h-7 cursor-pointer items-center rounded-sm px-3 font-mono text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:outline-none sm:px-4',
+            active ? 'bg-accent-strong text-on-accent! shadow-xs' : 'editor-tab-inactive'
+        );
+
+    function select(item: EditorMenuItem) {
+        open = null;
+        item.run?.();
     }
 
-    function handleVideoClick() {
-        if (onVideoUpload) videoFileInput?.click();
-        else insert('![Video](', ')');
+    function dismiss() {
+        const name = open;
+        open = null;
+        if (name) triggers[name]?.focus({ preventScroll: true });
     }
 
-    async function uploadAsset(
-        event: Event,
-        upload: ((file: File) => Promise<string | null>) | undefined,
-        fallbackAlt: string,
-        suffix: string
-    ) {
-        const input = event.target as HTMLInputElement;
-        const file = input.files?.[0];
-        if (!file || !upload) return;
-        try {
-            const url = await upload(file);
-            if (url) insert(`${assetMarkdown(url, assetAltText(file.name, fallbackAlt))}${suffix}`);
-        } catch {
-        } finally {
-            input.value = '';
+    function neighbour(name: string, direction: -1 | 1) {
+        const index = names.indexOf(name);
+        return names[(index + direction + names.length) % names.length];
+    }
+
+    function step(direction: -1 | 1) {
+        if (open) open = neighbour(open, direction);
+    }
+
+    function handleBarKeydown(event: KeyboardEvent) {
+        const name = Object.keys(triggers).find(key => triggers[key] === document.activeElement);
+        if (!name) return;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+            event.preventDefault();
+            triggers[neighbour(name, event.key === 'ArrowRight' ? 1 : -1)]?.focus({
+                preventScroll: true
+            });
+        } else if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            open = name;
         }
     }
-
-    const handleFileSelected = (event: Event) => uploadAsset(event, onImageUpload, 'Image', '');
-    const handleVideoFileSelected = (event: Event) =>
-        uploadAsset(event, onVideoUpload, 'Video', '\n');
-
-    interface Tool {
-        label: string;
-        icon: Component;
-        action: () => void;
-    }
-
-    const headingTools: Tool[] = [
-        { label: 'H1 heading', icon: Heading1, action: () => prefixLines('# ') },
-        { label: 'H2 heading', icon: Heading2, action: () => prefixLines('## ') },
-        { label: 'H3 heading', icon: Heading3, action: () => prefixLines('### ') }
-    ];
-
-    const moreHeadings: DropdownAction[] = [
-        { label: 'Heading 4', icon: Heading4, onSelect: () => prefixLines('#### ') },
-        { label: 'Heading 5', icon: Heading5, onSelect: () => prefixLines('##### ') },
-        { label: 'Heading 6', icon: Heading6, onSelect: () => prefixLines('###### ') }
-    ];
-
-    const textTools: Tool[] = [
-        { label: 'Bold', icon: Bold, action: () => insert('**', '**') },
-        { label: 'Italic', icon: Italic, action: () => insert('*', '*') },
-        { label: 'Underline', icon: Underline, action: () => insert('<u>', '</u>') },
-        { label: 'Strikethrough', icon: Strikethrough, action: () => insert('~~', '~~') },
-        { label: 'Inline code', icon: Code, action: () => insert('`', '`') }
-    ];
-
-    const moreTextStyles: DropdownAction[] = [
-        { label: 'Highlight', icon: Highlighter, onSelect: () => insert('<mark>', '</mark>') },
-        { label: 'Keyboard key', icon: Keyboard, onSelect: () => insert('<kbd>', '</kbd>') },
-        { label: 'Subscript', icon: Subscript, onSelect: () => insert('<sub>', '</sub>') },
-        { label: 'Superscript', icon: Superscript, onSelect: () => insert('<sup>', '</sup>') }
-    ];
-
-    const structureTools: Tool[] = [
-        { label: 'Bulleted list', icon: List, action: () => prefixLines('- ') },
-        { label: 'Numbered list', icon: ListOrdered, action: () => prefixLines('1. ') },
-        { label: 'Task list', icon: ListTodo, action: () => prefixLines('- [ ] ') },
-        { label: 'Blockquote', icon: Quote, action: () => prefixLines('> ') }
-    ];
-
-    const insertTools: Tool[] = [
-        { label: 'Insert link', icon: LinkIcon, action: () => insert('[', '](url)') },
-        { label: 'Insert image', icon: ImageIcon, action: handleImageClick },
-        { label: 'Insert video', icon: Video, action: handleVideoClick },
-        {
-            label: 'Insert table',
-            icon: TableIcon,
-            action: () =>
-                insertBlock('| Header 1 | Header 2 |\n| -------- | -------- |\n| Cell 1   | Cell 2   |')
-        },
-        { label: 'Code block', icon: SquareCode, action: () => insertBlock('```\n', '\n```') },
-        { label: 'Horizontal rule', icon: Minus, action: () => insertBlock('---') }
-    ];
 </script>
 
-{#snippet toolButton(tool: Tool)}
-    <button
-        type="button"
-        onclick={tool.action}
-        aria-label={tool.label}
-        class="touch-target relative flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors hover:bg-surface-hover/30 hover:text-fg">
-        <tool.icon class="size-4" />
-    </button>
-{/snippet}
-
-{#snippet separator()}
-    <div
-        class="mx-1 h-4 w-px shrink-0 bg-line-subtle"
-        aria-hidden="true">
-    </div>
-{/snippet}
-
-{#snippet menu(label: string, Icon: Component, actions: DropdownAction[])}
-    <Dropdown
-        ariaLabel={label}
-        {actions}>
-        {#snippet trigger({ isOpen, toggle })}
-            <button
-                type="button"
-                onclick={toggle}
-                aria-label={label}
-                aria-haspopup="menu"
-                aria-expanded={isOpen}
-                class="touch-target relative flex h-7 shrink-0 cursor-pointer items-center justify-center gap-0.5 rounded-md px-1 transition-colors hover:bg-surface-hover/30 hover:text-fg">
-                <Icon class="size-4" />
-                <ChevronDown
-                    class="size-3 transition-transform duration-200 {isOpen ? 'rotate-180' : ''}" />
-            </button>
-        {/snippet}
-    </Dropdown>
-{/snippet}
-
 <div
-    class="editor-chrome editor-toolbar flex min-h-10 items-stretch border-b p-0 text-xs select-none">
+    class="editor-chrome editor-toolbar flex min-h-10 items-center gap-2 rounded-t-md border-b px-2 py-1 text-xs select-none sm:px-3">
     <div
-        class="editor-toolbar-scroll flex min-w-0 flex-1 scrollbar-none items-center gap-1 overflow-x-auto px-2 py-1.5 sm:px-3"
-        role="toolbar"
-        aria-label="Formatting tools">
-        {#each headingTools as tool (tool.label)}
-            {@render toolButton(tool)}
+        class="editor-tab-list flex h-8 shrink-0 items-center rounded-md border p-0.5"
+        role="tablist"
+        aria-label="Markdown editor views">
+        <button
+            type="button"
+            role="tab"
+            aria-selected={mode === 'editor'}
+            class={tab(mode === 'editor')}
+            onclick={() => (mode = 'editor')}>
+            Edit
+        </button>
+        <button
+            type="button"
+            role="tab"
+            aria-selected={mode === 'preview'}
+            class={tab(mode === 'preview')}
+            onclick={() => (mode = 'preview')}>
+            Preview
+        </button>
+    </div>
+    <div
+        role="menubar"
+        tabindex="-1"
+        aria-label="Editor menu"
+        onkeydown={handleBarKeydown}
+        class="flex min-w-0 scrollbar-none items-center gap-0.5 overflow-x-auto">
+        {#each names as name (name)}
+            <button
+                bind:this={triggers[name]}
+                type="button"
+                role="menuitem"
+                aria-haspopup="menu"
+                aria-expanded={open === name}
+                onclick={() => (open = open === name ? null : name)}
+                onpointerenter={() => {
+                    if (open && open !== name) open = name;
+                }}
+                class="editor-tab editor-menu-trigger touch-target relative h-7 shrink-0 cursor-pointer rounded-md px-2.5 font-medium transition-colors focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:outline-none">
+                {name}
+            </button>
         {/each}
-        {@render menu('More headings (H4-H6)', Heading, moreHeadings)}
-
-        {@render separator()}
-
-        {#each textTools as tool (tool.label)}
-            {@render toolButton(tool)}
-        {/each}
-        {@render menu('More text styles', Baseline, moreTextStyles)}
-
-        {@render separator()}
-
-        {#each structureTools as tool (tool.label)}
-            {@render toolButton(tool)}
-        {/each}
-
-        {@render separator()}
-
-        {#each insertTools as tool (tool.label)}
-            {@render toolButton(tool)}
-        {/each}
-        <input
-            type="file"
-            bind:this={imageFileInput}
-            name="image-upload"
-            accept="image/png, image/webp, image/avif, image/jpeg, image/jpg"
-            onchange={handleFileSelected}
-            class="hidden"
-            aria-label="Upload image file" />
-        <input
-            type="file"
-            bind:this={videoFileInput}
-            name="video-upload"
-            accept="video/webm,.webm"
-            onchange={handleVideoFileSelected}
-            class="hidden"
-            aria-label="Upload video file" />
     </div>
 </div>
+
+{#if openMenu && triggers[openMenu.name]}
+    {#key openMenu.name}
+        <EditorMenu
+            anchor={triggers[openMenu.name]}
+            label={openMenu.name}
+            groups={openMenu.groups}
+            onselect={select}
+            ondismiss={dismiss}
+            onstep={step} />
+    {/key}
+{/if}

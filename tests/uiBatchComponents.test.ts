@@ -4,16 +4,12 @@
 
 import { afterEach, expect, test } from 'bun:test';
 import { flushSync, mount, tick, unmount } from 'svelte';
-import { EditorPreferences } from '../packages/mdrs/editor/src/preferences.svelte.ts';
 
 const RefineImage = (
     (await import('../packages/ui/src/components/RefineImage.svelte')) as { default: never }
 ).default;
 const CommentThread = (
     (await import('../packages/lib/src/components/CommentThread.svelte')) as { default: never }
-).default;
-const EditorViewBar = (
-    (await import('../packages/mdrs/editor/src/EditorViewBar.svelte')) as { default: never }
 ).default;
 
 const mounted: object[] = [];
@@ -91,21 +87,4 @@ test('comment thread lists replies, paging and report actions', async () => {
         flushSync();
     }
     await settle();
-}, 60000);
-
-test('editor view bar switches tabs and toggles editor preferences', async () => {
-    const preferences = new EditorPreferences();
-    mounted.push(
-        mount(EditorViewBar, {
-            target: document.body,
-            props: { preferences, onImport: () => {} } as never
-        })
-    );
-    await settle();
-    for (const button of [...document.querySelectorAll<HTMLButtonElement>('button')].slice(0, 10)) {
-        button.click();
-        flushSync();
-    }
-    await settle();
-    expect(preferences.ready).toBe(false);
 }, 60000);
