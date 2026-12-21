@@ -65,7 +65,7 @@ async function fetchRepoExtras(
     }
 
     let commits = 0;
-    let latestCommitSha: string | undefined = undefined;
+    let latestCommitSha: string | undefined;
     if (commitsRes?.ok) {
         try {
             const body = await commitsRes.json();

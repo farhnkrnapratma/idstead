@@ -11,9 +11,9 @@
     },
     "scripts": {
         "dev": "vite dev --port 5174",
-        "build": "vite build",
+        "build": "vite build && find .cloudflare/output -path '*/assets/*' -name '*.map' -delete",
         "preview": "vite preview",
-        "deploy": "wrangler deploy",
+        "deploy": "cf deploy --prebuilt",
         "prepare": "svelte-kit sync",
         "check": "svelte-kit sync && svelte-check --tsgo-experimental-api --tsconfig ./tsconfig.json --diagnostic-sources \"js,svelte\""
     },
@@ -23,28 +23,28 @@
         "@idstead/lib": "workspace:*",
         "@idstead/ui": "workspace:*",
         "@jsquash/avif": "^2.1.1",
-        "@lucide/svelte": "^1.90.0",
+        "@lucide/svelte": "^1.94.0",
         "@mdrs/core": "workspace:*",
         "@mdrs/dom": "workspace:*",
         "@mdrs/editor": "workspace:*",
-        "@sentry/sveltekit": "^11.26.0",
+        "@sentry/sveltekit": "^11.28.0",
         "blobatar": "^2.7.0",
         "d3-scale": "^4.0.3",
         "d3-shape": "^3.2.1",
-        "layerchart": "^2.16.0"
+        "layerchart": "^2.17.0"
     },
     "devDependencies": {
-        "@sveltejs/adapter-cloudflare": "^9.1.0",
-        "@sveltejs/kit": "^3.5.2",
+        "@sveltejs/adapter-cloudflare": "^10.0.1",
+        "@sveltejs/kit": "^3.5.3",
         "@sveltejs/vite-plugin-svelte": "^7.3.3",
         "@tailwindcss/vite": "^4.3.5",
-        "@typescript/native": "npm:typescript@^7.1.1-rc",
+        "@typescript/native": "npm:typescript@^7.1.2",
         "openpgp": "^6.3.3",
-        "svelte": "^5.60.2",
-        "svelte-check": "^4.7.9",
+        "svelte": "^5.63.0",
+        "svelte-check": "^4.8.1",
         "typescript": "npm:@typescript/typescript6@^6.0.2",
-        "vite": "^8.4.2",
-        "wrangler": "^4.173.1"
+        "vite": "^8.4.4",
+        "wrangler": "^4.176.0"
     },
     "sideEffects": ["**/*.css"]
 }

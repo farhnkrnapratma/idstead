@@ -18,8 +18,7 @@ function themeBlock(theme: EffectiveTheme): string {
 }
 
 function hexByte(channel: number): string {
-    const encoded =
-        channel <= 0.0031308 ? 12.92 * channel : 1.055 * Math.pow(channel, 1 / 2.4) - 0.055;
+    const encoded = channel <= 0.0031308 ? 12.92 * channel : 1.055 * channel ** (1 / 2.4) - 0.055;
     return Math.round(Math.min(1, Math.max(0, encoded)) * 255)
         .toString(16)
         .padStart(2, '0');
