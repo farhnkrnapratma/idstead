@@ -16,10 +16,7 @@ import {
 const CONFIRM_RESEND_COOLDOWN_MS = 5 * 60 * 1000;
 
 export type SubscriptionOutcome =
-    | SubscriptionResult
-    | 'unavailable'
-    | 'record-failed'
-    | 'send-failed';
+    SubscriptionResult | 'unavailable' | 'record-failed' | 'send-failed';
 
 export async function requestSubscription(
     subscribers: SubscriberRepository,

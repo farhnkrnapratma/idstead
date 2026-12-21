@@ -13,14 +13,13 @@ mock.module('$app/env/public', () => ({ PUBLIC_API_BASE_URL: 'https://api.exampl
 const root = new URL('../', import.meta.url).pathname;
 const file = root + 'apps/admin/src/routes/(admin)/+page.svelte';
 
-Element.prototype.animate = function () {
-    return {
+Element.prototype.animate = () =>
+    ({
         finished: Promise.resolve(),
         cancel() {},
         finish() {},
         onfinish: null
-    } as unknown as Animation;
-};
+    }) as unknown as Animation;
 
 globalThis.fetch = (async (input: unknown, init?: RequestInit) => {
     const url = new URL(String(input), 'https://dom.test');

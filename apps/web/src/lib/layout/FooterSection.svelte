@@ -14,7 +14,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     import IconButton from '@idstead/ui/components/IconButton.svelte';
     import Button from '@idstead/ui/components/Button.svelte';
     import { themeStore } from '@idstead/ui/stores/themeStore.svelte.ts';
-    import { type SocialLink } from '#lib/author.ts';
+    import type { SocialLink } from '#lib/author.ts';
     import BrandIcon from '#lib/components/BrandIcon.svelte';
     import FooterSiteLink from './FooterSiteLink.svelte';
     import { COOKIES_ACTION, OTHER_GROUPS, PAGE_LINKS } from '../siteNavigation';

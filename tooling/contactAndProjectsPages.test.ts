@@ -16,14 +16,13 @@ const { default: ProjectsPage } = (await import(
 )) as { default: never };
 
 window.addEventListener('error', event => event.preventDefault());
-Element.prototype.animate = function () {
-    return {
+Element.prototype.animate = () =>
+    ({
         finished: Promise.resolve(),
         cancel() {},
         finish() {},
         onfinish: null
-    } as unknown as Animation;
-};
+    }) as unknown as Animation;
 process.on('uncaughtException', () => {});
 process.on('unhandledRejection', () => {});
 

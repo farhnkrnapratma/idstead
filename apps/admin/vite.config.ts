@@ -12,7 +12,7 @@ import { bundledOpenTelemetryApiPlugin } from '../../tooling/vite/opentelemetry-
 import { webpWasmPlugin } from '../../tooling/vite/webp-wasm-plugin.ts';
 
 const ENV_DIR = '../..';
-const LOCAL_STATE = '../../.wrangler/state/v3';
+const LOCAL_STATE = '../../.wrangler/state';
 
 export default defineConfig({
     envDir: ENV_DIR,
@@ -20,9 +20,10 @@ export default defineConfig({
         webpWasmPlugin(),
         bundledOpenTelemetryApiPlugin(),
         sentrySvelteKit({
+            adapter: 'other',
             authToken: process.env.SENTRY_AUTH_TOKEN,
             telemetry: false,
-            sourcemaps: { filesToDeleteAfterUpload: ['./.svelte-kit/*/client/**/*.map'] }
+            sourcemaps: { delete: true }
         }),
         tailwindcss(),
         sveltekit({
@@ -30,7 +31,7 @@ export default defineConfig({
                 runes: ({ filename }) =>
                     filename.split(/[/\\]/).includes('node_modules') ? undefined : true
             },
-            adapter: adapter({ platformProxy: { persist: { path: LOCAL_STATE } } }),
+            adapter: adapter({ persistState: { path: LOCAL_STATE } }),
             env: { dir: ENV_DIR },
             csp: { mode: 'hash', directives: { 'script-src': ['self'] } },
             tracing: { server: true }

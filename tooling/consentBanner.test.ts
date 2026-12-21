@@ -6,14 +6,13 @@ import { afterEach, expect, mock, test } from 'bun:test';
 import { flushSync, mount, tick, unmount } from 'svelte';
 
 mock.module('$app/env/public', () => ({ PUBLIC_API_BASE_URL: 'https://api.example.com' }));
-Element.prototype.animate = function () {
-    return {
+Element.prototype.animate = () =>
+    ({
         finished: Promise.resolve(),
         cancel() {},
         finish() {},
         onfinish: null
-    } as unknown as Animation;
-};
+    }) as unknown as Animation;
 
 const ConsentBanner = (
     (await import('../apps/web/src/lib/components/ConsentBanner.svelte')) as { default: never }

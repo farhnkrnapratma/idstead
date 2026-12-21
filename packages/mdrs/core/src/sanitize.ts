@@ -213,7 +213,6 @@ function cleanAttrs(
         } else if (name === 'target') {
             if (raw === '_blank') target = raw;
         } else if (name === 'rel') {
-            continue;
         } else if (name === 'type' && tag === 'button') {
             out += ' type="button"';
         } else if (name === 'role') {

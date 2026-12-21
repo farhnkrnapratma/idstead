@@ -372,10 +372,11 @@ async function deploy(config: InstanceConfig, secrets: Record<App, Record<string
             const file = path.join(directory, `${app}.json`);
             await Bun.write(file, JSON.stringify(secrets[app]), { mode: 0o600 });
             await chmod(file, 0o600);
-            await mustRun(['bunx', 'wrangler', 'deploy', '--secrets-file', file], {
-                cwd: path.join(ROOT, 'apps', app),
-                inherit: true
-            });
+            const command =
+                app === 'web' || app === 'admin'
+                    ? ['bunx', 'cf', 'deploy', '--prebuilt', '--secrets-file', file]
+                    : ['bunx', 'wrangler', 'deploy', '--secrets-file', file];
+            await mustRun(command, { cwd: path.join(ROOT, 'apps', app), inherit: true });
             planned(`deploy ${config.cloudflare.workers[app]}`);
         }
     } finally {

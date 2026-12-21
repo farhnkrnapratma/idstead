@@ -6,6 +6,7 @@ node_modules
 .output
 .wrangler
 .svelte-kit
+.cloudflare
 build
 dist
 .DS_Store

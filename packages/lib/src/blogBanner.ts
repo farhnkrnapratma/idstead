@@ -19,8 +19,7 @@ export const BANNER_PIXEL_LIMIT = 40_000_000;
 export const BANNER_QUALITIES = [0.8, 0.7, 0.6, 0.5, 0.4] as const;
 
 export type BannerChange =
-    | { operation: 'keep' | 'remove' }
-    | { operation: 'replace'; webp: Blob; avif: Blob };
+    { operation: 'keep' | 'remove' } | { operation: 'replace'; webp: Blob; avif: Blob };
 
 export function blogBannerAlt(title: string, excerpt?: string | null) {
     const description = excerpt?.trim();
