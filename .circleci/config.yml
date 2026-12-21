@@ -41,6 +41,7 @@ jobs:
     reuse:
         docker:
             - image: cimg/python:3.12
+        resource_class: small
         steps:
             - checkout
             - run: pip install --quiet reuse==6.3.0
@@ -62,20 +63,6 @@ jobs:
                       - ~/.bun/install/cache
             - run: bunx biome ci
             - run: bun run typecheck
-            - run: bun run test
-            - run: bun run build
-            - run: bun audit --audit-level=high
-
-    coverage:
-        executor: node-large
-        steps:
-            - checkout
-            - setup-bun
-            - restore_cache:
-                  keys:
-                      - bun-v1-{{ checksum "bun.lock" }}
-                      - bun-v1-
-            - run: bun install --frozen-lockfile
             - run: bun run coverage
             - run:
                   name: Upload coverage to Codecov
@@ -86,10 +73,13 @@ jobs:
                       chmod +x codecov
                       ./codecov upload-process --fail-on-error --disable-search --git-service github \
                           --slug farhnkrnapratma/idstead --file coverage/lcov.info
+            - run: bun run build
+            - run: bun audit --audit-level=high
 
     secrets:
         docker:
             - image: cimg/python:3.12
+        resource_class: small
         steps:
             - setup-trufflehog
             # CircleCI checks out a blobless clone, so trufflehog scans a full clone instead
@@ -124,8 +114,7 @@ workflows:
     ci:
         jobs:
             - reuse
-            - check
-            - coverage:
+            - check:
                   context: codecov
             - secrets
             - commitlint
