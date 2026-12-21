@@ -157,9 +157,7 @@ async function storedSignature(fileUrl: string) {
         try {
             const parsed = await parseDetachedSignature(await fetchBytes(`${fileUrl}.${ext}`));
             return { asc: parsed.asc, sig: parsed.sig };
-        } catch {
-            continue;
-        }
+        } catch {}
     }
     return null;
 }

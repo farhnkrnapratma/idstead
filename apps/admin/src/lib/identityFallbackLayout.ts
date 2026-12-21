@@ -23,8 +23,7 @@ export interface BannerInput {
 }
 
 type BannerSegment =
-    | { kind: 'text'; text: string; x: number }
-    | { kind: 'icon'; x: number; size: number };
+    { kind: 'text'; text: string; x: number } | { kind: 'icon'; x: number; size: number };
 
 export interface BannerRow {
     font: BannerFont;

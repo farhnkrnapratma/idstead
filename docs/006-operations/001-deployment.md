@@ -4,8 +4,8 @@ The [setup script](../001-getting-started/001-setup-script.md) deploys every Wor
 
 | Worker | Build | Deploy | Watch paths |
 | --- | --- | --- | --- |
-| `idstead-web` | `cd apps/web && bun run build` | `cd apps/web && bunx wrangler deploy` | `apps/web/*`, `packages/{lib,data,domain,ui}/*`, `packages/mdrs/{core,dom}/*` |
-| `idstead-admin` | `cd apps/admin && bun run build` | `cd apps/admin && bunx wrangler deploy` | `apps/admin/*`, `packages/*` |
+| `idstead-web` | `cd apps/web && bun run build` | `cd apps/web && bunx cf deploy --prebuilt` | `apps/web/*`, `packages/{lib,data,domain,ui}/*`, `packages/mdrs/{core,dom}/*`, `tooling/cloudflareConfig.ts` |
+| `idstead-admin` | `cd apps/admin && bun run build` | `cd apps/admin && bunx cf deploy --prebuilt` | `apps/admin/*`, `packages/*`, `tooling/cloudflareConfig.ts` |
 | `idstead-api` | `cd apps/api && bun run build` | `cd apps/api && bunx wrangler deploy` | `apps/api/*`, `packages/{lib,data,domain}/*`, `packages/mdrs/core/*` |
 | `idstead-jobs` | `cd apps/jobs && bun run build` | `cd apps/jobs && bunx wrangler deploy` | `apps/jobs/*`, `packages/{lib,data,domain}/*`, `packages/mdrs/core/*` |
 

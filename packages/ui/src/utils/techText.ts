@@ -667,7 +667,7 @@ export function createTechText(
         for (const cell of cells) {
             if (progress < cell.start || progress >= cell.land) continue;
             const u = (progress - cell.start) / (cell.land - cell.start);
-            const eased = 1 - Math.pow(1 - u, 4);
+            const eased = 1 - (1 - u) ** 4;
             const size = cell.size * (0.4 + 0.6 * eased);
             const x = cell.x + (cell.size - size) / 2 + cell.dx * (1 - eased);
             const y = cell.y + (cell.size - size) / 2 + cell.dy * (1 - eased);
@@ -720,7 +720,7 @@ export function createTechText(
         const strength = (word ? word.size : 120) * 11;
         kicks.push({ index, at: pulse, velocity: strength });
         for (let d = 1; d < glyphs.length; d++) {
-            const velocity = strength * Math.pow(KICK_DECAY, d);
+            const velocity = strength * KICK_DECAY ** d;
             if (velocity < 30) break;
             for (const j of [index - d, index + d]) {
                 if (j >= 0 && j < glyphs.length)
