@@ -15,7 +15,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     import * as publicEnv from '$app/env/public';
     import { apiUrl } from '#lib/apiConfig.ts';
     import { SquareTerminal, Quote } from '@lucide/svelte';
-    import { portal } from '@idstead/ui/utils/actions.ts';
+    import { portal } from '@idstead/ui/utils/attachments.ts';
 
     import { shortcutStore } from '@idstead/ui/stores/shortcutStore.svelte.ts';
     import { lockScroll } from '@idstead/ui/utils/scroll.ts';
@@ -955,7 +955,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 
 {#if isOpen}
     <div
-        use:portal
+        {@attach portal()}
         style:top={visualViewportTop !== null ? `${visualViewportTop}px` : undefined}
         style:height={visualViewportHeight !== null ? `${visualViewportHeight}px` : undefined}
         class="fixed inset-0 z-99999 flex items-start justify-center overscroll-contain p-4 transition-[top,height] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] sm:pt-[12vh]">

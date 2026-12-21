@@ -40,7 +40,7 @@ import {
     AtSign,
     Workflow,
     Bot,
-    PersonStanding,
+    PersonArmsSpread,
     Rocket
 } from '@lucide/svelte';
 import type { HelpCategory } from './types';
@@ -199,7 +199,7 @@ const helpCommandCategories: HelpCategory[] = [
                     'reset'
                 ],
                 actionQuery: '/a11y ',
-                icon: PersonStanding
+                icon: PersonArmsSpread
             },
             {
                 command: '/copy',

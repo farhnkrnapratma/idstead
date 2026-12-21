@@ -168,7 +168,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 <AuthorOgImage author={pageAuthor} />
 
 {#snippet filterableTag(tag: string)}
-    {@const isSelected = filters.filters['tag']?.includes(tag) ?? false}
+    {const isSelected = $derived(filters.filters['tag']?.includes(tag) ?? false)}
     <Tag
         variant={isSelected ? 'accent-active' : 'accent'}
         onclick={() => filters.toggleMultiFilter('tag', tag)}
@@ -278,7 +278,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                         onClearFilters={() => filters.clearAllFilters()} />
                 {:else}
                     <div
-                        use:staggerChildren
+                        {@attach staggerChildren}
                         class="stagger-children relative z-0 mt-2 grid grid-cols-1 gap-4 sm:auto-rows-fr">
                         {#each visiblePosts as post (post.id)}
                             <ContentCard

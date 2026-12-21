@@ -45,7 +45,9 @@ afterEach(() => {
 test('names the chord group while it waits for a badge key', async () => {
     const member = document.createElement('button');
     document.body.append(member);
-    const handle = shortcut(member, { group: 'args', chordKey: 'x', label: 'Grouped' } as never);
+    const detach = shortcut({ group: 'args', chordKey: 'x', label: 'Grouped' })(
+        member
+    ) as () => void;
     mounted.push(mount(ShortcutModeIndicator, { target: document.body, props: {} as never }));
     await settle();
     expect(document.body.textContent).not.toContain('Press the key shown on a badge.');
@@ -54,7 +56,7 @@ test('names the chord group while it waits for a badge key', async () => {
     expect(document.body.textContent).toContain('Press the key shown on a badge.');
     expect(document.body.textContent).toContain('to cancel');
     expect(document.body.textContent).not.toContain('for all shortcuts');
-    handle.destroy();
+    detach();
 });
 
 test('offers the shortcut catalog while the leader key waits for an action', async () => {

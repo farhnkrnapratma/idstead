@@ -165,12 +165,12 @@ describe('popoverPosition', () => {
             { top: 100, left: 300, width: 100, height: 20 },
             { w: 150, h: 100 }
         );
-        const action = popoverPosition(node, { matchWidth: true });
+        const detach = popoverPosition({ matchWidth: true })(node) as () => void;
         await settle();
         expect(node.getAttribute('data-placement')).toBe('bottom');
         expect(node.style.width).toBe('100px');
         expect(node.style.top).toBe('26px');
-        action.destroy();
+        detach();
     });
 
     test('flips above when there is no room below and centres without a suffix', async () => {
@@ -178,42 +178,51 @@ describe('popoverPosition', () => {
             { top: 700, left: 450, width: 100, height: 20 },
             { w: 200, h: 300 }
         );
-        const action = popoverPosition(node, { placement: 'bottom' });
+        const detach = popoverPosition({ placement: 'bottom' })(node) as () => void;
         await settle();
         expect(node.getAttribute('data-placement')).toBe('top');
         expect(node.style.left).toBe('-50px');
-        action.destroy();
+        detach();
     });
 
     test('honours top placement, falls back below, and clamps to the viewport', async () => {
         const { node } = layout({ top: 20, left: 900, width: 100, height: 20 }, { w: 300, h: 500 });
-        const action = popoverPosition(node, { placement: 'top-start', strategy: 'fixed' });
+        const detach = popoverPosition({ placement: 'top-start', strategy: 'fixed' })(
+            node
+        ) as () => void;
         await settle();
         expect(node.getAttribute('data-placement')).toBe('bottom');
         expect(Number.parseInt(node.style.left)).toBeLessThanOrEqual(700);
-        action.update({ placement: 'top-end', anchor: node.parentElement, offset: 2, padding: 4 });
+        detach();
+        const reattached = popoverPosition({
+            placement: 'top-end',
+            anchor: node.parentElement,
+            offset: 2,
+            padding: 4
+        })(node) as () => void;
         await settle();
-        action.update();
-        await settle();
-        action.destroy();
+        expect(node.getAttribute('data-placement')).toBe('bottom');
+        reattached();
     });
 
     test('keeps the popover inside the left edge and prefers top when it fits', async () => {
         const { node } = layout({ top: 600, left: 0, width: 20, height: 20 }, { w: 400, h: 100 });
-        const action = popoverPosition(node, { placement: 'top-end', autoMaxHeight: false });
+        const detach = popoverPosition({ placement: 'top-end', autoMaxHeight: false })(
+            node
+        ) as () => void;
         await settle();
         expect(node.getAttribute('data-placement')).toBe('top');
         expect(node.style.left).toBe('8px');
         expect(node.style.maxHeight).toBe('');
-        action.destroy();
+        detach();
     });
 
     test('does nothing without an anchor', async () => {
         const node = document.createElement('div');
-        const action = popoverPosition(node);
+        const detach = popoverPosition()(node) as () => void;
         await settle();
         expect(node.getAttribute('data-placement')).toBeNull();
-        action.destroy();
+        detach();
     });
 });
 

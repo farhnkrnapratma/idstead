@@ -35,7 +35,7 @@ import {
     ShieldUser,
     Lock,
     AtSign,
-    PersonStanding
+    PersonArmsSpread
 } from '@lucide/svelte';
 import { tick } from 'svelte';
 import type { SpotlightItem } from './types';
@@ -216,7 +216,7 @@ export function createDynamicCommandItems(
                                 );
                             }
                         },
-                        icon: PersonStanding,
+                        icon: PersonArmsSpread,
                         badge: 'Accessibility'
                     });
                 }
@@ -241,7 +241,7 @@ export function createDynamicCommandItems(
                             a11yStore.setFontScale(parsedScale as FontScale);
                             toastStore.show(`Text scale set to ${parsedScale}%`, 'success');
                         },
-                        icon: PersonStanding,
+                        icon: PersonArmsSpread,
                         badge: 'Accessibility'
                     });
                 } else {
@@ -256,7 +256,7 @@ export function createDynamicCommandItems(
                                     a11yStore.setFontScale(s);
                                     toastStore.show(`Text scale set to ${s}%`, 'success');
                                 },
-                                icon: PersonStanding,
+                                icon: PersonArmsSpread,
                                 badge: 'Accessibility'
                             });
                         }
@@ -274,7 +274,7 @@ export function createDynamicCommandItems(
                         a11yStore.reset();
                         toastStore.show('Accessibility settings reset to default', 'success');
                     },
-                    icon: PersonStanding,
+                    icon: PersonArmsSpread,
                     badge: 'Accessibility'
                 });
             }

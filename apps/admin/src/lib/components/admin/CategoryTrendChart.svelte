@@ -270,7 +270,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                 class="flex flex-col gap-1 rounded-md border border-line-subtle bg-surface px-2.5 py-1.5 text-xs shadow-md">
                                 <div class="font-medium text-fg">{point.label}</div>
                                 {#each series as s (s.key)}
-                                    {@const value = Number(point[s.key] ?? 0)}
+                                    {const value = $derived(Number(point[s.key] ?? 0))}
                                     {#if value > 0}
                                         <div class="flex items-center gap-1.5">
                                             <span

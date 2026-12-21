@@ -10,7 +10,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     import IconButton from './IconButton.svelte';
     import { cn } from '../utils/cn';
     import { MENU_ITEM_TONE_CLASSES } from '../utils/menuItemStyles';
-    import { portal } from '../utils/actions';
+    import { portal } from '../utils/attachments';
 
     interface MenuItem {
         label: string;
@@ -109,7 +109,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 {#if open}
     <div
         bind:this={menu}
-        use:portal
+        {@attach portal()}
         role="menu"
         tabindex="-1"
         style:top={position.top === undefined ? undefined : `${position.top}px`}
@@ -137,7 +137,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                             open = false;
                             item.onSelect();
                         }}>
-                        {#if item.icon}{@const Icon = item.icon}<Icon
+                        {#if item.icon}{const Icon = $derived(item.icon)}<Icon
                                 class="size-3.5 shrink-0" />{/if}
                         {item.label}
                         {#if item.selected}<Check class="ml-auto size-3.5 shrink-0" />{/if}

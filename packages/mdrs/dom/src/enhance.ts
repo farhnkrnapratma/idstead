@@ -17,15 +17,15 @@ function enhanceMarkdownDetails(container: ParentNode) {
         if (!summary) return;
         details.dataset.mdrsEnhanced = 'true';
         const scope = nextCodeScope('details');
-        focusScope(details, scope);
+        focusScope(scope)(details);
         const title =
             summary.querySelector('.mdrs-details-title')?.textContent?.trim() || 'section';
-        shortcut(summary, {
+        shortcut({
             combo: 'E',
             label: `Expand or collapse ${title}`,
             scope,
             placement: 'trailing'
-        });
+        })(summary);
     });
 }
 

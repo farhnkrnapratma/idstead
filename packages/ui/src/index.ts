@@ -76,7 +76,7 @@ export * from './stores/themeStore.svelte';
 export * from './stores/toastStore.svelte';
 export * from './stores/useFilterSort.svelte';
 export * from './themeColors';
-export * from './utils/actions';
+export * from './utils/attachments';
 export * from './utils/cn';
 export * from './utils/fileActions';
 export * from './utils/focusScope';

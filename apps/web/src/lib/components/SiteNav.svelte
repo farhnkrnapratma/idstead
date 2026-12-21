@@ -84,7 +84,7 @@ SPDX-License-Identifier: AGPL-3.0-only
             aria-label="Main"
             class="hidden items-center gap-0.5 md:flex">
             {#each PAGE_LINKS as link (link.href)}
-                {@const current = isCurrent(link.href)}
+                {const current = $derived(isCurrent(link.href))}
                 <Button
                     href={link.href}
                     type="ghost"

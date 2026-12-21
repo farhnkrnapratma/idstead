@@ -141,7 +141,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                     </text>
                                 {/each}
                                 {#each cells as cell (cell)}
-                                    {@const padding = 2}
+                                    {const padding = $derived(2)}
                                     <Rect
                                         x={cell.x + padding}
                                         y={cell.y + padding}

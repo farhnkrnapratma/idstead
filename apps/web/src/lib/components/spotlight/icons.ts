@@ -33,7 +33,7 @@ import {
     FileUser,
     Send,
     X,
-    Accessibility,
+    PersonWheelchairMobility,
     Type,
     Rss,
     Code,
@@ -78,7 +78,7 @@ import {
     AtSign,
     Workflow,
     Bot,
-    PersonStanding,
+    PersonArmsSpread,
     Rocket
 } from '@lucide/svelte';
 import type { ItemCategory } from './types';
@@ -134,7 +134,7 @@ export const ALL_ICON_COMPONENTS: Record<string, typeof Search> = {
     FileUser,
     Send,
     X,
-    Accessibility,
+    PersonWheelchairMobility,
     Type,
     Rss,
     Code,
@@ -179,7 +179,7 @@ export const ALL_ICON_COMPONENTS: Record<string, typeof Search> = {
     AtSign,
     Workflow,
     Bot,
-    PersonStanding,
+    PersonArmsSpread,
     Rocket
 };
 

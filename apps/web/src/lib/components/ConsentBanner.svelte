@@ -119,7 +119,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 {#if consentStore.isBannerOpen}
     <aside
         transition:fade={{ duration: 200 }}
-        use:focusScope={CONSENT_BANNER_SCOPE}
+        {@attach focusScope(CONSENT_BANNER_SCOPE)}
         aria-label="Cookie and privacy consent"
         class="fixed right-4 bottom-4 left-4 z-50 mx-auto max-w-xl rounded-md glass-overlay p-5 transition-all sm:right-auto sm:bottom-6 sm:left-6 sm:w-full">
         <div class="flex flex-col gap-4">

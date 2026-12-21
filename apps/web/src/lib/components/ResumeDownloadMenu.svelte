@@ -174,7 +174,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 {/snippet}
 
 {#if resume}
-    {@const info = resume}
+    {const info = $derived(resume)}
     <Dropdown
         ariaLabel="Download resume"
         {placement}
@@ -198,7 +198,7 @@ SPDX-License-Identifier: AGPL-3.0-only
         onClose={() => (isVerifyOpen = false)}>
         <div class="flex flex-col gap-6 text-sm">
             {#if info.signature}
-                {@const signature = info.signature}
+                {const signature = $derived(info.signature)}
                 <section
                     aria-label="Signature"
                     class="flex flex-col gap-2">

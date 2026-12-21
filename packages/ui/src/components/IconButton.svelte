@@ -87,14 +87,14 @@ SPDX-License-Identifier: AGPL-3.0-only
         type={href ? undefined : type}
         disabled={href ? undefined : disabled}
         aria-label={ariaLabel}
-        use:shortcut={{
+        {@attach shortcut({
             combo: keyboardShortcut,
             group: shortcutGroup,
             chordKey: shortcutChordKey,
             scope: shortcutScope,
             label: shortcutLabel ?? ariaLabel,
             disabled: Boolean(disabled)
-        }}
+        })}
         class={cn(
             'relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md leading-none transition select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed disabled:opacity-50 motion-safe:active:translate-y-px pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-[max(100%,--spacing(9))] pointer-coarse:after:-translate-1/2 [&>i]:inline-flex [&>i]:items-center [&>i]:justify-center [&>i]:leading-none [&>span>i]:inline-flex [&>span>i]:items-center [&>span>i]:leading-none [&>span>svg]:block [&>span>svg]:shrink-0 [&>svg]:block [&>svg]:shrink-0',
             variantStyles[variant],

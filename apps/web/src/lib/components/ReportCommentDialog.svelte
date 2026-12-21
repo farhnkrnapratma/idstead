@@ -160,7 +160,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                     aria-label="Report reason">
                     {#each REASONS as r, index (r.id)}
                         <label
-                            use:shortcut={{ combo: String(index + 1), label: r.label }}
+                            {@attach shortcut({ combo: String(index + 1), label: r.label })}
                             class={cn(
                                 'group relative flex cursor-pointer items-start gap-2 rounded-md border px-2.5 py-2 text-left transition-all select-none has-focus-visible:outline-2 has-focus-visible:outline-focus-ring',
                                 selectedReason === r.id ?
@@ -242,14 +242,14 @@ SPDX-License-Identifier: AGPL-3.0-only
                 <div
                     bind:this={turnstileEl}
                     class="turnstile-widget select-none"
-                    use:turnstileWidget={{
+                    {@attach turnstileWidget(() => ({
                         sitekey: turnstileSiteKey,
                         action: 'report-comment',
                         size: 'flexible',
                         theme: 'auto',
                         appearance: 'interaction-only',
                         execution: 'execute'
-                    }}>
+                    }))}>
                 </div>
             {/if}
         </form>

@@ -177,7 +177,7 @@
     }
 
     .mdrs code:not(pre code) {
-        @apply rounded bg-code-inline px-0.5 py-px font-mono text-[0.925em] font-normal wrap-break-word [word-break:break-word] text-inherit;
+        @apply rounded bg-code-inline px-0.5 py-px font-mono text-[0.925em] font-normal wrap-anywhere text-inherit;
     }
 
     .mdrs :is(h1, h2, h3, h4, h5, h6) code:not(pre code) {
@@ -189,15 +189,15 @@
     }
 
     .mdrs pre[data-mdrs-wrap='true'] {
-        @apply overflow-x-hidden! wrap-anywhere! [word-break:break-word]! whitespace-pre-wrap!;
+        @apply overflow-x-hidden! wrap-anywhere! whitespace-pre-wrap!;
     }
 
     .mdrs pre[data-mdrs-wrap='true'] code {
-        @apply box-border! block! w-full! max-w-full! overflow-x-hidden! wrap-anywhere! [word-break:break-word]! whitespace-pre-wrap!;
+        @apply box-border! block! w-full! max-w-full! overflow-x-hidden! wrap-anywhere! whitespace-pre-wrap!;
     }
 
     .mdrs pre[data-mdrs-wrap='true'] .mdrs-code-line {
-        @apply box-border! w-full! max-w-full! pl-[calc(0.5rem+4ch)]! indent-[-4ch] wrap-anywhere! [word-break:break-word]! whitespace-pre-wrap!;
+        @apply box-border! w-full! max-w-full! pl-[calc(0.5rem+4ch)]! indent-[-4ch] wrap-anywhere! whitespace-pre-wrap!;
     }
 
     .mdrs a:not(.mdrs-anchor, .mdrs-footnote-backref, [data-mdrs-fn-ref]) {
@@ -277,8 +277,7 @@
 
     .mdrs td {
         @apply border-r border-line-subtle px-2.5 py-1.5 text-left leading-relaxed text-fg-secondary last:border-r-0;
-        overflow-wrap: break-word;
-        word-break: break-word;
+        overflow-wrap: anywhere;
     }
 
     .mdrs :is(td, th) code {
