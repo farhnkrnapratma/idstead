@@ -58,7 +58,25 @@
     border-color: var(--code-theme-border);
 }
 
-.editor-tab-inactive:hover {
+.editor-menu {
+    background-color: color-mix(in srgb, var(--code-theme-bg) 96%, var(--code-theme-fg));
+    border-color: var(--code-theme-border);
+    color: var(--code-theme-fg);
+}
+
+.editor-menu-separator {
+    border-color: var(--code-theme-border);
+}
+
+.editor-menu-muted {
+    color: var(--code-theme-muted);
+}
+
+.editor-tab-inactive:hover,
+.editor-menu-trigger[aria-expanded='true'],
+.editor-menu-item:focus-visible,
+.editor-menu-item[aria-expanded='true'],
+.editor-menu-item:not(:disabled):hover {
     background-color: color-mix(in srgb, var(--code-theme-fg) 6%, transparent);
     color: var(--code-theme-fg);
 }

@@ -15,6 +15,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
     } from '@lucide/svelte';
     import Dropdown from '@idstead/ui/components/Dropdown.svelte';
     import Tooltip from '@idstead/ui/components/Tooltip.svelte';
+    import MdrsMark from './MdrsMark.svelte';
     import { pluralize } from '@idstead/domain/pluralize.ts';
     import type { EditorPreferences } from './preferences.svelte';
     import type { EditorProblem } from './problems';
@@ -174,9 +175,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
                     type="button"
                     onclick={onFocusEditor}
                     class="touch-target relative inline-flex cursor-pointer items-center gap-1.5 rounded-md text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
-                    <i
-                        class="bi bi-markdown-fill inline-flex size-3 items-center justify-center text-xs leading-none [&::before]:align-[0] [&::before]:leading-none"
-                        aria-hidden="true"></i>
+                    <MdrsMark class="size-3.5 shrink-0" />
                     <span class="hidden sm:inline">MDRS</span>
                 </button>
             </Tooltip>

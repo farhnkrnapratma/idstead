@@ -5,8 +5,12 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 -->
 
 <script lang="ts">
-    import { tick } from 'svelte';
+    import { tick, untrack } from 'svelte';
     import { cn } from '@idstead/ui/utils/cn.ts';
+    import { toastStore } from '@idstead/ui/stores/toastStore.svelte.ts';
+    import EditorContextMenu from './EditorContextMenu.svelte';
+    import type { EditorMenuGroup } from './menu';
+    import { EditHistory } from './history.svelte';
     import { splitHighlightedHtmlLines } from '@mdrs/dom/codeBlocks.ts';
     import { highlightMarkdown } from './highlight';
     import type { EditorPreferences } from './preferences.svelte';
@@ -14,10 +18,11 @@ SPDX-License-Identifier: MIT OR Apache-2.0
     import {
         continueBlock,
         cursorPosition,
-        insertIndent,
         offsetAt,
         placeBlock,
         placeDefine,
+        replaceRange,
+        shiftLines,
         verbatimFence,
         toggleLinePrefix,
         wrapSelection,
@@ -33,6 +38,8 @@ SPDX-License-Identifier: MIT OR Apache-2.0
         minHeight: string;
         cursor?: CursorPosition;
         problemLines?: Map<number, ProblemSeverity>;
+        history?: EditHistory;
+        contextMenu?: () => EditorMenuGroup[];
         onblur?: () => void;
     }
 
@@ -44,6 +51,8 @@ SPDX-License-Identifier: MIT OR Apache-2.0
         minHeight,
         cursor = $bindable({ line: 1, column: 1 }),
         problemLines = new Map(),
+        history = new EditHistory(),
+        contextMenu,
         onblur
     }: Props = $props();
 
@@ -59,6 +68,25 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
     let textarea = $state<HTMLTextAreaElement | null>(null);
     let pre = $state<HTMLPreElement | null>(null);
+    let menu = $state<{ x: number; y: number } | null>(null);
+    let known = value;
+
+    $effect.pre(() => {
+        if (value === known) return;
+        known = value;
+        if (value === textarea?.value) return;
+        history.clear();
+        tick().then(() => {
+            textarea?.setSelectionRange(0, 0);
+            updateCursor();
+        });
+    });
+
+    $effect(() => {
+        if (!textarea) return;
+        const offset = untrack(() => offsetAt(value || '', cursor));
+        textarea.setSelectionRange(offset, offset);
+    });
 
     const lineCount = $derived(
         (value || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n').length
@@ -81,16 +109,110 @@ SPDX-License-Identifier: MIT OR Apache-2.0
         cursor = cursorPosition(value || '', textarea.selectionStart);
     }
 
-    function applyEdit(edit: TextEdit, focus = false) {
+    function revealCursorLine() {
+        const line = pre?.querySelectorAll<HTMLElement>('.editor-code-line')[cursor.line - 1];
+        if (!line) return;
+        const shell = line.closest('.editor-shell');
+        const visibleTop = shell?.querySelector('.editor-header')?.getBoundingClientRect().bottom ?? 0;
+        const visibleBottom = Math.min(
+            window.innerHeight,
+            shell?.querySelector('.editor-status-bar')?.getBoundingClientRect().top
+                ?? window.innerHeight
+        );
+        const { top, bottom } = line.getBoundingClientRect();
+        if (top < visibleTop || bottom > visibleBottom) line.scrollIntoView({ block: 'center' });
+    }
+
+    function snapshot(): TextEdit {
+        return {
+            value: value || '',
+            selectionStart: textarea?.selectionStart ?? 0,
+            selectionEnd: textarea?.selectionEnd ?? 0
+        };
+    }
+
+    function show(edit: TextEdit, focus: boolean) {
+        known = edit.value;
         value = edit.value;
         tick().then(() => {
             if (!textarea) return;
-            if (focus) textarea.focus();
-            textarea.selectionStart = edit.selectionStart;
-            textarea.selectionEnd = edit.selectionEnd;
+            textarea.setSelectionRange(edit.selectionStart, edit.selectionEnd);
+            if (focus) textarea.focus({ preventScroll: true });
             syncScroll();
             updateCursor();
+            revealCursorLine();
         });
+    }
+
+    function applyEdit(edit: TextEdit, focus = false) {
+        history.record(snapshot());
+        show(edit, focus);
+    }
+
+    export function undo() {
+        const previous = history.undo(snapshot());
+        if (previous) show(previous, true);
+    }
+
+    export function redo() {
+        const next = history.redo(snapshot());
+        if (next) show(next, true);
+    }
+
+    async function copySelection(cut: boolean) {
+        if (!textarea) return;
+        const { selectionStart, selectionEnd } = textarea;
+        const text = (value || '').substring(selectionStart, selectionEnd);
+        if (!text) return;
+        try {
+            await navigator.clipboard.writeText(text);
+        } catch {
+            toastStore.error('The browser blocked clipboard access. Use the keyboard shortcut.');
+            return;
+        }
+        if (cut) applyEdit(replaceRange(value || '', selectionStart, selectionEnd, ''), true);
+        else textarea.focus({ preventScroll: true });
+    }
+
+    export function cut() {
+        void copySelection(true);
+    }
+
+    export function copy() {
+        void copySelection(false);
+    }
+
+    export function hasSelection() {
+        return Boolean(textarea && textarea.selectionStart !== textarea.selectionEnd);
+    }
+
+    export async function paste() {
+        if (!textarea) return;
+        let text: string;
+        try {
+            text = await navigator.clipboard.readText();
+        } catch {
+            toastStore.error('The browser blocked clipboard access. Use the keyboard shortcut.');
+            return;
+        }
+        applyEdit(replaceRange(value || '', textarea.selectionStart, textarea.selectionEnd, text), true);
+    }
+
+    export function selectAll() {
+        textarea?.focus({ preventScroll: true });
+        textarea?.select();
+        updateCursor();
+    }
+
+    function openMenu(event: MouseEvent) {
+        if (event.shiftKey || !textarea || !contextMenu) return;
+        event.preventDefault();
+        menu = { x: event.clientX, y: event.clientY };
+    }
+
+    function closeMenu() {
+        menu = null;
+        textarea?.focus({ preventScroll: true });
     }
 
     export function insert(prefix: string, suffix = '') {
@@ -154,16 +276,22 @@ SPDX-License-Identifier: MIT OR Apache-2.0
     }
 
     function handleKeyDown(event: KeyboardEvent) {
+        if (event.isComposing) return;
         const target = event.currentTarget as HTMLTextAreaElement;
-        if (event.key === 'Tab') {
+        if (event.key === 'Tab' && !event.ctrlKey && !event.metaKey && !event.altKey) {
             event.preventDefault();
+            const { selectionStart, selectionEnd } = target;
+            const multiline = (value || '').substring(selectionStart, selectionEnd).includes('\n');
             applyEdit(
-                insertIndent(
-                    value || '',
-                    target.selectionStart,
-                    target.selectionEnd,
-                    preferences.indent
-                )
+                event.shiftKey || multiline ?
+                    shiftLines(
+                        value || '',
+                        selectionStart,
+                        selectionEnd,
+                        preferences.indent,
+                        event.shiftKey
+                    )
+                :   replaceRange(value || '', selectionStart, selectionEnd, preferences.indent)
             );
             return;
         }
@@ -181,9 +309,26 @@ SPDX-License-Identifier: MIT OR Apache-2.0
         }
     }
 
+    function handleBeforeInput(event: InputEvent) {
+        if (event.inputType === 'historyUndo' || event.inputType === 'historyRedo') {
+            event.preventDefault();
+            if (event.inputType === 'historyUndo') undo();
+            else redo();
+            return;
+        }
+        const typing =
+            (event.inputType === 'insertText' && !/\s/.test(event.data ?? ''))
+            || event.inputType.startsWith('deleteContent');
+        history.record(snapshot(), typing ? event.inputType : '');
+    }
+
     function handleInput() {
         syncScroll();
         updateCursor();
+    }
+
+    function handlePointerDown() {
+        history.breakMerge();
     }
 </script>
 
@@ -233,7 +378,10 @@ SPDX-License-Identifier: MIT OR Apache-2.0
                 {placeholder}
                 bind:value
                 onscroll={syncScroll}
+                onbeforeinput={handleBeforeInput}
                 oninput={handleInput}
+                onpointerdown={handlePointerDown}
+                oncontextmenu={openMenu}
                 onclick={updateCursor}
                 onkeyup={updateCursor}
                 onfocus={updateCursor}
@@ -289,7 +437,10 @@ SPDX-License-Identifier: MIT OR Apache-2.0
                 {placeholder}
                 bind:value
                 onscroll={syncScroll}
+                onbeforeinput={handleBeforeInput}
                 oninput={handleInput}
+                onpointerdown={handlePointerDown}
+                oncontextmenu={openMenu}
                 onclick={updateCursor}
                 onkeyup={updateCursor}
                 onfocus={updateCursor}
@@ -301,4 +452,13 @@ SPDX-License-Identifier: MIT OR Apache-2.0
                 :   '0.5rem'}></textarea>
         </div>
     </div>
+{/if}
+
+{#if menu && textarea}
+    <EditorContextMenu
+        x={menu.x}
+        y={menu.y}
+        source={textarea}
+        groups={contextMenu?.() ?? []}
+        onclose={closeMenu} />
 {/if}
