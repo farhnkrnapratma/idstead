@@ -5,7 +5,7 @@
 import { beforeAll, describe, expect, test } from 'bun:test';
 import path from 'node:path';
 
-const docsRoot = path.resolve(import.meta.dir, '../docs/008-mdrs');
+const docsRoot = path.resolve(import.meta.dir, '../docs/08-mdrs');
 const demoFixture = path.resolve(import.meta.dir, 'fixtures/markdown-demo.md');
 
 const markdownFiles = [...new Bun.Glob('**/*.md').scanSync(docsRoot)].sort();

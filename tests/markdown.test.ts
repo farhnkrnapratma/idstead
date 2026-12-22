@@ -70,14 +70,10 @@ describe('standard markdown', () => {
         expect(html).toContain('<hr>');
     });
 
-    test('github alerts render as callouts and unknown kinds stay blockquotes', async () => {
+    test('a quote that starts with a bracketed marker stays a blockquote', async () => {
         const html = await render('> [!NOTE]\n> hello');
-        expect(html).toContain('mdrs-alert mdrs-alert--note');
-        expect(html).toContain('hello');
-        expect(html).not.toContain('<blockquote>');
-        const other = await render('> [!FOO]\n> hello');
-        expect(other).toContain('<blockquote>');
-        expect(other).not.toContain('mdrs-alert');
+        expect(html).toContain('<blockquote>');
+        expect(html).not.toContain('mdrs-alert');
     });
 });
 

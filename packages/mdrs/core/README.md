@@ -25,7 +25,7 @@ Only this is public. Everything else under `src/` is internal and may change.
 | Path | Responsibility |
 | --- | --- |
 | `src/markdown.ts` | The pipeline: runs every step in order |
-| `src/render/` | One module per syntax: `containers` (directives, tabs, embeds), `parser` (marked renderers), `math`, `details`, `steps`, `footnotes`, `alerts`, `tasks`, `headings`, `attrs`, `verbatim` |
+| `src/render/` | One module per syntax: `containers` (directives, tabs, embeds), `parser` (marked renderers), `math`, `details`, `steps`, `footnotes`, `tasks`, `headings`, `attrs`, `verbatim` |
 | `src/define/` | The `:::define` language: `lexer`, `parser`, `ast`, `values`, `evaluate`, `block`, `interpolation`, `conditionals`, `identifiers`, `validate`, `errors` |
 | `src/frontmatter.ts`, `src/references.ts`, `src/icons.ts`, `src/placeholders.ts` | Frontmatter, `:::references`, `icon=` loading, internal placeholders |
 | `src/sanitize.ts` | The allowlist sanitizer that every render ends with |
@@ -34,4 +34,4 @@ Only this is public. Everything else under `src/` is internal and may change.
 
 The package ships TypeScript source with extensionless relative imports, so a consumer has to bundle it: the Svelte apps list it in `ssr.noExternal` (`apps/web/vite.config.ts`, `apps/admin/vite.config.ts`), and wrangler bundles it for the API and jobs Workers.
 
-The language is documented in [docs/008-mdrs](../../docs/008-mdrs/README.md). `bun run check` type-checks the package on its own (strict `tsc`); `tests/mdrsDocsSnapshot.test.ts` pins the output of every documented example.
+The language is documented in [docs/08-mdrs](../../../docs/08-mdrs/README.md). `bun run check` type-checks the package on its own (strict `tsc`); `tests/mdrsDocsSnapshot.test.ts` pins the output of every documented example.

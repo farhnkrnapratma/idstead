@@ -8,58 +8,34 @@
 
 > **Warning:** Idstead is being extracted from a personal site and is not ready for other deployments yet. Data lives in Cloudflare D1 and R2, and Cloudflare Access guards the admin. Expect breaking changes until the first release.
 
-## What you get
+## Features
 
-- **A public site**: a homepage summarising your profile, experience, latest posts and projects, plus `/blog`, `/projects`, `/resume`, `/funding` and `/contact`, and privacy, terms, security and AI disclosure pages.
-- **A blog** written in [MDRS](docs/008-mdrs/README.md), a Markdown superset with callouts, tabs, steps, math, diagrams, charts, conditionals and live site data, with search, tags, comments screened by an AI moderation model, "was this helpful" feedback and an email newsletter.
-- **Machine-readable twins**: every post and legal page also exists as `.md` and `.txt`, next to an Atom feed, a sitemap, `llms.txt` and `.well-known` discovery documents.
-- **A public read-only REST API** (`/v1`) for posts, comments, the author profile, resume and search, with an OpenAPI description.
-- **An admin portal** on its own host, behind Cloudflare Access with two-factor authentication: a post editor with live preview, comment moderation, profile, resume and legal page management, activity analytics, and a choice of site analytics (Google Analytics 4, Google Tag Manager, Umami, Plausible, Cloudflare Web Analytics or none) with a cookie banner only when the provider needs one.
-- **A downloadable resume** with checksums and a detached OpenPGP signature.
-- **An identity home**: WebFinger, your avatar by email hash the way apps use Gravatar, and "Sign in with Idstead", an OpenID Connect provider for the apps you register ([Identity provider](docs/003-architecture/012-identity-provider.md)).
-- **Visitor controls**: light and dark themes, font scale, reduced motion, higher contrast, a dyslexia-friendly font and keyboard-first navigation.
+- **Public site:** profile homepage, `/blog`, `/projects`, `/resume`, `/funding`, `/contact` and legal pages.
+- **Blog in [MDRS](docs/08-mdrs/README.md):** a Markdown superset with callouts, tabs, math, diagrams and live data; search, comments, feedback and a newsletter.
+- **Machine-readable output:** `.md` and `.txt` twins, Atom feed, sitemap, `llms.txt` and `.well-known` documents.
+- **Public REST API** (`/v1`, read-only) with an OpenAPI description.
+- **Admin portal** behind Cloudflare Access: post editor, moderation, profile, resume, legal pages, analytics and theme settings.
+- **Identity home:** WebFinger, avatars by email hash and an OpenID Connect provider ([identity provider](docs/03-architecture/12-identity-provider.md)).
+- **Visitor controls:** light, dark or system mode with base16 color schemes, font scale, reduced motion, higher contrast and a dyslexia-friendly font.
 
-All personal content (name, bio, resume, skills, links, posts) lives in the database. The code holds none of it, so one codebase serves any number of sites.
+All personal content lives in the database, so one codebase serves any number of sites.
 
-## Requirements
+## Quick start
 
-- [Bun](https://bun.com/), the only package manager and runtime used here.
-- A Cloudflare account with a domain, for Workers, R2, Queues, Workers AI and rate limiting.
-- [Cloudflare Zero Trust](https://developers.cloudflare.com/cloudflare-one/) (the Free plan is enough) for the Access application in front of the admin.
-- Optional: [Resend](https://resend.com/) for the newsletter and contact form, [Turnstile](https://developers.cloudflare.com/turnstile/) keys, [Sentry](https://sentry.io/) and an analytics provider.
-
-## Getting started
+Requires [Bun](https://bun.com/) and a Cloudflare account with a domain.
 
 ```sh
 git clone https://github.com/farhnkrnapratma/idstead.git
 cd idstead
 bun install
+bun run setup          # dry run; `bun run setup apply` creates the instance
 ```
 
-1. **Describe your instance.** Copy `idstead.example.jsonc` to `idstead.jsonc`, set your domain and, if you like, the Worker, bucket and queue names, then run `bun run configure` to render each app's `wrangler.jsonc`. See [instance configuration](docs/002-configuration/001-instance.md).
-2. **Set environment variables.** `.env.example` lists every one; copy it to `.env` and fill it in. `PUBLIC_SITE_URL` and `PUBLIC_API_BASE_URL` are required. See [environment](docs/002-configuration/002-environment.md).
-3. **Create the local database:** `bun run db:local` applies the D1 migrations to a local database the dev servers share. For production, `bun run setup` creates the D1 database and applies them.
-4. **Run it locally:**
-
-    ```sh
-    bun run dev                          # public site
-    bun run dev:admin                    # admin portal, http://localhost:5174
-    bun run --filter @idstead/api dev    # API worker, http://localhost:8787
-    bun run --filter @idstead/jobs dev   # jobs worker, http://localhost:8788
-    ```
-
-5. **Add your content** in the admin portal.
-6. **Deploy** each app as a Worker; see [deployment](docs/006-operations/001-deployment.md).
-
-`bun run setup` does steps 1, 5 and 6 for you, along with the Cloudflare resources and the admin account, and an AI coding agent can drive it through the `setup-idstead` skill. See [setting up an instance](docs/001-getting-started/README.md).
+See [getting started](docs/01-getting-started/README.md) for the setup script, manual setup and local development.
 
 ## Documentation
 
-Architecture, configuration, API, operations and security documentation is in [`docs/`](docs/README.md). The apps run on SvelteKit and Hono with Bun, and deploy as Cloudflare Workers.
-
-## Public API
-
-Each site serves a read-only REST API at `https://api.<your domain>/v1`, with no authentication. The reference, with every parameter and error code, is [`apps/api/src/README.md`](apps/api/src/README.md), and the API also serves it at `GET /v1`, next to `/v1/openapi.json` and `/v1/openapi.yaml`.
+Everything else is in [`docs/`](docs/README.md): configuration, architecture, the [public API](docs/04-api/README.md), development, operations and security.
 
 ## Contributing
 
