@@ -212,8 +212,7 @@ SPDX-License-Identifier: AGPL-3.0-only
         {
             label: 'Article views',
             value: data ? formatCount(data.allTimeReads) : '—',
-            componentIcon: Eye,
-            onclick: () => document.getElementById('admin-readers')?.focus()
+            componentIcon: Eye
         },
         {
             label: 'Open reports',
@@ -320,11 +319,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                 canGoNext={calendarYear < new Date().getFullYear()} />
         {:else}<LoadingState label="Loading calendar…" />{/if}
     </Card>
-    <Card
-        id="admin-readers"
-        tabindex={-1}
-        density="compact"
-        class="scroll-mt-20 focus-visible:outline-2 focus-visible:outline-focus-ring">
+    <Card density="compact">
         {#if loading && !data}<LoadingState label="Loading analytics…" />
         {:else if data}<ViewsChart
                 data={data.series}
