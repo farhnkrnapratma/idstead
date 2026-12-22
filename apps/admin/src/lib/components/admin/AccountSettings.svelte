@@ -18,6 +18,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     import AnalyticsSettings from './AnalyticsSettings.svelte';
     import ContentLicenseSettings from './ContentLicenseSettings.svelte';
     import DisplaySettings from './DisplaySettings.svelte';
+    import SiteThemeSettings from './SiteThemeSettings.svelte';
 
     const ZERO_TRUST_DASHBOARD = 'https://dash.cloudflare.com/one';
 
@@ -140,6 +141,11 @@ SPDX-License-Identifier: AGPL-3.0-only
             variant="bordered"
             class="border-line-subtle! bg-surface!">
             <ContentLicenseSettings />
+        </Card>
+        <Card
+            variant="bordered"
+            class="border-line-subtle! bg-surface!">
+            <SiteThemeSettings />
         </Card>
     {/if}
     {#if activeTab === 'data'}

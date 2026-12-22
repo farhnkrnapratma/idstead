@@ -7,11 +7,12 @@ import {
     CONTENT_LICENSE_DEFAULT,
     storedContentLicenseSettings
 } from '@idstead/domain/contentLicense.ts';
+import { storedThemeSettings, THEME_DEFAULT } from '@idstead/domain/colorSchemes.ts';
 import type { SiteSettingsRepository, SiteSettingsWriter } from '../siteSettings';
 import { DataError } from '../errors';
 import type { D1Like } from './client';
 
-type SettingKey = 'analytics' | 'contentLicense';
+type SettingKey = 'analytics' | 'contentLicense' | 'theme';
 
 async function readSetting<T>(
     db: D1Like,
@@ -49,7 +50,13 @@ export function createD1SiteSettingsRepository(db: D1Like): SiteSettingsReposito
     return {
         analytics: () => readSetting(db, 'analytics', storedAnalyticsSettings, ANALYTICS_OFF),
         contentLicense: () =>
-            readSetting(db, 'contentLicense', storedContentLicenseSettings, CONTENT_LICENSE_DEFAULT)
+            readSetting(
+                db,
+                'contentLicense',
+                storedContentLicenseSettings,
+                CONTENT_LICENSE_DEFAULT
+            ),
+        theme: () => readSetting(db, 'theme', storedThemeSettings, THEME_DEFAULT)
     };
 }
 
@@ -57,6 +64,7 @@ export function createD1SiteSettingsWriter(db: D1Like): SiteSettingsWriter {
     return {
         saveAnalytics: settings => writeSetting(db, 'analytics', 'saveAnalytics', settings),
         saveContentLicense: settings =>
-            writeSetting(db, 'contentLicense', 'saveContentLicense', settings)
+            writeSetting(db, 'contentLicense', 'saveContentLicense', settings),
+        saveTheme: settings => writeSetting(db, 'theme', 'saveTheme', settings)
     };
 }

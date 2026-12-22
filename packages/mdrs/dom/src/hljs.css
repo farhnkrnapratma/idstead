@@ -1,0 +1,229 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Farhan Kurnia Pratama
+ *
+ * SPDX-License-Identifier: MIT OR Apache-2.0
+ */
+
+pre code.hljs {
+    display: block;
+    overflow-x: auto;
+    padding: 1em;
+}
+
+code.hljs {
+    padding: 3px 5px;
+}
+
+.hljs {
+    color: var(--base05);
+    background: var(--base00);
+}
+
+.hljs::selection,
+.hljs ::selection {
+    background-color: var(--base02);
+    color: var(--base05);
+}
+
+.hljs-comment {
+    color: var(--hl-comment, var(--base03));
+}
+
+.hljs-tag {
+    color: var(--hl-tag, var(--base04));
+}
+
+.hljs-subst {
+    color: var(--hl-subst, var(--base05));
+}
+
+.hljs-punctuation {
+    color: var(--hl-punctuation, var(--base05));
+}
+
+.hljs-operator {
+    color: var(--hl-operator, var(--base05));
+    opacity: var(--hl-operator-opacity, 0.7);
+}
+
+.hljs-bullet {
+    color: var(--hl-bullet, var(--base08));
+}
+
+.hljs-variable {
+    color: var(--hl-variable, var(--base08));
+}
+
+.hljs-template-variable {
+    color: var(--hl-template-variable, var(--base08));
+}
+
+.hljs-selector-tag {
+    color: var(--hl-selector-tag, var(--base08));
+}
+
+.hljs-name {
+    color: var(--hl-name, var(--base08));
+}
+
+.hljs-deletion {
+    color: var(--hl-deletion, var(--base08));
+}
+
+.hljs-symbol {
+    color: var(--hl-symbol, var(--base09));
+}
+
+.hljs-number {
+    color: var(--hl-number, var(--base09));
+}
+
+.hljs-link {
+    color: var(--hl-link, var(--base09));
+}
+
+.hljs-attr {
+    color: var(--hl-attr, var(--base09));
+}
+
+.hljs-variable.constant_ {
+    color: var(--hl-constant, var(--base09));
+}
+
+.hljs-literal {
+    color: var(--hl-literal, var(--base09));
+}
+
+.hljs-title {
+    color: var(--hl-title, var(--base0A));
+}
+
+.hljs-class .hljs-title,
+.hljs-title.class_ {
+    color: var(--hl-title-class, var(--base0A));
+}
+
+.hljs-strong {
+    color: var(--hl-strong, var(--base0A));
+    font-weight: bold;
+}
+
+.hljs-code {
+    color: var(--hl-code, var(--base0B));
+}
+
+.hljs-addition {
+    color: var(--hl-addition, var(--base0B));
+}
+
+.hljs-title.class_.inherited__ {
+    color: var(--hl-inherited, var(--base0B));
+}
+
+.hljs-string {
+    color: var(--hl-string, var(--base0B));
+}
+
+.hljs-built_in {
+    color: var(--hl-built-in, var(--base0C));
+}
+
+.hljs-doctag {
+    color: var(--hl-doctag, var(--base0C));
+}
+
+.hljs-quote {
+    color: var(--hl-quote, var(--base0C));
+}
+
+.hljs-keyword.hljs-atrule {
+    color: var(--hl-atrule, var(--base0C));
+}
+
+.hljs-regexp {
+    color: var(--hl-regexp, var(--base0C));
+}
+
+.hljs-function .hljs-title,
+.hljs-title.function_ {
+    color: var(--hl-function, var(--base0D));
+}
+
+.hljs-attribute {
+    color: var(--hl-attribute, var(--base0D));
+}
+
+.hljs-section {
+    color: var(--hl-section, var(--base0D));
+}
+
+.hljs-type {
+    color: var(--hl-type, var(--base0E));
+}
+
+.hljs-template-tag {
+    color: var(--hl-template-tag, var(--base0E));
+}
+
+.diff .hljs-meta {
+    color: var(--hl-diff-meta, var(--base0E));
+}
+
+.hljs-keyword {
+    color: var(--hl-keyword, var(--base0E));
+}
+
+.hljs-emphasis {
+    color: var(--hl-emphasis, var(--base0E));
+    font-style: italic;
+}
+
+.hljs-meta {
+    color: var(--hl-meta, var(--base0F));
+}
+
+.hljs-meta .hljs-keyword,
+.hljs-meta-keyword {
+    color: var(--hl-meta-keyword, var(--base0F));
+    font-weight: bold;
+}
+
+.hljs-meta .hljs-string {
+    color: var(--hl-meta-string, var(--base0F));
+}
+
+.hljs-variable.language_ {
+    color: var(--hl-variable-language, currentColor);
+}
+
+.hljs-selector-id {
+    color: var(--hl-selector-id, currentColor);
+}
+
+.hljs-selector-class {
+    color: var(--hl-selector-class, currentColor);
+}
+
+.hljs-selector-attr {
+    color: var(--hl-selector-attr, currentColor);
+}
+
+.hljs-selector-pseudo {
+    color: var(--hl-selector-pseudo, currentColor);
+}
+
+.hljs-char.escape_ {
+    color: var(--hl-char-escape, currentColor);
+}
+
+.hljs-params {
+    color: var(--hl-params, currentColor);
+}
+
+.hljs-property {
+    color: var(--hl-property, currentColor);
+}
+
+.hljs-formula {
+    color: var(--hl-formula, currentColor);
+}

@@ -2,12 +2,14 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-import { themeToken, type EffectiveTheme } from '@idstead/ui/themeColors.ts';
+import { themeToken } from '@idstead/ui/themeColors.ts';
+import { themeStore } from '@idstead/ui/stores/themeStore.svelte.ts';
+import type { ColorScheme } from '@idstead/domain/colorSchemes.ts';
 
 let mermaidInstance: typeof import('mermaid').default | null = null;
 let themeObserverInitialized = false;
 
-export async function getMermaid(isDark = true) {
+export async function getMermaid(scheme: ColorScheme = themeStore.schemeFor('dark')) {
     if (!mermaidInstance) {
         const mod = await import('mermaid');
         mermaidInstance = mod.default;
@@ -17,7 +19,7 @@ export async function getMermaid(isDark = true) {
         startOnLoad: false,
         securityLevel: 'strict',
         theme: 'base',
-        themeVariables: mermaidTheme(isDark ? 'dark' : 'light')
+        themeVariables: mermaidTheme(scheme)
     });
 
     return mermaidInstance;
@@ -28,8 +30,8 @@ function sansFontFamily() {
     return getComputedStyle(document.documentElement).getPropertyValue('--font-sans').trim();
 }
 
-function mermaidTheme(theme: EffectiveTheme) {
-    const color = (name: string) => themeToken(`--color-${name}`, theme);
+function mermaidTheme(scheme: ColorScheme) {
+    const color = (name: string) => themeToken(`--color-${name}`, scheme);
     const node = color('surface-subtle');
     const border = color('line-strong');
     const text = color('fg');
@@ -37,7 +39,7 @@ function mermaidTheme(theme: EffectiveTheme) {
     const label = color('on-accent');
     const series = [accent, color('discovery'), color('warning'), color('danger')];
     return {
-        darkMode: theme === 'dark',
+        darkMode: scheme.mode === 'dark',
         background: 'transparent',
         mainBkg: node,
         nodeBkg: node,
@@ -88,7 +90,10 @@ export function initMermaidThemeObserver() {
         );
     });
 
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'data-scheme']
+    });
 }
 
 export async function enhanceMermaidBlocks(
@@ -106,11 +111,12 @@ export async function enhanceMermaidBlocks(
                 ? document.documentElement.classList.contains('dark')
                 : true;
 
-    const themeName = isDark ? 'dark' : 'light';
+    const scheme = themeStore.schemeFor(isDark ? 'dark' : 'light');
+    const themeName = scheme.id;
     const mermaidBlocks = container.querySelectorAll<HTMLElement>('.mdrs-mermaid');
     if (!mermaidBlocks.length) return;
 
-    const mermaid = await getMermaid(isDark);
+    const mermaid = await getMermaid(scheme);
 
     for (let i = 0; i < mermaidBlocks.length; i++) {
         const block = mermaidBlocks[i];

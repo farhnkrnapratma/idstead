@@ -201,7 +201,7 @@ erDiagram
 | `db_notification_clear_operations` | Idempotent "clear notifications" operations. |
 | `db_legals` | Legal pages (`slug`, `title`, `content`). |
 | `db_ard_index` | ARD discovery index (`site_url`, `entries`, `sources`), service stores only. |
-| `db_site_settings` | Site-wide settings by `key`: `analytics` ([Analytics and consent](013-analytics-and-consent.md)) and `contentLicense` ([Content licensing](014-content-licensing.md)), each a JSON object of at most 2048 bytes. |
+| `db_site_settings` | Site-wide settings by `key`: `analytics` ([Analytics and consent](013-analytics-and-consent.md)) `contentLicense` ([Content licensing](014-content-licensing.md)) and `theme` ([Theming](015-theming.md)), each a JSON object of at most 16384 bytes. |
 | `db_cache_generations` | One generation per cached domain (`author`, `blog`, `legal`, `site` and `comments:<post id>`), bumped by triggers on every write to the tables behind it. |
 
 ## Triggers and data stores
@@ -247,6 +247,8 @@ The writes run in the D1 data stores (`packages/data/src/d1/`), each as one `bat
 | `0006_lockout_failures.sql` | Renames the lockout table to `db_lockout_failures` |
 | `0007_site_settings.sql` | Adds `db_site_settings`, the `site` cache generation and the `settings` activity category, and files `auth` entries under `security` |
 | `0008_drop_post_feedback.sql` | Stores feedback votes only in `db_feedback_events` |
+| `0009_content_licensing.sql` | Adds post content licenses and banner credits, and the `contentLicense` site setting |
+| `0010_site_theme.sql` | Adds the `theme` site setting and raises the setting size limit to 16384 bytes |
 
 `tests/d1Schema.test.ts` loads every migration into SQLite and checks that each table the adapters query exists, with its defaults and constraints; `tests/feedbackMigration.test.ts` checks that `0008` keeps every vote and operation. Apply new migrations with `bunx wrangler d1 migrations apply <database> --remote` from `apps/web`, and to the shared local database used by the dev servers with `bun run db:local`. A migration that drops a column or table ships with the release that stops reading it.
 

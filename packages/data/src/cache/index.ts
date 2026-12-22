@@ -263,7 +263,9 @@ export function cachedRepositories(
         contentLicense: () =>
             remember(domain('site'), 'site.contentLicense', [], CACHE_TTL_SECONDS, () =>
                 repos.site.contentLicense()
-            )
+            ),
+        theme: () =>
+            remember(domain('site'), 'site.theme', [], CACHE_TTL_SECONDS, () => repos.site.theme())
     };
     return { author, blog, comments, legal, site };
 }

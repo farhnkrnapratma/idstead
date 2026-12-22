@@ -10,7 +10,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
     import { renderMarkdown, injectHeadingIds, prefixHashLinks } from '@mdrs/core';
     import 'katex/dist/katex.min.css';
     import './editor.css';
-    import { applyCodeThemeVariables, ensureHljsThemeStylesheet } from '@mdrs/dom/codeBlocks.ts';
+    import { applyCodeThemeVariables } from '@mdrs/dom/codeBlocks.ts';
     import { cn } from '@idstead/ui/utils/cn.ts';
     import { themeStore } from '@idstead/ui/stores/themeStore.svelte.ts';
     import { assetAltText } from '@idstead/domain/assetNaming.ts';
@@ -115,16 +115,11 @@ SPDX-License-Identifier: MIT OR Apache-2.0
         };
     });
 
+    const editorScheme = $derived(themeStore.schemeFor(editorTheme).id);
+
     const codeTheme: Attachment<HTMLSpanElement> = probe => {
-        const shell = probe.parentElement;
-        const theme = editorTheme;
-        let cancelled = false;
-        ensureHljsThemeStylesheet(theme).then(() => {
-            if (!cancelled && shell) applyCodeThemeVariables(shell, probe);
-        });
-        return () => {
-            cancelled = true;
-        };
+        void editorScheme;
+        if (probe.parentElement) applyCodeThemeVariables(probe.parentElement, probe);
     };
 
     export function insertMarkdown(prefix: string, suffix = '') {
@@ -220,6 +215,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
 <div
     data-code-theme={editorTheme}
+    data-scheme={editorScheme}
     style:--editor-min-height={minHeight}
     {@attach shortcuts}
     class={cn(

@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import { findScheme, THEME_DEFAULT } from '../packages/domain/src/colorSchemes.ts';
 import { describe, expect, test } from 'bun:test';
 import {
     createD1SiteSettingsRepository,
@@ -34,6 +35,24 @@ describe('D1 site settings adapter', () => {
         await createD1SiteSettingsWriter(db).saveContentLicense({ license: 'CC-BY-NC-ND-4.0' });
         expect(await repository.contentLicense()).toEqual({ license: 'CC-BY-NC-ND-4.0' });
         expect(await repository.analytics()).toEqual({ provider: 'none' });
+    });
+
+    test('reads no theme as the GitHub defaults and round-trips custom schemes', async () => {
+        const { db } = d1Shim();
+        const repository = createD1SiteSettingsRepository(db);
+        expect(await repository.theme()).toEqual(THEME_DEFAULT);
+        const custom = { ...findScheme('nord')!, id: 'custom-deep-sea', name: 'Deep Sea' };
+        const settings = { light: 'tomorrow', dark: custom.id, custom: [custom] };
+        await createD1SiteSettingsWriter(db).saveTheme(settings);
+        expect(await repository.theme()).toEqual(settings);
+    });
+
+    test('a stored theme that fails validation reads as the defaults', async () => {
+        const { db, sqlite } = d1Shim();
+        insertRows(sqlite, 'db_site_settings', [
+            { key: 'theme', value: JSON.stringify({ light: 'gone', dark: 'nord' }) }
+        ]);
+        expect(await createD1SiteSettingsRepository(db).theme()).toEqual(THEME_DEFAULT);
     });
 
     test('an invalid stored content license reads as all rights reserved', async () => {

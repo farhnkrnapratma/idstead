@@ -7,7 +7,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 <script lang="ts">
     import '#lib/global.css';
     import { onMount } from 'svelte';
-    import { themeColors } from '@idstead/ui/themeColors.ts';
+    import ThemeHead from '@idstead/ui/components/ThemeHead.svelte';
     import { Toast } from '@idstead/ui';
     import { shortcutStore } from '@idstead/ui/stores/shortcutStore.svelte.ts';
     import { themeStore } from '@idstead/ui/stores/themeStore.svelte.ts';
@@ -48,10 +48,9 @@ SPDX-License-Identifier: AGPL-3.0-only
             sizes="180x180"
             href={identityAssetUrl('apple-touch-icon.png', data.author.avatarVersion)} />
     {/if}
-    <meta
-        name="theme-color"
-        content={themeColors(themeStore.isDark ? 'dark' : 'light').theme_color} />
 </svelte:head>
+
+<ThemeHead settings={data.theme} />
 
 {@render children()}
 

@@ -92,7 +92,7 @@ SPDX-License-Identifier: AGPL-3.0-only
         }
     }
 
-    const qrColor = $derived(themeToken('--color-fg-muted', themeStore.isDark ? 'dark' : 'light'));
+    const qrColor = $derived(themeToken('--color-fg-muted', themeStore.scheme));
 
     const qrSvg = $derived.by(() => {
         void attempt;

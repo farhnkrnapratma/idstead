@@ -32,6 +32,20 @@ const cases = [
         )
     },
     {
+        name: 'theme',
+        key: 'theme',
+        reader: 'theme',
+        saver: 'saveTheme',
+        valid: { light: 'solarized-light', dark: 'nord', custom: [] },
+        invalid: { light: 'nord', dark: 'nord', custom: [] },
+        limit: 16384,
+        action: 'settings.theme',
+        entityId: 'solarized-light nord',
+        route: await import(
+            '../../apps/admin/src/routes/api/internal/admin/site-settings/theme/+server.ts'
+        )
+    },
+    {
         name: 'analytics',
         key: 'analytics',
         reader: 'analytics',
