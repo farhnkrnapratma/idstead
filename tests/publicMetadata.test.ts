@@ -118,6 +118,21 @@ describe('readPublishedPosts', () => {
         });
     });
 
+    test('stops at the requested limit', async () => {
+        const requests: Array<{ limit: number; offset: number }> = [];
+        state.listPublished = async ({ limit, offset }) => {
+            requests.push({ limit, offset });
+            return { posts: Array.from({ length: limit }, (_, i) => post(offset + i)) };
+        };
+        const posts = await metadata.readPublishedPosts(700);
+        expect(requests).toEqual([
+            { limit: 500, offset: 0 },
+            { limit: 200, offset: 500 }
+        ]);
+        expect(posts).toHaveLength(700);
+        expect(await metadata.readPublishedPosts(0)).toEqual([]);
+    });
+
     test('fails when the repository fails', async () => {
         state.listPublished = async () => {
             throw new Error('down');

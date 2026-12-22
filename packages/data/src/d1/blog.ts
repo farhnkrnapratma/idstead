@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { bannerUrl } from '@idstead/domain/blogAssets.ts';
+import type { PostSortField } from '@idstead/domain/blogList.ts';
 import { parsePostReference } from '@idstead/domain/postReference.ts';
 import { isValidPostSlug } from '@idstead/domain/slug.ts';
 import { storedBannerCredit, storedPostLicense } from '@idstead/domain/contentLicense.ts';
@@ -46,6 +47,13 @@ const POST_COLUMNS =
 const STATS_COLUMNS =
     '(SELECT count(*) FROM db_comments c WHERE c.post_id = p.id AND c.is_approved = 1) AS comment_count, coalesce((SELECT s.view_count FROM db_post_stats s WHERE s.post_id = p.id), 0) AS view_count';
 const SEARCH = "(p.title LIKE ?1 ESCAPE '\\' OR p.excerpt LIKE ?1 ESCAPE '\\')";
+const SORT_SQL: Record<PostSortField, string> = {
+    date: 'p.created_at',
+    views: 'coalesce((SELECT s.view_count FROM db_post_stats s WHERE s.post_id = p.id), 0)',
+    comments: '(SELECT count(*) FROM db_comments c WHERE c.post_id = p.id AND c.is_approved = 1)',
+    readingTime: 'coalesce(p.read_time, 0)',
+    title: 'p.title COLLATE NOCASE'
+};
 
 function postFromRow(row: D1Row, cdnBase: string | undefined): PublishedPost {
     const slug = String(row.slug ?? '');
@@ -113,11 +121,39 @@ export function createD1BlogRepository(
 ): BlogRepository {
     async function list(
         columns: string,
-        { limit, offset = 0, search = '', pinnedFirst = false }: PostListOptions
+        {
+            limit,
+            offset = 0,
+            search = '',
+            tags = [],
+            sort = { field: 'date', direction: 'desc' },
+            pinnedFirst = false
+        }: PostListOptions
     ) {
         const term = search.trim();
-        const where = `p.published = 1${term ? ` AND ${SEARCH}` : ''}`;
-        const params = term ? [likePattern(term)] : [];
+        const params: unknown[] = [];
+        const conditions = ['p.published = 1'];
+        if (term) {
+            params.push(likePattern(term));
+            conditions.push(SEARCH);
+        }
+        if (tags.length) {
+            const placeholders = tags.map(tag => {
+                params.push(tag);
+                return `?${params.length}`;
+            });
+            conditions.push(
+                `EXISTS (SELECT 1 FROM json_each(p.tags) WHERE value IN (${placeholders.join(', ')}))`
+            );
+        }
+        const where = conditions.join(' AND ');
+        const order = [
+            pinnedFirst ? 'p.pinned DESC' : '',
+            `${SORT_SQL[sort.field]} ${sort.direction === 'asc' ? 'ASC' : 'DESC'}`,
+            'p.public_id'
+        ]
+            .filter(Boolean)
+            .join(', ');
         const window =
             limit !== undefined
                 ? ` LIMIT ${Math.max(0, limit)} OFFSET ${Math.max(0, offset)}`
@@ -128,7 +164,7 @@ export function createD1BlogRepository(
             const [rows, count] = await db.batch([
                 db
                     .prepare(
-                        `SELECT ${columns} FROM db_posts p WHERE ${where} ORDER BY ${pinnedFirst ? 'p.pinned DESC, ' : ''}p.created_at DESC, p.public_id${window}`
+                        `SELECT ${columns} FROM db_posts p WHERE ${where} ORDER BY ${order}${window}`
                     )
                     .bind(...params),
                 db
@@ -159,6 +195,19 @@ export function createD1BlogRepository(
         async listPublished(listOptions = {}): Promise<PostPage<PublishedPost>> {
             const { rows, total } = await list(POST_COLUMNS, listOptions);
             return { posts: rows.map(row => postFromRow(row, options.cdnBase)), total };
+        },
+
+        async listPublishedTags(): Promise<string[]> {
+            try {
+                const { results } = await db
+                    .prepare(
+                        'SELECT DISTINCT t.value AS tag FROM db_posts p, json_each(p.tags) t WHERE p.published = 1 ORDER BY t.value COLLATE NOCASE'
+                    )
+                    .all();
+                return results.map(row => String(row.tag));
+            } catch (error) {
+                throw new DataError('blog.listPublishedTags', error);
+            }
         },
 
         async listPublishedWithStats(listOptions = {}): Promise<PostPage<PublishedPostWithStats>> {

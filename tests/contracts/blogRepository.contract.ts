@@ -169,6 +169,46 @@ export function blogRepositoryContract(name: string, factory: RepositoryFactory)
             expect((await blog.listPublished({ search: '1_0' })).total).toBe(0);
         });
 
+        test('filters by tag and sorts by the requested field and direction', async () => {
+            const slugs = async (options: Parameters<BlogRepository['listPublished']>[0]) =>
+                (await blog.listPublishedWithStats(options)).posts.map(p => p.slug);
+            expect(await slugs({ tags: ['svelte'] })).toEqual(['newest']);
+            expect(await slugs({ tags: ['nope'] })).toEqual([]);
+            expect(await slugs({ sort: { field: 'title', direction: 'asc' } })).toEqual([
+                'middle',
+                'newest',
+                'c0ffee3'
+            ]);
+            expect(await slugs({ sort: { field: 'views', direction: 'asc' } })).toEqual([
+                'c0ffee3',
+                'middle',
+                'newest'
+            ]);
+            expect(await slugs({ sort: { field: 'views', direction: 'desc' } })).toEqual([
+                'newest',
+                'middle',
+                'c0ffee3'
+            ]);
+            expect(await slugs({ sort: { field: 'readingTime', direction: 'desc' } })).toEqual([
+                'newest',
+                'middle',
+                'c0ffee3'
+            ]);
+            expect(
+                await slugs({ pinnedFirst: true, sort: { field: 'views', direction: 'asc' } })
+            ).toEqual(['middle', 'c0ffee3', 'newest']);
+            const searchedAndTagged = await blog.listPublished({
+                search: 'svelte',
+                tags: ['svelte'],
+                sort: { field: 'date', direction: 'asc' }
+            });
+            expect(searchedAndTagged.posts.map(p => p.slug)).toEqual(['newest']);
+        });
+
+        test('lists the distinct tags of published posts', async () => {
+            expect(await blog.listPublishedTags()).toEqual(['svelte']);
+        });
+
         test('counts approved comments and views per post', async () => {
             const { posts } = await blog.listPublishedWithStats();
             const bySlug = Object.fromEntries(posts.map(p => [p.slug, p]));
