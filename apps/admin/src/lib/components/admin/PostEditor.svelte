@@ -38,6 +38,13 @@ SPDX-License-Identifier: AGPL-3.0-only
         type ContentLicenseId
     } from '@idstead/domain/contentLicense.ts';
     import { bannerCreditForm, bannerCreditPayload } from '../../postLicense.ts';
+    import {
+        localInputValue,
+        localTimeZone,
+        publishAtError,
+        publishAtFromInput
+    } from '../../publishSchedule.ts';
+    import { formatExactDateTime } from '@idstead/domain/formatters.ts';
     import { bannerUrl, type BannerChange } from '#lib/blogBanner.ts';
     import { cdnBaseUrl } from '#lib/cdn.ts';
     import {
@@ -63,6 +70,12 @@ SPDX-License-Identifier: AGPL-3.0-only
     let contentLicense = $state<ContentLicenseId | null>(null);
     let bannerCredit = $state(bannerCreditForm(null));
     let licenseError = $state<{ field: string; message: string } | null>(null);
+    let isPublished = $state(false);
+    let publishAtInput = $state('');
+    let initialPublishAt = $state('');
+    let scheduleError = $state('');
+    const timeZone = localTimeZone();
+    const scheduled = $derived(!isPublished && publishAtInput !== '');
     const NEW_POST_CONTENT = '# New Post\n\nWrite your markdown content here...';
     let markdownContent = $state(NEW_POST_CONTENT);
 
@@ -99,6 +112,7 @@ SPDX-License-Identifier: AGPL-3.0-only
             || excerpt.trim() !== initialExcerpt.trim()
             || JSON.stringify(tags) !== JSON.stringify(initialTags)
             || JSON.stringify(collaborators) !== JSON.stringify(initialCollaborators)
+            || publishAtInput !== initialPublishAt
             || contentLicense !== initialLicense
             || JSON.stringify(bannerCreditPayload(bannerCredit)) !== initialBannerCredit
             || markdownContent.trim() !== initialMarkdownContent.trim()
@@ -219,6 +233,9 @@ SPDX-License-Identifier: AGPL-3.0-only
                 .filter(Boolean);
             contentLicense = post.content_license;
             bannerCredit = bannerCreditForm(post.banner_credit);
+            isPublished = post.published;
+            publishAtInput = localInputValue(post.publish_at);
+            initialPublishAt = publishAtInput;
 
             markdownContent = post.markdown ?? '';
             initialLicense = contentLicense;
@@ -366,8 +383,10 @@ SPDX-License-Identifier: AGPL-3.0-only
             tagsValid = result.valid;
         }
     });
-    function validate(requireExcerpt = false) {
-        if (requireExcerpt && !excerpt.trim()) {
+    function validate(toBePublished = false) {
+        scheduleError = toBePublished ? '' : publishAtError(publishAtInput);
+        if (scheduleError) return false;
+        if ((toBePublished || scheduled) && !excerpt.trim()) {
             excerptError = 'Excerpt is required to publish.';
             excerptValid = false;
             return false;
@@ -503,6 +522,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                         .map(c => decodeHtmlEntities(c.trim().replace(/^@/, '')))
                         .filter(Boolean),
                     published: toBePublished,
+                    publishAt: toBePublished ? null : publishAtFromInput(publishAtInput),
                     contentLicense,
                     bannerCredit: bannerCreditPayload(bannerCredit),
                     bannerOperation: bannerChange.operation
@@ -534,6 +554,8 @@ SPDX-License-Identifier: AGPL-3.0-only
             tags = submitted.tags;
             collaborators = submitted.collaborators;
             contentLicense = submitted.contentLicense ?? null;
+            isPublished = submitted.published;
+            publishAtInput = localInputValue(submitted.publishAt ?? null);
             bannerCredit = bannerCreditForm(parseBannerCredit(submitted.bannerCredit));
             markdownContent = result.markdown ?? String(form.get('markdown'));
             await rememberPostSave(operationKey, null);
@@ -548,7 +570,13 @@ SPDX-License-Identifier: AGPL-3.0-only
             initialLicense = contentLicense;
             initialBannerCredit = JSON.stringify(bannerCreditPayload(bannerCredit));
             initialMarkdownContent = markdownContent;
-            toastStore.success(submitted.published ? 'Post published.' : 'Post saved as draft.');
+            initialPublishAt = publishAtInput;
+            toastStore.success(
+                submitted.published ? 'Post published.'
+                : submitted.publishAt ?
+                    `Post scheduled for ${formatExactDateTime(submitted.publishAt)}.`
+                :   'Post saved as draft.'
+            );
             onSaved?.(editId);
         } catch (error) {
             if (error instanceof PostSaveError && error.definitive) {
@@ -705,6 +733,23 @@ SPDX-License-Identifier: AGPL-3.0-only
                         </FormField>
                     </div>
 
+                    {#if !isPublished}
+                        <FormField
+                            id="post-publish-at"
+                            label="Publish at"
+                            variant="floating"
+                            hint={`Optional. Publishes automatically at this time (${timeZone}).`}
+                            error={scheduleError}>
+                            <Input
+                                type="datetime-local"
+                                id="post-publish-at"
+                                min={localInputValue(null, Date.now())}
+                                bind:value={publishAtInput}
+                                error={!!scheduleError}
+                                oninput={() => (scheduleError = '')} />
+                        </FormField>
+                    {/if}
+
                     <PostLicenseFields
                         bind:license={contentLicense}
                         bind:credit={bannerCredit}
@@ -776,7 +821,11 @@ SPDX-License-Identifier: AGPL-3.0-only
                         onclick={() => handleSaveClick(false)}
                         disabled={isSubmitting || bannerBlocked || loadFailed}
                         isLoading={submittingAction === 'draft'}>
-                        {submittingAction === 'draft' ? 'Saving draft…' : 'Save draft'}
+                        {#if submittingAction === 'draft'}
+                            {scheduled ? 'Scheduling…' : 'Saving draft…'}
+                        {:else}
+                            {scheduled ? 'Schedule post' : 'Save draft'}
+                        {/if}
                     </Button>
                     <Button
                         type="primary"

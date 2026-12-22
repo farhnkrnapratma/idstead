@@ -17,6 +17,7 @@ export interface SeedAdminPost {
     views: number;
     comments: number;
     markdown: string | null;
+    publishAt?: string | null;
 }
 
 export interface AdminPostSeed {
@@ -125,6 +126,39 @@ export function adminPostContract(name: string, factory: AdminPostStoresFactory)
             expect(await posts.setFlags(uuid(9), { published: true })).toEqual({
                 status: 'not-found'
             });
+        });
+
+        test('publishes scheduled posts once their time has come', async () => {
+            const { posts } = factory({
+                posts: [
+                    post(5, { excerpt: 'Due', publishAt: '2026-10-01T09:30:00.000Z' }),
+                    post(6, {
+                        excerpt: 'Later',
+                        markdown: '# Later',
+                        publishAt: '2099-01-01T00:00:00.000Z'
+                    }),
+                    post(7, { excerpt: '  ', publishAt: '2026-10-01T09:30:00.000Z' })
+                ],
+                pendingMarkdown: []
+            });
+            expect(await posts.publishDue()).toEqual([uuid(5)]);
+            const listed = await posts.list();
+            expect(listed.find(item => item.id === uuid(5))).toMatchObject({
+                published: true,
+                publish_at: null,
+                created_at: '2026-10-01T09:30:00.000Z'
+            });
+            expect(listed.find(item => item.id === uuid(6))).toMatchObject({
+                published: false,
+                publish_at: '2099-01-01T00:00:00.000Z'
+            });
+            expect(await posts.publishDue()).toEqual([]);
+            expect((await posts.get(uuid(6)))!.publish_at).toBe('2099-01-01T00:00:00.000Z');
+            expect(await posts.setFlags(uuid(6), { published: true })).toMatchObject({
+                status: 'updated',
+                post: { published: true }
+            });
+            expect((await posts.get(uuid(6)))!.publish_at).toBeNull();
         });
 
         test('refuses to publish without an excerpt or pin a fourth post', async () => {

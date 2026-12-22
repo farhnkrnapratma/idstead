@@ -11,7 +11,7 @@ export interface InstanceConfig {
         database: { name: string; id: string | null };
         rateLimitNamespaces: { web: number; admin: number; api: number };
     };
-    jobs: { cron: string; hourlyCron: string };
+    jobs: { cron: string; hourlyCron: string; publishCron: string };
     access: { teamDomain: string; aud: string } | null;
     source: string | null;
 }
@@ -131,9 +131,12 @@ function sourceUrl(value: unknown): string | null {
 function jobSchedules(jobs: Raw): InstanceConfig['jobs'] {
     const cron = text(jobs.cron, 'jobs.cron', CRON, '17 3 * * *');
     const hourlyCron = text(jobs.hourlyCron, 'jobs.hourlyCron', CRON, '37 * * * *');
-    if (cron === hourlyCron)
-        throw new InstanceConfigError('jobs.cron and jobs.hourlyCron must be different.');
-    return { cron, hourlyCron };
+    const publishCron = text(jobs.publishCron, 'jobs.publishCron', CRON, '* * * * *');
+    if (new Set([cron, hourlyCron, publishCron]).size < 3)
+        throw new InstanceConfigError(
+            'jobs.cron, jobs.hourlyCron and jobs.publishCron must be different.'
+        );
+    return { cron, hourlyCron, publishCron };
 }
 
 export function instanceVariables(config: InstanceConfig): Record<string, string> {
@@ -153,6 +156,7 @@ export function instanceVariables(config: InstanceConfig): Record<string, string
         'rateLimitNamespaces.api': String(config.cloudflare.rateLimitNamespaces.api),
         'jobs.cron': config.jobs.cron,
         'jobs.hourlyCron': config.jobs.hourlyCron,
+        'jobs.publishCron': config.jobs.publishCron,
         'access.teamDomain': config.access?.teamDomain ?? '',
         'access.aud': config.access?.aud ?? '',
         source: config.source ?? ''

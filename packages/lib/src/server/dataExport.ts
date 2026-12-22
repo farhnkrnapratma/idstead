@@ -148,6 +148,7 @@ export async function buildDataExport(
             slug: post.slug,
             excerpt: post.excerpt,
             published: post.published,
+            publishAt: post.publish_at ?? null,
             pinned: post.pinned,
             tags: post.tags,
             collaborators: post.collaborators,

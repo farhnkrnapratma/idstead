@@ -9,6 +9,7 @@ export interface AdminPost {
     title: string;
     slug: string;
     published: boolean;
+    publish_at: string | null;
     pinned: boolean;
     storage_path: string | null;
     created_at: string;
@@ -29,6 +30,7 @@ export interface AdminPostDraft {
     title: string;
     slug: string;
     published: boolean;
+    publish_at: string | null;
     banner_version: string | null;
     post_revision: number;
     excerpt: string | null;
@@ -64,6 +66,7 @@ export interface AdminPostStore {
     slugTaken(slug: string, exceptId: string): Promise<boolean>;
     exists(id: string): Promise<boolean>;
     setFlags(id: string, flags: PostFlags): Promise<PostFlagsUpdate>;
+    publishDue(): Promise<string[]>;
 }
 
 export type PostOperationState = 'pending' | 'ready' | 'committed' | 'conflict' | 'rejected';

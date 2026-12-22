@@ -44,6 +44,6 @@
             { "queue": "{{newsletterDeadLetterQueue}}", "max_batch_size": 10, "max_retries": 0 }
         ]
     },
-    "vars": { "HOURLY_CRON": "{{jobs.hourlyCron}}" },
-    "triggers": { "crons": ["{{jobs.cron}}", "{{jobs.hourlyCron}}"] }
+    "vars": { "HOURLY_CRON": "{{jobs.hourlyCron}}", "PUBLISH_CRON": "{{jobs.publishCron}}" },
+    "triggers": { "crons": ["{{jobs.cron}}", "{{jobs.hourlyCron}}", "{{jobs.publishCron}}"] }
 }

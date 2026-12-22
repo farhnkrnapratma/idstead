@@ -67,6 +67,18 @@ function list(value: unknown, count: number, max: number) {
     return value.map(item => text(item, max, true)!);
 }
 
+export const PUBLISH_AT_MAX_DAYS = 366;
+
+export function parsePublishAt(value: unknown, published: boolean, now = Date.now()) {
+    if (value == null) return null;
+    const time = typeof value === 'string' ? Date.parse(value) : Number.NaN;
+    if (published || !Number.isFinite(time)) throw new Error('Invalid publish time.');
+    if (time <= now) throw new Error('Choose a publish time in the future.');
+    if (time > now + PUBLISH_AT_MAX_DAYS * 86_400_000)
+        throw new Error('Choose a publish time within a year.');
+    return new Date(time).toISOString();
+}
+
 function postLicense(value: unknown) {
     if (value == null) return null;
     if (!isContentLicenseId(value)) throw new Error('Invalid post license.');
@@ -111,10 +123,11 @@ export async function parsePostInput(request: Request, wasm: WebAssembly.Module)
             tags: list(input.tags, 5, 40),
             collaborators: list(input.collaborators, 20, 39),
             published: input.published,
+            publish_at: parsePublishAt(input.publishAt, input.published),
             content_license: postLicense(input.contentLicense),
             banner_credit: parseBannerCredit(input.bannerCredit)
         };
-        if (input.published && !post.excerpt)
+        if ((input.published || post.publish_at) && !post.excerpt)
             throw new Error('Excerpt is required to publish a post.');
         if (
             (post.collaborators as string[]).some(
