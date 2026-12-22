@@ -149,7 +149,7 @@ SPDX-License-Identifier: AGPL-3.0-only
         {#if leadingTag || tags.length > 0}
             <div class="relative z-20 mt-auto flex flex-wrap items-center gap-1.5 pt-1">
                 {@render leadingTag?.()}
-                {#each visibleTags as tag (tag)}
+                {#each visibleTags as tag, index (index)}
                     {@render (tagItem ?? defaultTag)(tag)}
                 {/each}
                 {#if hiddenTagCount > 0}
