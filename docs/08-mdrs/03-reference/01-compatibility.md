@@ -1,18 +1,18 @@
 # Compatibility
 
-MDRS is a **drop-in superset** of Markdown: a document written for any CommonMark/GFM renderer means the same thing in MDRS, and MDRS syntax only takes effect where plain Markdown has no meaning of its own, or where a document opts in.
+MDRS is a **drop-in superset** of Markdown: a document written for any CommonMark renderer means the same thing in MDRS, and MDRS syntax only takes effect where plain Markdown has no meaning of its own, or where a document opts in.
 
 This page records how the engine meets that goal. Every row below has a regression test in `tests/markdown.test.ts` or `tests/frontmatter.test.ts`. They were last checked on 2026-10-17.
 
 ## What is fully standard
 
-Block and inline parsing is delegated to [`marked`](https://marked.js.org) in GFM mode, so these behave like any CommonMark/GFM renderer:
+Block and inline parsing is delegated to [`marked`](https://marked.js.org) with tables, task lists, strikethrough and autolinks enabled, so these behave as in any Markdown renderer:
 
 - paragraphs, soft and hard breaks, ATX and setext headings, thematic breaks;
 - emphasis, strong, strikethrough, code spans, backslash escapes, entities;
-- inline, reference and autolinks (including GFM `www.` and e-mail autolinks), images;
+- inline, reference and autolinks (including `www.` and e-mail autolinks), images;
 - blockquotes, bulleted and numbered lists (tight and loose), `[ ]`/`[x]` task items in both;
-- fenced and indented code blocks, GFM tables with alignment, GFM footnotes;
+- fenced and indented code blocks, tables with alignment, footnotes;
 - `${…}` and `${if …}` in a document without a `:::define` block, which stay literal text;
 - `:::` lines that don't form a known, closed directive, which stay plain text.
 
@@ -31,9 +31,8 @@ Plain Markdown inputs that other engines or MDRS syntax could misread, and what 
 | `1. [x] done` | A numbered task item with its state icon |
 | `<dl>`, `<q>`, `<small>`, `<cite>`, `<figure>`, `<figcaption>`, `<dfn>`, `<var>`, `<samp>`, `<time>` | Kept |
 | A loose list (`- a`, blank line, `- b`) | `<p>` kept, as in CommonMark |
-| `1. [^a]: text` | Parsed as GFM parses it, with no rewrite |
+| `1. [^a]: text` | Parsed as `marked` parses it, with no rewrite |
 | A URL containing `@@` | Kept. Internal placeholders use private-use characters (U+E000/U+E001), which are stripped from input |
-| `> [!NOTE]` and the other GitHub alerts | The matching callout, as on GitHub ([Callouts](../02-extensions/03-callouts.md#github-alerts)) |
 | `## !!!` | `id="mdrs-heading-0"` |
 | `## Main` on a page that already has `id="main"` | `id="mdrs-main"`; `#main` links still reach it |
 
@@ -43,7 +42,7 @@ These are the only places where MDRS reads plain text differently. Each one is e
 
 | Input | Plain CommonMark | MDRS | Why it stays |
 | --- | --- | --- | --- |
-| `- [-] item`, `[*]`, `[/]`, `[!]`, `[?]` | A list item starting with that text | An extended [task state](../02-extensions/08-task-states.md) | The pattern has no meaning in GFM and rarely appears by accident |
+| `- [-] item`, `[*]`, `[/]`, `[!]`, `[?]` | A list item starting with that text | An extended [task state](../02-extensions/08-task-states.md) | The pattern has no meaning in plain Markdown and rarely appears by accident |
 | ` ```mermaid `, ` ```chart ` | A code block | A diagram or chart | GitHub renders `mermaid` fences too; use another info string, such as `mmd`, to show the source |
 | A line that is exactly `:::if …`, `:::elif …`, `:::else` or `:::endif` | A paragraph | A [conditional](../02-extensions/16-conditionals.md) | The `:::` prefix has no meaning in plain Markdown, and unmatched lines stay plain text |
 | A first line `---` followed by YAML and a closing `---` | A thematic break and a setext heading | [Frontmatter](../02-extensions/01-frontmatter.md), not rendered | Same convention as GitHub, Jekyll, Hugo and MDX. Content that isn't a YAML mapping falls back to plain Markdown |
@@ -57,6 +56,6 @@ These are the only places where MDRS reads plain text differently. Each one is e
 
 ## Checking compatibility
 
-The plan for the standalone engine is to run the official [CommonMark spec examples](https://spec.commonmark.org) and the GFM spec examples as a test suite, normalising away the extra classes and wrappers, alongside the regression tests above.
+The plan for the standalone engine is to run the official [CommonMark spec examples](https://spec.commonmark.org) as a test suite, normalising away the extra classes and wrappers, alongside the regression tests above.
 
 Source: `packages/mdrs/core/src/markdown.ts`, `packages/mdrs/core/src/define/`, `packages/mdrs/core/src/frontmatter.ts`, `packages/mdrs/core/src/placeholders.ts`, `packages/mdrs/core/src/sanitize.ts`.

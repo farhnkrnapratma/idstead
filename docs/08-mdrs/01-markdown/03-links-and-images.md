@@ -21,7 +21,7 @@ Read the [CommonMark spec][spec] or just [spec].
 
 ## Autolinks
 
-GFM turns bare URLs, `www.` addresses and e-mail addresses into links. Angle brackets force an autolink.
+Bare URLs, `www.` addresses and e-mail addresses become links. Angle brackets force an autolink.
 
 ```mdrs
 https://example.com, www.example.com, foo@bar.com and <https://commonmark.org>

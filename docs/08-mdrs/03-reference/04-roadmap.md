@@ -27,7 +27,7 @@ Still free on crates.io on 2026-10-17, to claim when they're actually built: `md
 ```mermaid
 flowchart LR
     subgraph Rust["Rust core (crate mdrs)"]
-        P[Parser: CommonMark + GFM + directives]
+        P[Parser: CommonMark + extensions + directives]
         E[Expression evaluator for define and interpolation]
         S[Sanitizer]
         F[Formatter and linter]
@@ -52,7 +52,7 @@ flowchart LR
 
 ## Compatibility work
 
-Plain Markdown renders as plain Markdown ([Compatibility](01-compatibility.md)). The next step is running the CommonMark and GFM spec examples as a test suite in the standalone package.
+Plain Markdown renders as plain Markdown ([Compatibility](01-compatibility.md)). The next step is running the CommonMark spec examples as a test suite in the standalone package.
 
 ## Site-specific behaviour to make configurable
 

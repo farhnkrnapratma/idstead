@@ -1,6 +1,6 @@
 # Task states
 
-GFM task lists know two states, `[ ]` and `[x]`. MDRS adds five more, each with its own icon and colour.
+Markdown task lists know two states, `[ ]` and `[x]`. MDRS adds five more, each with its own icon and colour.
 
 ```mdrs
 - [x] Ship server-side math rendering
@@ -40,6 +40,6 @@ GFM task lists know two states, `[ ]` and `[x]`. MDRS adds five more, each with 
 - The marker must come first in the item, followed by a space.
 - Task states work in bulleted (`-`, `*`, `+`) and numbered (`1.`) lists. A numbered task keeps its number and shows the icon after it.
 - The icon is decorative (`aria-hidden`), and a visually hidden label (`Done: `, `To do: `, …) announces the state to screen readers.
-- In plain GFM, `[*]`, `[/]`, `[-]`, `[!]` and `[?]` are ordinary text. This is the one deliberate reinterpretation of plain Markdown in MDRS: the pattern has no meaning in GFM, so the risk of changing an existing document is small ([Compatibility](../03-reference/01-compatibility.md)).
+- In plain Markdown, `[*]`, `[/]`, `[-]`, `[!]` and `[?]` are ordinary text. This is the one deliberate reinterpretation of plain Markdown in MDRS: the pattern has no meaning in plain Markdown, so the risk of changing an existing document is small ([Compatibility](../03-reference/01-compatibility.md)).
 
 Source: `packages/mdrs/core/src/render/tasks.ts` (`TASK_STATES`, `renderTaskItem`), `packages/mdrs/core/src/render/parser.ts` (`list` renderer).

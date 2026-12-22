@@ -79,7 +79,7 @@ As in CommonMark, a tight list (no blank lines between items) renders its text w
 
 ## Task lists
 
-GFM task list items start with `[ ]` (open) or `[x]` (done).
+Task list items start with `[ ]` (open) or `[x]` (done).
 
 ```mdrs
 - [x] Write the docs

@@ -1,6 +1,6 @@
 # Emphasis and inline text
 
-Standard CommonMark and GFM inline formatting.
+Standard Markdown inline formatting.
 
 ## Bold, italic and strikethrough
 
@@ -65,4 +65,4 @@ Visible text.
 <p>Visible text.</p>
 ```
 
-Source: `marked` (GFM mode), `packages/mdrs/core/src/sanitize.ts`.
+Source: `marked`, `packages/mdrs/core/src/sanitize.ts`.

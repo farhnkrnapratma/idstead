@@ -7,8 +7,8 @@ import path from 'node:path';
 import { RENDER_VERSION } from '../packages/mdrs/core/src/version.ts';
 
 const pinned = {
-    renderVersion: 8,
-    snapshotSha256: 'd552be5d83bc92fc9153135d13f9c63f61d97a37f30523e45021bdedaf599537'
+    renderVersion: 9,
+    snapshotSha256: '68ebfaf8aa6998535c65f0e6b12ac662485ac8aeceb225dd622cf9a24ed106c8'
 };
 
 test('RENDER_VERSION changes whenever MDRS output changes', async () => {

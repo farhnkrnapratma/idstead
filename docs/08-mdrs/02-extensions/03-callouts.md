@@ -46,17 +46,6 @@ An action that risks data loss, security exposure or irreversible damage.
 </div>
 ```
 
-## GitHub alerts
-
-GitHub's alert syntax renders the same callouts, so a README written for GitHub looks right in MDRS too:
-
-```mdrs
-> [!WARNING]
-> The v1 API reshape broke `?id=` for drafts.
-```
-
-The marker must be alone on the first line of the quote and be one of `NOTE`, `TIP`, `IMPORTANT`, `WARNING` or `CAUTION` (in any case). The following `>` lines become the body. Any other quote, such as `> [!FOO]`, stays a plain blockquote. Alerts also work inside list items, but not inside a nested quote.
-
 ## Custom callouts
 
 `:::callout` takes a required `title` and an optional `icon`:
@@ -107,4 +96,4 @@ Always the Bootstrap Icons GitHub logo.
 
 Lucide icons are inlined as SVG with `class="mdrs-icon mdrs-icon-<name>"` during rendering. Bootstrap Icons render as `<i class="mdrs-icon bi bi-<name>">` and rely on the Bootstrap Icons font the site loads.
 
-Source: `packages/mdrs/core/src/render/containers.ts` (`NOTE_CALLOUTS`, `renderContainer`), `packages/mdrs/core/src/render/alerts.ts` (`convertGithubAlerts`), `packages/mdrs/core/src/icons.ts`.
+Source: `packages/mdrs/core/src/render/containers.ts` (`NOTE_CALLOUTS`, `renderContainer`), `packages/mdrs/core/src/icons.ts`.

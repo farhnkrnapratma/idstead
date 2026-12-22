@@ -1,6 +1,6 @@
 # Footnotes
 
-GFM footnotes, rendered by [`marked-footnote`](https://github.com/bent10/marked-extensions/tree/main/packages/footnote).
+Footnotes, rendered by [`marked-footnote`](https://github.com/bent10/marked-extensions/tree/main/packages/footnote).
 
 ## Syntax
 

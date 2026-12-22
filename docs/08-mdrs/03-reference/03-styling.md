@@ -26,7 +26,7 @@ The sanitizer enforces the contract: on any element, a `class` token survives on
 | Lists | `mdrs-list` + `mdrs-list--unordered` / `--ordered` / `--loose`, items `mdrs-list-item`, bullet `mdrs-list-marker`, content `mdrs-list-content` |
 | Task items | `mdrs-task mdrs-task--<state>` (`done`, `in-progress`, `failed`, `skipped`, `important`, `question`, `todo`), `mdrs-task-icon`, `mdrs-task-content`, label `mdrs-sr-only` |
 | Tables | Wrapper `mdrs-table` |
-| Alerts (`:::note` … `:::caution`, `> [!NOTE]`) | `mdrs-alert mdrs-alert--<kind>`, `mdrs-alert-title`, `mdrs-alert-content` |
+| Alerts (`:::note` … `:::caution`) | `mdrs-alert mdrs-alert--<kind>`, `mdrs-alert-title`, `mdrs-alert-content` |
 | Custom callout | `mdrs-callout`, `mdrs-callout-title`, `mdrs-callout-content` |
 | Details | `mdrs-details`, `mdrs-details-summary`, `mdrs-details-title`, `mdrs-details-icon`, `mdrs-details-body` |
 | Tabs / snippets | `mdrs-tabs` or `mdrs-snippets`, `-header`, `-nav`, `-body`, `mdrs-snippets-actions`, buttons `mdrs-tab`, panels `mdrs-tab-panel` |

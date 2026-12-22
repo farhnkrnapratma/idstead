@@ -25,7 +25,7 @@ Only this is public. Everything else under `src/` is internal and may change.
 | Path | Responsibility |
 | --- | --- |
 | `src/markdown.ts` | The pipeline: runs every step in order |
-| `src/render/` | One module per syntax: `containers` (directives, tabs, embeds), `parser` (marked renderers), `math`, `details`, `steps`, `footnotes`, `alerts`, `tasks`, `headings`, `attrs`, `verbatim` |
+| `src/render/` | One module per syntax: `containers` (directives, tabs, embeds), `parser` (marked renderers), `math`, `details`, `steps`, `footnotes`, `tasks`, `headings`, `attrs`, `verbatim` |
 | `src/define/` | The `:::define` language: `lexer`, `parser`, `ast`, `values`, `evaluate`, `block`, `interpolation`, `conditionals`, `identifiers`, `validate`, `errors` |
 | `src/frontmatter.ts`, `src/references.ts`, `src/icons.ts`, `src/placeholders.ts` | Frontmatter, `:::references`, `icon=` loading, internal placeholders |
 | `src/sanitize.ts` | The allowlist sanitizer that every render ends with |

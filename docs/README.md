@@ -55,7 +55,7 @@ Documentation for Idstead, a self-hostable personal site and identity home. The 
 
 | Part | Covers |
 | --- | --- |
-| [01-markdown/](08-mdrs/README.md#part-1-standard-markdown) | Standard CommonMark + GFM: headings, emphasis, links, lists, tables, code, footnotes, raw HTML |
+| [01-markdown/](08-mdrs/README.md#part-1-standard-markdown) | Standard Markdown: headings, emphasis, links, lists, tables, code, footnotes, raw HTML |
 | [02-extensions/](08-mdrs/README.md#part-2-mdrs-extensions) | Frontmatter, directives, callouts, details, tabs, steps, code block options, task states, media, math, diagrams, charts, references, variables, live data, conditionals, escaping |
 | [03-reference/](08-mdrs/README.md#part-3-reference) | [Compatibility](08-mdrs/03-reference/01-compatibility.md), [rendering pipeline](08-mdrs/03-reference/02-rendering-pipeline.md), [styling](08-mdrs/03-reference/03-styling.md), [roadmap](08-mdrs/03-reference/04-roadmap.md) |
 

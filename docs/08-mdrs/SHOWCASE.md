@@ -1,6 +1,6 @@
 ---
 title: Everything MDRS can do, in one post
-excerpt: A tour of MDRS, the Markdown dialect behind this site. Plain CommonMark and GFM first, then callouts, tabs, steps, math, diagrams, charts, live data and variables, all in one post.
+excerpt: A tour of MDRS, the Markdown dialect behind this site. Plain Markdown first, then callouts, tabs, steps, math, diagrams, charts, live data and variables, all in one post.
 tags: [mdrs, markdown, writing, showcase]
 ---
 :::define
@@ -18,7 +18,7 @@ greeting: "Welcome to " + this.site
 **${greeting}.** This post is written in MDRS ${version}, the Markdown dialect that powers every article here. It is plain Markdown first. Everything after that is an extension, and each one appears at least once below, so the source of this post doubles as a reference.
 
 :::note
-Every section starts with the syntax you already know from CommonMark and GitHub Flavored Markdown, then adds what MDRS brings on top. Jump straight to [the extensions](#callouts-and-alerts) if you know Markdown well.
+Every section starts with the Markdown syntax you already know, then adds what MDRS brings on top. Jump straight to [the extensions](#callouts) if you know Markdown well.
 :::
 
 ## Writing text
@@ -33,9 +33,9 @@ Escape any punctuation with a backslash: \*not italic\*, \# not a heading, and \
 
 ### Links and images
 
-Links can be [inline](https://commonmark.org "CommonMark"), [by reference][gfm], or bare: https://github.github.com/gfm/ and www.example.com both become links, as does an address like hello@example.com. Links to other sites open in a new tab and get a small arrow; [links within this site](/blog) don't.
+Links can be [inline](https://commonmark.org "CommonMark"), [by reference][commonmark], or bare: https://commonmark.org and www.example.com both become links, as does an address like hello@example.com. Links to other sites open in a new tab and get a small arrow; [links within this site](/blog) don't.
 
-[gfm]: https://github.github.com/gfm/ "GitHub Flavored Markdown"
+[commonmark]: https://commonmark.org "CommonMark"
 
 ![The site icon](/apple-touch-icon.png "Images are lazy-loaded")
 
@@ -43,7 +43,7 @@ Links can be [inline](https://commonmark.org "CommonMark"), [by reference][gfm],
 
 <dl>
 <dt>MDRS</dt>
-<dd>Markdown Rich Syntax, a drop-in superset of CommonMark and GFM.</dd>
+<dd>Markdown Rich Syntax, a drop-in superset of Markdown.</dd>
 <dt>.mdrs</dt>
 <dd>The file extension for documents that use it.</dd>
 </dl>
@@ -71,7 +71,7 @@ A loose list, with blank lines between items, keeps its paragraphs apart:
 
 ### Task states
 
-GFM gives you `[ ]` and `[x]`. MDRS adds five more states:
+Markdown task lists give you `[ ]` and `[x]`. MDRS adds five more states:
 
 - [x] Write the engine
 - [*] Write the docs
@@ -134,7 +134,7 @@ Indented code works too:
     plain indented code
     keeps its spacing
 
-## Callouts and alerts
+## Callouts
 
 :::note
 Background the reader can safely skip.
@@ -156,15 +156,10 @@ A breaking change or a surprise.
 Something that can lose data.
 :::
 
-GitHub's alert syntax renders the same callouts, so READMEs look right here:
-
-> [!TIP]
-> This one was written as `> [!TIP]`.
-
 Custom callouts take a title and an optional Lucide or Bootstrap icon:
 
 :::callout title="Changelog" icon="rocket"
-**v${version}**: frontmatter, GitHub alerts, numbered task states and `mdrs-*` classes.
+**v${version}**: frontmatter, numbered task states and `mdrs-*` classes.
 :::
 
 :::callout title="Made with Bootstrap Icons" icon="bi-github"
@@ -174,7 +169,7 @@ Prefix the name with `bi-` or `lucide-` to pick the library.
 ## Details
 
 :::details summary="What makes MDRS a drop-in superset?"
-Plain Markdown renders exactly as on any CommonMark or GFM renderer. MDRS only adds meaning where plain Markdown has none, or where a document opts in, as this one does with its `:::define` block.
+Plain Markdown renders exactly as on any CommonMark renderer. MDRS only adds meaning where plain Markdown has none, or where a document opts in, as this one does with its `:::define` block.
 
 :::details summary="Details nest"
 And they can hold any Markdown.

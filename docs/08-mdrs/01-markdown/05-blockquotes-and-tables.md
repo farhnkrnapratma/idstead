@@ -32,11 +32,9 @@ Directives work inside quotes too. Prefix their lines with `>` like any other co
 > :::
 ```
 
-A quote whose first line is a GitHub alert marker (`> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]`) renders as the matching callout, as it does on GitHub ([Callouts](../02-extensions/03-callouts.md#github-alerts)). Any other quote stays a blockquote.
-
 ## Tables
 
-GFM tables need a header row and a delimiter row. Colons in the delimiter row set the column alignment.
+Tables need a header row and a delimiter row. Colons in the delimiter row set the column alignment.
 
 ```mdrs
 | Feature | Engine | Output |
@@ -68,4 +66,4 @@ GFM tables need a header row and a delimiter row. Colons in the delimiter row se
 - The outer pipes are optional, and the columns don't have to line up in the source.
 - Every table is wrapped in a horizontally scrollable `div.mdrs-table`, so wide tables don't break the layout on phones.
 
-Source: `packages/mdrs/core/src/render/parser.ts` (`table` renderer), `packages/mdrs/core/src/render/alerts.ts` (`convertGithubAlerts`).
+Source: `packages/mdrs/core/src/render/parser.ts` (`table` renderer).
