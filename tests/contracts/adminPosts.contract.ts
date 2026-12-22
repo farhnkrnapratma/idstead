@@ -190,7 +190,7 @@ export function adminPostContract(name: string, factory: AdminPostStoresFactory)
                 pendingMarkdown: []
             });
             expect(await posts.publishDue()).toEqual([uuid(5)]);
-            const listed = await posts.list();
+            const { posts: listed } = await posts.list(LIST_ALL);
             expect(listed.find(item => item.id === uuid(5))).toMatchObject({
                 published: true,
                 publish_at: null,
