@@ -13,7 +13,15 @@ const state = {
         string,
         unknown
     > | null,
-    legalError: false
+    legalError: false,
+    profile: {
+        name: 'Ada',
+        headline: 'Engineer',
+        bio: 'Writes code.',
+        siteUrl: 'https://ada.test/'
+    } as Record<string, unknown> | null,
+    posts: [] as Record<string, unknown>[],
+    postsError: false
 };
 
 const blogRoute = await import(
@@ -28,6 +36,7 @@ const loaders = await Promise.all(
             ] as const
     )
 );
+const fullRoute = await import('../../apps/web/src/routes/llms-full.txt/+server.ts');
 const legalRoute = await import(
     '../../apps/web/src/routes/[page=legal].[format=textformat]/+server.ts'
 );
@@ -51,8 +60,21 @@ beforeEach(() => {
     state.markdown = '## Heading\n\nBody **bold**';
     state.legal = { slug: 'privacy', title: 'Privacy', content: 'Legal **text**' };
     state.legalError = false;
+    state.posts = [];
+    state.postsError = false;
+    state.profile = {
+        name: 'Ada',
+        headline: 'Engineer',
+        bio: 'Writes code.',
+        siteUrl: 'https://ada.test/'
+    };
     slot.publicRepositories = () => ({
+        author: { profile: async () => state.profile },
         blog: {
+            listPublished: async ({ offset }: { offset: number }) => {
+                if (state.postsError) throw new Error('db');
+                return { posts: state.posts.slice(offset, offset + 500) };
+            },
             getPublishedBySlug: async () => {
                 if (state.postError) throw new Error('db');
                 return state.post;
@@ -162,4 +184,39 @@ describe('legal page loaders', () => {
             expect(failure.status).toBe(404);
         });
     }
+});
+
+const full = () =>
+    (fullRoute as any).GET({
+        request: new Request('https://ada.test/llms-full.txt'),
+        platform: { env: { PUBLIC_SITE_URL: 'https://ada.test' } },
+        fetch: globalThis.fetch
+    }) as Promise<Response>;
+
+describe('GET /llms-full.txt', () => {
+    test('inlines every published post with its URL, date and license', async () => {
+        state.posts = [
+            post({ slug: 'first post', created_at: '2026-03-04T05:06:07.000Z' }),
+            post({ title: 'Second', slug: 'second', created_at: '2026-01-02T00:00:00.000Z' })
+        ];
+        const response = await full();
+        expect(response.headers.get('content-type')).toContain('text/markdown');
+        const text = await response.text();
+        expect(text).toStartWith('# Ada — Engineer\n\n> Writes code.');
+        expect(text).toContain('[llms.txt](https://ada.test/llms.txt)');
+        expect(text).toContain(
+            '# Post Title\n\nURL: https://ada.test/blog/first%20post\nPublished: 2026-03-04'
+        );
+        expect(text).toContain('# Second');
+        expect(text).toContain('Body **bold**');
+        expect(text).toContain('CC0');
+    });
+
+    test('notes an empty blog, a site being set up and unavailable posts', async () => {
+        expect(await (await full()).text()).toContain('*No published posts available.*');
+        state.postsError = true;
+        await expect(full()).rejects.toMatchObject({ status: 503 });
+        state.profile = null;
+        expect(await (await full()).text()).toContain('This site is being set up.');
+    });
 });
