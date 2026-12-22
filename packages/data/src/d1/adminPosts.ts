@@ -96,6 +96,7 @@ export function createD1AdminPostStore(db: D1Like, bucket: ContentBucket): Admin
                         title: String(row.title),
                         slug: String(row.slug),
                         published: flag(row.published),
+                        publish_at: typeof row.publish_at === 'string' ? row.publish_at : null,
                         pinned: flag(row.pinned),
                         storage_path:
                             typeof row.storage_path === 'string' ? row.storage_path : null,
@@ -139,6 +140,7 @@ export function createD1AdminPostStore(db: D1Like, bucket: ContentBucket): Admin
                     title: String(row.title),
                     slug: String(row.slug),
                     published: flag(row.published),
+                    publish_at: typeof row.publish_at === 'string' ? row.publish_at : null,
                     banner_version:
                         typeof row.banner_version === 'string' ? row.banner_version : null,
                     post_revision: Number(row.post_revision),
@@ -193,6 +195,7 @@ export function createD1AdminPostStore(db: D1Like, bucket: ContentBucket): Admin
                     sets.push(`${key} = ?${values.length}`);
                 }
             if (!sets.length) throw new DataError('adminPosts.setFlags', 'No flags to update.');
+            if (typeof flags.published === 'boolean') sets.push('publish_at = NULL');
             try {
                 const [, read] = await db.batch([
                     db
@@ -220,7 +223,19 @@ export function createD1AdminPostStore(db: D1Like, bucket: ContentBucket): Admin
                 if (message.includes('Maximum of 3 pinned posts')) return { status: 'pin-limit' };
                 throw new DataError('adminPosts.setFlags', error);
             }
-        }
+        },
+
+        publishDue: () =>
+            guarded('adminPosts.publishDue', async () => {
+                const { results } = await db
+                    .prepare(
+                        `UPDATE db_posts SET published = 1, created_at = publish_at, publish_at = NULL, updated_at = ${NOW}
+                         WHERE publish_at IS NOT NULL AND publish_at <= ${NOW} AND trim(coalesce(excerpt, '')) <> ''
+                         RETURNING id`
+                    )
+                    .all();
+                return results.map(row => String(row.id));
+            })
     };
 }
 
@@ -371,12 +386,14 @@ export function createD1PostOperationStore(db: D1Like, bucket: ContentBucket): P
             const contentLicense = storedPostLicense(data.content_license);
             const credit = storedBannerCredit(data.banner_credit);
             const bannerCredit = credit ? JSON.stringify(credit) : null;
+            const published = data.published === true || data.published === 'true';
+            const publishAt = published ? null : text('publish_at');
             if (!current)
                 statements.push(
                     db
                         .prepare(
-                            `INSERT INTO db_posts (id, title, slug, excerpt, tags, collaborators, published, storage_path, banner_version, read_time, content_license, banner_credit, post_revision)
-                             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, 1)`
+                            `INSERT INTO db_posts (id, title, slug, excerpt, tags, collaborators, published, storage_path, banner_version, read_time, content_license, banner_credit, publish_at, post_revision)
+                             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, 1)`
                         )
                         .bind(
                             postId,
@@ -385,12 +402,13 @@ export function createD1PostOperationStore(db: D1Like, bucket: ContentBucket): P
                             text('excerpt'),
                             arrayJson(data.tags),
                             arrayJson(data.collaborators),
-                            data.published === true || data.published === 'true' ? 1 : 0,
+                            published ? 1 : 0,
                             markdown,
                             version,
                             readTime,
                             contentLicense,
-                            bannerCredit
+                            bannerCredit,
+                            publishAt
                         )
                 );
             else
@@ -401,7 +419,7 @@ export function createD1PostOperationStore(db: D1Like, bucket: ContentBucket): P
                                  storage_path = ?8, banner_version = ?9,
                                  banner_path = CASE WHEN ?10 = 'keep' THEN banner_path END,
                                  read_time = coalesce(?11, read_time),
-                                 content_license = ?12, banner_credit = ?13,
+                                 content_license = ?12, banner_credit = ?13, publish_at = ?14,
                                  updated_at = ${NOW}
                              WHERE id = ?1`
                         )
@@ -412,13 +430,14 @@ export function createD1PostOperationStore(db: D1Like, bucket: ContentBucket): P
                             text('excerpt'),
                             arrayJson(data.tags),
                             arrayJson(data.collaborators),
-                            data.published === true || data.published === 'true' ? 1 : 0,
+                            published ? 1 : 0,
                             markdown,
                             version,
                             op.banner_operation,
                             readTime,
                             contentLicense,
-                            bannerCredit
+                            bannerCredit,
+                            publishAt
                         )
                 );
             statements.push(

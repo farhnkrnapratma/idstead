@@ -3,7 +3,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { describe, expect, test } from 'bun:test';
-import { boundedBody, parsePostInput } from '../packages/lib/src/server/blogPostInput.ts';
+import {
+    boundedBody,
+    parsePostInput,
+    parsePublishAt
+} from '../packages/lib/src/server/blogPostInput.ts';
 
 const OP = '0f8fad5b-d9cb-469f-a165-70867728950e';
 const WASM = {} as WebAssembly.Module;
@@ -115,6 +119,31 @@ describe('parsePostInput', () => {
         expect(
             await failure(
                 parsePostInput(postRequest({ ...save(), published: true, excerpt: '' }), WASM)
+            )
+        ).toBe('Excerpt is required to publish a post.');
+    });
+
+    test('checks the publish time of a scheduled draft', async () => {
+        const now = Date.parse('2026-12-22T00:00:00.000Z');
+        expect(parsePublishAt(null, false, now)).toBeNull();
+        expect(parsePublishAt('2026-12-22T09:30:00+07:00', false, now)).toBe(
+            '2026-12-22T02:30:00.000Z'
+        );
+        expect(() => parsePublishAt('2026-12-23T00:00:00Z', true, now)).toThrow(
+            'Invalid publish time.'
+        );
+        expect(() => parsePublishAt('tomorrow', false, now)).toThrow('Invalid publish time.');
+        expect(() => parsePublishAt(5, false, now)).toThrow('Invalid publish time.');
+        expect(() => parsePublishAt('2026-12-21T23:59:00Z', false, now)).toThrow(
+            'Choose a publish time in the future.'
+        );
+        expect(() => parsePublishAt('2028-01-01T00:00:00Z', false, now)).toThrow(
+            'Choose a publish time within a year.'
+        );
+        const later = new Date(Date.now() + 3_600_000).toISOString();
+        expect(
+            await failure(
+                parsePostInput(postRequest(save({ publishAt: later, excerpt: '' })), WASM)
             )
         ).toBe('Excerpt is required to publish a post.');
     });

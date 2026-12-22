@@ -38,7 +38,8 @@ function stores(seed: AdminPostSeed = { posts: [], pendingMarkdown: [] }) {
                 created_at: post.createdAt,
                 storage_path: storagePath,
                 post_revision: 1,
-                read_time: post.readMinutes
+                read_time: post.readMinutes,
+                publish_at: post.publishAt ?? null
             };
         })
     );
@@ -115,6 +116,27 @@ async function save(s: ReturnType<typeof stores>, input: ReturnType<typeof reque
 }
 
 describe('D1 post operations', () => {
+    test('stores a publish time on drafts and drops it when the post is published', async () => {
+        const s = stores();
+        const publishAt = '2099-01-01T09:30:00.000Z';
+        await save(
+            s,
+            request(1, { post: { ...request(1).post, published: false, publish_at: publishAt } })
+        );
+        expect(await s.posts.get(uuid(1))).toMatchObject({
+            published: false,
+            publish_at: publishAt
+        });
+        await save(
+            s,
+            request(2, { revision: 1, post: { ...request(2).post, publish_at: publishAt } })
+        );
+        expect(await s.posts.get(uuid(1))).toMatchObject({ published: true, publish_at: null });
+        expect(() =>
+            s.sqlite.run(`UPDATE db_posts SET publish_at = '${publishAt}' WHERE id = '${uuid(1)}'`)
+        ).toThrow();
+    });
+
     test('creates a post, updates it at the expected revision and replays committed operations', async () => {
         const s = stores();
         const created = await save(s, request(1));
