@@ -111,18 +111,23 @@ describe('ThemeSelect', () => {
         click('button[aria-haspopup="dialog"]');
         await settle();
         const dialog = document.querySelector('[role="dialog"]');
-        expect(dialog?.textContent).toContain('Light themes');
-        expect(document.querySelector('[aria-label="Dark themes"]')?.textContent).toContain('Nord');
+        expect(dialog?.textContent).toContain('Light theme');
+        expect(dialog?.querySelector('#theme-dark')?.textContent).toContain('GitHub Dark');
 
         click('[aria-label="Appearance"] button:nth-child(2)');
         expect(themeStore.current).toBe('dark');
-        const nordButton = [
-            ...document.querySelectorAll<HTMLButtonElement>('[aria-label="Dark themes"] button')
-        ].find(button => button.textContent?.includes('Nord'));
-        nordButton?.click();
-        flushSync();
+        click('#theme-dark');
+        await settle();
+        const nordOption = [...document.querySelectorAll<HTMLElement>('[role="option"]')].find(
+            option => option.textContent?.includes('Nord')
+        );
+        nordOption?.dispatchEvent(new window.PointerEvent('pointerdown', { bubbles: true }));
+        await settle();
+        expect(document.querySelector('[role="dialog"]')).not.toBeNull();
+        nordOption?.click();
+        await settle();
         expect(root.dataset.scheme).toBe('nord');
-        expect(nordButton?.getAttribute('aria-checked')).toBe('true');
+        expect(dialog?.querySelector('#theme-dark')?.textContent).toContain('Nord');
 
         click('[aria-label="Appearance"] button:nth-child(3)');
         expect(themeStore.current).toBe('auto');

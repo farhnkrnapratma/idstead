@@ -7,10 +7,11 @@ SPDX-License-Identifier: AGPL-3.0-only
 <script lang="ts">
     import { untrack } from 'svelte';
     import { buttonKey } from '../../shortcuts.ts';
-    import { Check, Moon, Sun, SunMoon } from '@lucide/svelte';
+    import { Moon, Sun, SunMoon } from '@lucide/svelte';
     import type { SchemeMode } from '@idstead/domain/colorSchemes.ts';
     import { cn } from '../../utils/cn';
     import { popoverPosition } from '../../utils/popoverPosition';
+    import Dropdown from '../Dropdown.svelte';
     import IconButton from '../IconButton.svelte';
     import SchemeSwatch from '../SchemeSwatch.svelte';
     import { themeStore } from '../../stores/themeStore.svelte';
@@ -44,11 +45,12 @@ SPDX-License-Identifier: AGPL-3.0-only
         { value: 'auto', label: 'System', icon: SunMoon }
     ];
     const GROUPS: { mode: SchemeMode; label: string }[] = [
-        { mode: 'light', label: 'Light themes' },
-        { mode: 'dark', label: 'Dark themes' }
+        { mode: 'light', label: 'Light theme' },
+        { mode: 'dark', label: 'Dark theme' }
     ];
 
     let isOpen = $state(false);
+    let openPickers = $state(0);
     let containerRef: HTMLDivElement | undefined = $state();
 
     const currentTheme = $derived(themeStore.current || theme);
@@ -56,8 +58,10 @@ SPDX-License-Identifier: AGPL-3.0-only
     const groups = $derived(
         GROUPS.map(group => ({
             ...group,
-            selected: themeStore.schemeFor(group.mode).id,
-            schemes: themeStore.catalog.filter(scheme => scheme.mode === group.mode)
+            selected: themeStore.schemeFor(group.mode),
+            options: themeStore.catalog
+                .filter(scheme => scheme.mode === group.mode)
+                .map(scheme => ({ value: scheme.id, label: scheme.name }))
         }))
     );
     const tooltipText = $derived(`Theme: ${currentMode.label}, ${themeStore.scheme.name}`);
@@ -69,6 +73,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 
     function close() {
         isOpen = false;
+        openPickers = 0;
     }
 
     function setMode(value: Theme) {
@@ -77,7 +82,8 @@ SPDX-License-Identifier: AGPL-3.0-only
     }
 
     function handleWindowPointerDown(event: PointerEvent) {
-        if (isOpen && containerRef && !containerRef.contains(event.target as Node)) close();
+        if (isOpen && !openPickers && containerRef && !containerRef.contains(event.target as Node))
+            close();
     }
 
     function handleKeydown(event: KeyboardEvent) {
@@ -121,7 +127,7 @@ SPDX-License-Identifier: AGPL-3.0-only
             {variant}
             aria-haspopup="dialog"
             aria-expanded={isOpen}
-            onclick={() => (isOpen = !isOpen)}
+            onclick={() => (isOpen ? close() : (isOpen = true))}
             class={variant === 'ghost' ? 'hover:bg-surface-hover' : (
                 cn(
                     'border-line-subtle bg-surface hover:border-accent hover:bg-surface-hover hover:text-fg-accent',
@@ -143,7 +149,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                     offset: 8,
                     padding: 8
                 })}
-                class="absolute z-70 flex max-h-[min(36rem,80vh)] w-72 max-w-[calc(100vw-1.5rem)] flex-col popover-surface leading-normal">
+                class="absolute z-70 flex w-72 max-w-[calc(100vw-1.5rem)] flex-col popover-surface leading-normal">
                 <div class="flex flex-col gap-3 border-b border-line-subtle p-3">
                     <div class="flex items-center justify-between">
                         <span
@@ -179,32 +185,26 @@ SPDX-License-Identifier: AGPL-3.0-only
                         {/each}
                     </div>
                 </div>
-                <div class="flex min-h-0 flex-col gap-3 overflow-y-auto p-3">
+                <div class="flex flex-col gap-4 p-3">
                     {#each groups as group (group.mode)}
-                        <div
-                            role="radiogroup"
-                            aria-label={group.label}
-                            class="flex flex-col gap-0.5">
-                            <span class="px-1 pb-1 text-3xs font-semibold tracking-wide text-fg-muted uppercase">
+                        <div class="flex flex-col gap-2">
+                            <span
+                                class="text-3xs font-semibold tracking-wide text-fg-muted uppercase">
                                 {group.label}
                             </span>
-                            {#each group.schemes as scheme (scheme.id)}
-                                <button
-                                    type="button"
-                                    role="radio"
-                                    aria-checked={group.selected === scheme.id}
-                                    onclick={() => themeStore.setScheme(scheme.id)}
-                                    class={cn(
-                                        'flex cursor-pointer items-center gap-2 rounded-sm px-1.5 py-1 text-left text-xs text-fg-secondary transition-colors hover:bg-surface-hover hover:text-fg focus-visible:outline-2 focus-visible:outline-focus-ring',
-                                        group.selected === scheme.id && 'text-fg'
-                                    )}>
-                                    <SchemeSwatch palette={scheme.palette} />
-                                    <span class="min-w-0 flex-1 truncate">{scheme.name}</span>
-                                    {#if group.selected === scheme.id}
-                                        <Check class="size-3.5 shrink-0 text-fg-accent" />
-                                    {/if}
-                                </button>
-                            {/each}
+                            <SchemeSwatch
+                                palette={group.selected.palette}
+                                size="lg" />
+                            <Dropdown
+                                id="theme-{group.mode}"
+                                ariaLabel={group.label}
+                                value={group.selected.id}
+                                options={group.options}
+                                searchable
+                                fullWidth
+                                size="sm"
+                                onOpenChange={open => (openPickers += open ? 1 : -1)}
+                                onChange={value => themeStore.setScheme(value)} />
                         </div>
                     {/each}
                 </div>
