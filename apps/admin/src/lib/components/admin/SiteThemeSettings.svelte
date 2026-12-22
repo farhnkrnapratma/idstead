@@ -65,6 +65,8 @@ SPDX-License-Identifier: AGPL-3.0-only
         catalog
             .filter(scheme => scheme.mode === mode)
             .map(scheme => ({ value: scheme.id, label: scheme.name }));
+    const palette = (mode: SchemeMode) =>
+        (findScheme(settings[mode], settings.custom) ?? findScheme(THEME_DEFAULT[mode]))?.palette;
     const appearanceOptions: { value: Appearance; label: string }[] = [
         { value: 'auto', label: 'System' },
         { value: 'light', label: 'Light' },
@@ -225,20 +227,30 @@ SPDX-License-Identifier: AGPL-3.0-only
                 fullWidth
                 onChange={value => (settings = { ...settings, appearance: value })} />
             <div class="grid gap-4 sm:grid-cols-2">
-                <Dropdown
-                    id="theme-default-light"
-                    label="Light theme"
-                    value={settings.light}
-                    options={options('light')}
-                    fullWidth
-                    onChange={value => (settings = { ...settings, light: value })} />
-                <Dropdown
-                    id="theme-default-dark"
-                    label="Dark theme"
-                    value={settings.dark}
-                    options={options('dark')}
-                    fullWidth
-                    onChange={value => (settings = { ...settings, dark: value })} />
+                <div class="flex flex-col gap-2">
+                    <SchemeSwatch
+                        palette={palette('light')}
+                        size="lg" />
+                    <Dropdown
+                        id="theme-default-light"
+                        label="Light theme"
+                        value={settings.light}
+                        options={options('light')}
+                        fullWidth
+                        onChange={value => (settings = { ...settings, light: value })} />
+                </div>
+                <div class="flex flex-col gap-2">
+                    <SchemeSwatch
+                        palette={palette('dark')}
+                        size="lg" />
+                    <Dropdown
+                        id="theme-default-dark"
+                        label="Dark theme"
+                        value={settings.dark}
+                        options={options('dark')}
+                        fullWidth
+                        onChange={value => (settings = { ...settings, dark: value })} />
+                </div>
             </div>
 
             <div class="flex flex-col gap-2">
