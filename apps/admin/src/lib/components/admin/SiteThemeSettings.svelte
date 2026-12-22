@@ -14,10 +14,13 @@ SPDX-License-Identifier: AGPL-3.0-only
         customSchemeId,
         findScheme,
         normalizeHex,
-        parseBase16Yaml,
+        parseSchemeSource,
         schemeCatalog,
+        schemeModeOf,
         SCHEME_NAME_MAX,
+        SCHEME_SOURCE_MAX,
         THEME_DEFAULT,
+        type Appearance,
         type Base16Palette,
         type ColorScheme,
         type SchemeMode,
@@ -28,6 +31,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     import Dropdown from '@idstead/ui/components/Dropdown.svelte';
     import ErrorState from '@idstead/ui/components/ErrorState.svelte';
     import FieldMessage from '@idstead/ui/components/FieldMessage.svelte';
+    import FileUploadField from '@idstead/ui/components/FileUploadField.svelte';
     import FormActions from '@idstead/ui/components/FormActions.svelte';
     import IconButton from '@idstead/ui/components/IconButton.svelte';
     import Input from '@idstead/ui/components/Input.svelte';
@@ -44,7 +48,8 @@ SPDX-License-Identifier: AGPL-3.0-only
         name: string;
         mode: SchemeMode;
         palette: Base16Palette;
-        yaml: string;
+        source: string;
+        file: string;
     }
 
     let loading = $state(true);
@@ -60,6 +65,11 @@ SPDX-License-Identifier: AGPL-3.0-only
         catalog
             .filter(scheme => scheme.mode === mode)
             .map(scheme => ({ value: scheme.id, label: scheme.name }));
+    const appearanceOptions: { value: Appearance; label: string }[] = [
+        { value: 'auto', label: 'System' },
+        { value: 'light', label: 'Light' },
+        { value: 'dark', label: 'Dark' }
+    ];
     const startOptions = $derived(catalog.map(scheme => ({ value: scheme.id, label: scheme.name })));
 
     async function load() {
@@ -84,7 +94,8 @@ SPDX-License-Identifier: AGPL-3.0-only
             name: editing ? scheme.name : '',
             mode: scheme.mode,
             palette: { ...scheme.palette },
-            yaml: ''
+            source: '',
+            file: ''
         };
         draftError = '';
     }
@@ -97,18 +108,30 @@ SPDX-License-Identifier: AGPL-3.0-only
         }
     }
 
-    function importYaml() {
+    function importSource() {
         if (!draft) return;
-        const parsed = parseBase16Yaml(draft.yaml);
+        const parsed = parseSchemeSource(draft.source);
         const found = Object.keys(parsed.palette).length;
         if (!found) {
             draftError = 'No base00–base0F colors were found.';
             return;
         }
         draft.palette = { ...draft.palette, ...parsed.palette };
-        if (parsed.mode) draft.mode = parsed.mode;
+        const mode = parsed.mode ?? (parsed.palette.base00 && schemeModeOf(draft.palette));
+        if (mode) draft.mode = mode;
         if (parsed.name && !draft.name) draft.name = parsed.name;
         draftError = found < BASE16_SLOTS.length ? `Imported ${found} of 16 colors.` : '';
+    }
+
+    async function importFile(file: File | null) {
+        if (!draft || !file) return;
+        if (file.size > SCHEME_SOURCE_MAX) {
+            draftError = 'Choose a file of 64 KB or less.';
+            return;
+        }
+        draft.file = file.name;
+        draft.source = await file.text();
+        importSource();
     }
 
     function setColor(slot: keyof Base16Palette, value: string) {
@@ -134,13 +157,14 @@ SPDX-License-Identifier: AGPL-3.0-only
             : [...settings.custom, scheme];
         const keep = (mode: SchemeMode) =>
             findScheme(settings[mode], custom)?.mode === mode ? settings[mode] : THEME_DEFAULT[mode];
-        settings = { light: keep('light'), dark: keep('dark'), custom };
+        settings = { ...settings, light: keep('light'), dark: keep('dark'), custom };
         draft = null;
     }
 
     function remove(id: string) {
         const custom = settings.custom.filter(scheme => scheme.id !== id);
         settings = {
+            ...settings,
             light: settings.light === id ? THEME_DEFAULT.light : settings.light,
             dark: settings.dark === id ? THEME_DEFAULT.dark : settings.dark,
             custom
@@ -179,7 +203,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 <FormSection
     title="Theme"
     titleClass="type-card-title"
-    description="Choose the color schemes visitors see by default. Visitors can still pick another scheme in the theme menu. Code blocks, diagrams and the editor use the same colors."
+    description="Choose the appearance and color schemes visitors see by default. Visitors can still pick another scheme in the theme menu. Code blocks, diagrams and the editor use the same colors."
     onsubmit={save}
     bare>
     {#if loading}
@@ -193,6 +217,13 @@ SPDX-License-Identifier: AGPL-3.0-only
             onRetry={load} />
     {:else}
         <div class="flex max-w-2xl flex-col gap-4">
+            <Dropdown
+                id="theme-default-appearance"
+                label="Default appearance"
+                value={settings.appearance}
+                options={appearanceOptions}
+                fullWidth
+                onChange={value => (settings = { ...settings, appearance: value })} />
             <div class="grid gap-4 sm:grid-cols-2">
                 <Dropdown
                     id="theme-default-light"
@@ -289,18 +320,26 @@ SPDX-License-Identifier: AGPL-3.0-only
                             fullWidth
                             onChange={copyFrom} />
                         <div class="flex flex-col gap-2">
+                            <FileUploadField
+                                id="theme-draft-file"
+                                label="Upload a scheme file"
+                                hint="CSS, SCSS, Tailwind, base16 YAML or JSON, up to 64 KB."
+                                accept=".css,.scss,.sass,.less,.yaml,.yml,.json,.js,.mjs,.cjs,.ts,.txt"
+                                compact
+                                selectedFileName={draft.file}
+                                onFileSelect={importFile} />
                             <Textarea
-                                id="theme-draft-yaml"
-                                label="Base16 YAML"
+                                id="theme-draft-source"
+                                label="Or paste the scheme"
                                 rows={4}
-                                placeholder={'palette:\n  base00: "#1f2430"\n  …'}
-                                bind:value={draft.yaml} />
+                                placeholder={'--base00: #1f2430;\n--base01: #232834;\n…'}
+                                bind:value={draft.source} />
                             <div>
                                 <Button
                                     type="outline"
                                     size="sm"
-                                    disabled={!draft.yaml.trim()}
-                                    onclick={importYaml}>
+                                    disabled={!draft.source.trim()}
+                                    onclick={importSource}>
                                     Import colors
                                 </Button>
                             </div>

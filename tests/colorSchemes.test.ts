@@ -14,7 +14,7 @@ import {
     findScheme,
     mixHex,
     normalizeHex,
-    parseBase16Yaml,
+    parseSchemeSource,
     parseThemeSettings,
     schemeCatalog,
     schemeModeOf,
@@ -209,6 +209,15 @@ describe('theme settings', () => {
             expect((error as ThemeSettingsError).field).toBe(field);
         }
         expect(storedThemeSettings({ light: 'nope' })).toEqual(THEME_DEFAULT);
+        expect(
+            parseThemeSettings({ appearance: 'dark', light: 'github', dark: 'github-dark' })
+        ).toEqual({ appearance: 'dark', light: 'github', dark: 'github-dark', custom: [] });
+        expect(parseThemeSettings({ light: 'github', dark: 'github-dark' }).appearance).toBe(
+            'auto'
+        );
+        expect(() =>
+            parseThemeSettings({ appearance: 'dim', light: 'github', dark: 'github-dark' })
+        ).toThrow('Appearance must be auto, light or dark.');
     });
 
     test('custom CSS holds only validated colors and custom IDs', () => {
@@ -228,23 +237,62 @@ describe('theme settings', () => {
     });
 });
 
-describe('base16 YAML', () => {
-    test('reads the tinted-theming and flat formats', () => {
-        const modern = parseBase16Yaml(`system: "base16"
+describe('scheme sources', () => {
+    test('reads base16 YAML in the tinted-theming and flat formats', () => {
+        expect(
+            parseSchemeSource(`system: "base16"
 name: "Ayu Dark"
 variant: "dark"
 palette:
   base00: "#0b0e14"
-  base0D: "#59C2FF"`);
-        expect(modern).toEqual({
+  base0D: "#59C2FF"`)
+        ).toEqual({
             name: 'Ayu Dark',
             mode: 'dark',
             palette: { base00: '#0b0e14', base0D: '#59c2ff' }
         });
-        const legacy = parseBase16Yaml(
-            'scheme: "Old"\nbase00: "282828" # bg\nbase05: d5c4a1\nbase07: zz'
+        expect(
+            parseSchemeSource('scheme: "Old"\nbase00: "282828" # bg\nbase05: d5c4a1\nbase07: zz')
+        ).toEqual({ name: 'Old', palette: { base00: '#282828', base05: '#d5c4a1' } });
+        expect(parseSchemeSource('variant: dim\n- list')).toEqual({ palette: {} });
+    });
+
+    test('reads JSON, CSS, SCSS and Tailwind sources', () => {
+        expect(
+            parseSchemeSource(
+                '{ "name": "Ink", "variant": "light", "palette": { "base00": "#FAFAFA", "base0F": "#a1b2c3" } }'
+            )
+        ).toEqual({
+            name: 'Ink',
+            mode: 'light',
+            palette: { base00: '#fafafa', base0F: '#a1b2c3' }
+        });
+        const css = parseSchemeSource(
+            ':root { color-scheme: dark; --base00: #101018; --base01:#202028 }\n[data-x] { --base0A: #abcdef; }'
         );
-        expect(legacy).toEqual({ name: 'Old', palette: { base00: '#282828', base05: '#d5c4a1' } });
-        expect(parseBase16Yaml('variant: dim\n- list')).toEqual({ palette: {} });
+        expect(css).toEqual({
+            palette: { base00: '#101018', base01: '#202028', base0A: '#abcdef' }
+        });
+        expect(
+            parseSchemeSource('$base00: #111111;\n$base0e: #222222;\n$name: "Sass"').palette
+        ).toEqual({ base00: '#111111', base0E: '#222222' });
+        expect(
+            parseSchemeSource('@theme {\n  --color-base00: #0d1117;\n  --color-base05: #c9d1d9;\n}')
+                .palette
+        ).toEqual({ base00: '#0d1117', base05: '#c9d1d9' });
+        expect(
+            parseSchemeSource(
+                "export default { theme: { colors: { base00: '#0D1117', 'base0D': '#58a6ff' } } };"
+            ).palette
+        ).toEqual({ base00: '#0d1117', base0D: '#58a6ff' });
+    });
+
+    test('ignores lookalike names, short colors and text past the size limit', () => {
+        expect(
+            parseSchemeSource(
+                '--mybase00: #111111; xbase01: #222222; --base02: #333; --base03: #4444445'
+            ).palette
+        ).toEqual({});
+        expect(parseSchemeSource(`${' '.repeat(65536)}--base00: #111111;`).palette).toEqual({});
     });
 });
