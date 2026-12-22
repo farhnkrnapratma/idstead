@@ -10,6 +10,7 @@
 @import '@fontsource-variable/lexend';
 @import '@fontsource-variable/archivo/wdth.css';
 @import './tokens.css';
+@import './schemes.css';
 @source '../';
 @import 'bootstrap-icons/font/bootstrap-icons.css';
 

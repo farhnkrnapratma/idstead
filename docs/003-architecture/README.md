@@ -18,6 +18,7 @@ Low-level diagrams of how a request travels from the browser through the Cloudfl
 | 12 | [Identity provider](012-identity-provider.md) | WebFinger, avatar by email hash, Sign in with Idstead (OpenID Connect) |
 | 13 | [Analytics and consent](013-analytics-and-consent.md) | Provider setting, head snippet, CSP, cookie banner, `get()` in legal pages |
 | 14 | [Content licensing](014-content-licensing.md) | Site and post content license, banner credit, footer source link |
+| 15 | [Theming](015-theming.md) | Base16 color schemes, visitor choice, custom themes, contrast |
 
 Last verified against the code and the live database on **2026-10-15**.
 
@@ -31,4 +32,4 @@ Last verified against the code and the live database on **2026-10-15**.
     ```
 
 - Describe only what the code does. If a detail cannot be confirmed, leave it out rather than guess.
-- To add a flow, create `014-<name>.md` with the same layout (scope line, diagram, notes, Source), then add a row above.
+- To add a flow, create `016-<name>.md` with the same layout (scope line, diagram, notes, Source), then add a row above.

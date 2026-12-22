@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { describe, expect, test } from 'bun:test';
+import { BUILTIN_SCHEMES, findScheme } from '../packages/domain/src/colorSchemes.ts';
+import { defaultScheme, themeColors, themeToken } from '../packages/ui/src/themeColors.ts';
 
 const tokens = await Bun.file(
     new URL('../packages/ui/src/styles/tokens.css', import.meta.url)
@@ -14,25 +16,34 @@ function block(selector: string): string {
     return tokens.slice(start, tokens.indexOf('\n}', start));
 }
 
-function colorNames(css: string): Set<string> {
-    return new Set(css.match(/--color-[a-z0-9-]+(?=:)/g) ?? []);
-}
-
 describe('theme tokens', () => {
-    test('dark mode redefines every surface, text and line color', () => {
-        const light = colorNames(block('@theme'));
-        const dark = colorNames(block(':root.dark'));
-        const themed = [...light].filter(name =>
-            /^--color-(canvas|surface|overlay|fg|line)/.test(name)
-        );
-        expect(themed.length).toBeGreaterThan(10);
-        expect(themed.filter(name => !dark.has(name))).toEqual([]);
+    test('surface, text and line colors come from the color scheme', () => {
+        const themed = [
+            ...block('@theme').matchAll(
+                /(--color-(?:canvas|surface|fg|line|accent)[a-z-]*):\s*([^;]+);/g
+            )
+        ];
+        expect(themed.length).toBeGreaterThan(15);
+        for (const [, name, value] of themed)
+            expect(value, name).toMatch(/var\(--(base0|scheme-|color-)|color-mix/);
+        expect(block(':root.dark')).not.toMatch(/--color-(canvas|fg|line)/);
     });
 
-    test('dark mode keys off the class the theme store toggles', () => {
-        const store = Bun.file(
-            new URL('../packages/ui/src/stores/themeStore.svelte.ts', import.meta.url)
-        );
-        expect(store.text()).resolves.toContain("classList.toggle('dark'");
+    test('resolves tokens to hex for every built-in scheme', () => {
+        for (const scheme of BUILTIN_SCHEMES) {
+            for (const name of [
+                '--color-canvas',
+                '--color-fg-muted',
+                '--color-accent',
+                '--color-line-strong'
+            ])
+                expect(themeToken(name, scheme)).toMatch(/^#[0-9a-f]{6}$/);
+            expect(themeToken('--color-brand-rss', scheme)).toMatch(/^#[0-9a-f]{6}$/);
+        }
+        expect(themeToken('--color-canvas')).toBe('#ffffff');
+        expect(themeToken('--color-canvas', findScheme('nord'))).toBe('#2e3440');
+        expect(themeColors(defaultScheme('dark')).theme_color).toBe('#0d1117');
+        expect(() => themeToken('--color-surface-hover')).toThrow('github');
+        expect(() => themeToken('--color-nope')).toThrow();
     });
 });

@@ -4,17 +4,31 @@
 
 import palette from 'tailwindcss/theme.css?raw';
 import tokens from './styles/tokens.css?raw';
-
-export type EffectiveTheme = 'light' | 'dark';
+import {
+    DEFAULT_SCHEMES,
+    findScheme,
+    mixHex,
+    schemeRoles,
+    type SchemeRole,
+    type Base16Slot,
+    type ColorScheme,
+    type SchemeMode
+} from '@idstead/domain/colorSchemes.ts';
 
 const selectors = { light: '@theme', dark: ':root.dark' } as const;
+
+export function defaultScheme(mode: SchemeMode = 'light'): ColorScheme {
+    const scheme = findScheme(DEFAULT_SCHEMES[mode]);
+    if (!scheme) throw new Error(`The default ${mode} scheme is missing.`);
+    return scheme;
+}
 
 function declaration(source: string, name: string): string | undefined {
     return source.match(new RegExp(`(?<![\\w-])${name}:\\s*([^;]+);`))?.[1].trim();
 }
 
-function themeBlock(theme: EffectiveTheme): string {
-    return tokens.slice(tokens.indexOf(selectors[theme])).split('}')[0];
+function themeBlock(mode: SchemeMode): string {
+    return tokens.slice(tokens.indexOf(selectors[mode])).split('\n}')[0];
 }
 
 function hexByte(channel: number): string {
@@ -35,9 +49,10 @@ function oklchToHex(lightness: number, chroma: number, hue: number): string {
     )}${hexByte(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s)}`;
 }
 
-function toHex(value: string): string | undefined {
+function literal(value: string): string | undefined {
     const hex = value.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i)?.[1];
-    if (hex) return `#${hex.length === 3 ? [...hex].map(digit => digit + digit).join('') : hex}`;
+    if (hex)
+        return `#${(hex.length === 3 ? [...hex].map(digit => digit + digit).join('') : hex).toLowerCase()}`;
     const oklch = value.match(/^oklch\(([\d.]+)%\s+([\d.]+|none)\s+([\d.]+|none)\)$/);
     if (oklch)
         return oklchToHex(
@@ -47,26 +62,67 @@ function toHex(value: string): string | undefined {
         );
 }
 
-export function themeToken(name: string, theme: EffectiveTheme = 'light'): string {
-    const value = declaration(themeBlock(theme), name) ?? declaration(themeBlock('light'), name);
-    const reference = value?.match(/^var\((--color-[a-z0-9-]+)\)$/)?.[1];
-    if (reference) {
-        return declaration(tokens, reference)
-            ? themeToken(reference, theme)
-            : (toHex(declaration(palette, reference) ?? '') ?? missing(reference, theme));
+function splitArguments(value: string): string[] {
+    const parts: string[] = [];
+    let depth = 0;
+    let start = 0;
+    for (let index = 0; index < value.length; index++) {
+        const char = value[index];
+        if (char === '(') depth++;
+        else if (char === ')') depth--;
+        else if (char === ',' && depth === 0) {
+            parts.push(value.slice(start, index).trim());
+            start = index + 1;
+        }
     }
-    return (value && toHex(value)) ?? missing(name, theme);
+    parts.push(value.slice(start).trim());
+    return parts;
 }
 
-function missing(name: string, theme: EffectiveTheme): never {
-    throw new Error(`Missing an opaque ${name} color for ${selectors[theme]}`);
+function resolve(value: string, scheme: ColorScheme, name: string): string {
+    const role = value.match(/^var\(--scheme-([a-z-]+)\)$/)?.[1] as SchemeRole | undefined;
+    if (role) return schemeRoles(scheme.palette)[role] ?? missing(name, scheme);
+    const slot = value.match(/^var\(--(base0[0-9A-F])\)$/)?.[1] as Base16Slot | undefined;
+    if (slot) return scheme.palette[slot];
+    const reference = value.match(/^var\((--color-[a-z0-9-]+)\)$/)?.[1];
+    if (reference) {
+        const token = declaration(tokens, reference);
+        if (token) return themeToken(reference, scheme);
+        const color = literal(declaration(palette, reference) ?? '');
+        if (color) return color;
+        return missing(reference, scheme);
+    }
+    const mix = value.match(/^color-mix\(in [a-z]+,\s*([\s\S]+)\)$/);
+    if (mix) {
+        const [first, second] = splitArguments(mix[1]).map(part => {
+            const weighted = part.match(/^([\s\S]+?)\s+([\d.]+)%$/);
+            return weighted
+                ? { color: weighted[1], weight: Number(weighted[2]) / 100 }
+                : { color: part, weight: undefined };
+        });
+        if (!first || !second || first.color === 'transparent' || second.color === 'transparent')
+            return missing(name, scheme);
+        const weight = first.weight ?? (second.weight === undefined ? 0.5 : 1 - second.weight);
+        return mixHex(
+            resolve(first.color, scheme, name),
+            resolve(second.color, scheme, name),
+            weight
+        );
+    }
+    return literal(value) ?? missing(name, scheme);
 }
 
-const backgrounds = {
-    light: themeToken('--color-canvas', 'light'),
-    dark: themeToken('--color-canvas', 'dark')
-};
+export function themeToken(name: string, scheme: ColorScheme = defaultScheme()): string {
+    const value =
+        declaration(themeBlock(scheme.mode), name) ?? declaration(themeBlock('light'), name);
+    return value ? resolve(value, scheme, name) : missing(name, scheme);
+}
 
-export function themeColors(theme: EffectiveTheme = 'light') {
-    return { theme_color: backgrounds[theme], background_color: backgrounds[theme] };
+function missing(name: string, scheme: ColorScheme): never {
+    throw new Error(`Missing an opaque ${name} color for the ${scheme.id} scheme`);
+}
+
+export function themeColors(scheme: ColorScheme = defaultScheme()) {
+    const background = scheme.palette.base00;
+    return { theme_color: background, background_color: background };
 }

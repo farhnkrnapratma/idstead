@@ -37,58 +37,58 @@
     --text-xxs: 0.6875rem;
     --text-code: 0.8rem;
 
-    --color-canvas: var(--color-white);
-    --color-surface: var(--color-white);
-    --color-surface-subtle: var(--color-neutral-100);
+    --color-canvas: var(--base00);
+    --color-surface: var(--base00);
+    --color-surface-subtle: var(--scheme-surface-subtle);
     --color-surface-muted: color-mix(in srgb, var(--color-fg) 5%, var(--color-surface));
-    --color-surface-hover: color-mix(in oklab, var(--color-neutral-950) 4%, transparent);
-    --color-overlay: color-mix(in oklab, var(--color-neutral-950) 55%, transparent);
+    --color-surface-hover: color-mix(in oklab, var(--base05) 5%, transparent);
+    --color-overlay: color-mix(in oklab, var(--color-black) 55%, transparent);
 
-    --color-fg: var(--color-neutral-950);
-    --color-fg-secondary: var(--color-neutral-800);
-    --color-fg-muted: var(--color-neutral-600);
-    --color-fg-accent: var(--color-blue-700);
-    --color-fg-success: var(--color-emerald-700);
-    --color-fg-warning: var(--color-orange-700);
-    --color-fg-danger: var(--color-rose-700);
-    --color-on-accent: var(--color-white);
-    --color-on-accent-hover: var(--color-white);
-    --color-on-danger: var(--color-white);
+    --color-fg: var(--scheme-fg);
+    --color-fg-secondary: var(--scheme-fg-secondary);
+    --color-fg-muted: var(--scheme-fg-muted);
+    --color-fg-accent: var(--scheme-fg-accent);
+    --color-fg-success: var(--scheme-fg-success);
+    --color-fg-warning: var(--scheme-fg-warning);
+    --color-fg-danger: var(--scheme-fg-danger);
+    --color-on-accent: var(--scheme-on-accent);
+    --color-on-accent-hover: var(--scheme-on-accent-hover);
+    --color-on-danger: var(--scheme-on-danger);
 
-    --color-line-subtle: var(--color-neutral-200);
-    --color-line: var(--color-neutral-300);
-    --color-line-strong: var(--color-neutral-950);
+    --color-line-subtle: color-mix(in oklab, var(--base02) 60%, var(--base00));
+    --color-line: var(--base02);
+    --color-line-strong: var(--base05);
 
-    --color-accent: var(--color-blue-500);
-    --color-accent-hover: var(--color-blue-600);
-    --color-accent-active: var(--color-blue-700);
-    --color-accent-strong: var(--color-blue-700);
-    --color-accent-subtle: color-mix(in oklab, var(--color-blue-500) 8%, transparent);
+    --color-accent: var(--scheme-fg-accent);
+    --color-accent-hover: var(--scheme-accent-hover);
+    --color-accent-active: color-mix(in oklab, var(--base0D) 75%, var(--base05));
+    --color-accent-strong: var(--scheme-fg-accent);
+    --color-accent-subtle: color-mix(in oklab, var(--base0D) 10%, transparent);
     --color-accent-tint: color-mix(in oklab, var(--color-accent) 15%, var(--color-surface));
-    --color-focus-ring: var(--color-blue-700);
-    --color-highlight: var(--color-amber-400);
+    --color-focus-ring: var(--color-fg-accent);
+    --color-highlight: var(--base0A);
 
-    --color-info: var(--color-blue-500);
-    --color-info-subtle: color-mix(in oklab, var(--color-blue-500) 8%, transparent);
-    --color-success: var(--color-green-500);
-    --color-success-subtle: color-mix(in oklab, var(--color-green-500) 8%, transparent);
-    --color-warning: var(--color-orange-400);
-    --color-warning-subtle: color-mix(in oklab, var(--color-orange-400) 8%, transparent);
-    --color-danger: var(--color-red-500);
-    --color-danger-subtle: color-mix(in oklab, var(--color-red-500) 8%, transparent);
-    --color-danger-strong: var(--color-red-700);
-    --color-danger-strong-hover: var(--color-red-800);
-    --color-discovery: var(--color-violet-600);
-    --color-discovery-subtle: color-mix(in oklab, var(--color-violet-600) 8%, transparent);
+    --color-info: var(--base0D);
+    --color-info-subtle: color-mix(in oklab, var(--base0D) 10%, transparent);
+    --color-success: var(--base0B);
+    --color-success-subtle: color-mix(in oklab, var(--base0B) 10%, transparent);
+    --color-warning: var(--base09);
+    --color-warning-subtle: color-mix(in oklab, var(--base09) 10%, transparent);
+    --color-danger: var(--base08);
+    --color-danger-subtle: color-mix(in oklab, var(--base08) 10%, transparent);
+    --color-danger-strong: var(--scheme-fg-danger);
+    --color-danger-strong-hover: color-mix(in oklab, var(--scheme-fg-danger) 85%, var(--scheme-fg));
+    --color-discovery: var(--base0E);
+    --color-discovery-subtle: color-mix(in oklab, var(--base0E) 10%, transparent);
 
-    --color-shimmer: var(--color-mist-400);
+    --color-shimmer: var(--base03);
     --color-brand-rss: var(--color-orange-500);
 
-    --color-code-deletion: var(--color-red-700);
-    --color-code-addition: var(--color-emerald-700);
-    --color-code-thumb: color-mix(in oklab, var(--color-mist-800) 35%, transparent);
-    --color-code-thumb-hover: color-mix(in oklab, var(--color-mist-800) 55%, transparent);
-    --color-code-inline: color-mix(in oklab, var(--color-mist-950) 8%, transparent);
+    --color-code-deletion: var(--color-fg-danger);
+    --color-code-addition: var(--color-fg-success);
+    --color-code-thumb: color-mix(in oklab, var(--base05) 35%, transparent);
+    --color-code-thumb-hover: color-mix(in oklab, var(--base05) 55%, transparent);
+    --color-code-inline: color-mix(in oklab, var(--base05) 10%, transparent);
 
     --color-notification-unread: color-mix(in srgb, var(--color-accent) 6%, var(--color-surface));
     --color-notification-unread-hover: color-mix(
@@ -102,21 +102,21 @@
     --color-calendar-3: color-mix(in srgb, var(--color-accent) 70%, var(--color-surface));
     --color-calendar-4: var(--color-accent);
 
-    --color-activity-comment: var(--color-blue-700);
-    --color-activity-helpful: var(--color-emerald-700);
-    --color-activity-unhelpful: var(--color-rose-700);
-    --color-activity-report: var(--color-amber-800);
-    --color-activity-message: var(--color-violet-700);
-    --color-activity-feedback: var(--color-cyan-700);
-    --color-report-spam: var(--color-red-700);
-    --color-report-harassment: var(--color-amber-800);
-    --color-report-violence: var(--color-orange-700);
-    --color-report-sexual: var(--color-pink-700);
-    --color-report-self-harm: var(--color-purple-700);
-    --color-report-impersonation: var(--color-teal-700);
-    --color-report-privacy: var(--color-blue-700);
-    --color-report-misinformation: var(--color-cyan-700);
-    --color-report-other: var(--color-slate-600);
+    --color-activity-comment: color-mix(in oklab, var(--base0D) 80%, var(--base05));
+    --color-activity-helpful: color-mix(in oklab, var(--base0B) 80%, var(--base05));
+    --color-activity-unhelpful: color-mix(in oklab, var(--base08) 80%, var(--base05));
+    --color-activity-report: color-mix(in oklab, var(--base0A) 80%, var(--base05));
+    --color-activity-message: color-mix(in oklab, var(--base0E) 80%, var(--base05));
+    --color-activity-feedback: color-mix(in oklab, var(--base0C) 80%, var(--base05));
+    --color-report-spam: color-mix(in oklab, var(--base08) 80%, var(--base05));
+    --color-report-harassment: color-mix(in oklab, var(--base0A) 80%, var(--base05));
+    --color-report-violence: color-mix(in oklab, var(--base09) 80%, var(--base05));
+    --color-report-sexual: color-mix(in oklab, var(--base0F) 80%, var(--base05));
+    --color-report-self-harm: color-mix(in oklab, var(--base0E) 80%, var(--base05));
+    --color-report-impersonation: color-mix(in oklab, var(--base0C) 80%, var(--base05));
+    --color-report-privacy: color-mix(in oklab, var(--base0D) 80%, var(--base05));
+    --color-report-misinformation: color-mix(in oklab, var(--base0C) 60%, var(--base05));
+    --color-report-other: var(--base04);
 
     --color-button-highlight: color-mix(in oklab, var(--color-white) 30%, transparent);
     --color-button-edge: color-mix(in oklab, var(--color-black) 8%, transparent);
@@ -148,70 +148,7 @@
 }
 
 :root.dark {
-    --color-canvas: var(--color-neutral-950);
-    --color-surface: var(--color-neutral-950);
-    --color-surface-subtle: var(--color-neutral-900);
-    --color-surface-muted: color-mix(in srgb, var(--color-fg) 8%, var(--color-surface));
-    --color-surface-hover: color-mix(in oklab, var(--color-neutral-100) 5%, transparent);
     --color-overlay: color-mix(in oklab, var(--color-black) 85%, transparent);
-
-    --color-fg: var(--color-neutral-100);
-    --color-fg-secondary: var(--color-neutral-300);
-    --color-fg-muted: var(--color-neutral-400);
-    --color-fg-accent: var(--color-blue-400);
-    --color-fg-success: var(--color-emerald-400);
-    --color-fg-warning: var(--color-orange-300);
-    --color-fg-danger: var(--color-rose-400);
-    --color-on-accent-hover: var(--color-neutral-950);
-    --color-on-danger: var(--color-neutral-950);
-
-    --color-line-subtle: color-mix(in oklab, var(--color-neutral-200) 12%, transparent);
-    --color-line: color-mix(in oklab, var(--color-neutral-400) 38%, transparent);
-    --color-line-strong: var(--color-neutral-100);
-
-    --color-accent-hover: var(--color-cyan-200);
-    --color-accent-active: var(--color-blue-600);
-    --color-accent-subtle: color-mix(in oklab, var(--color-blue-500) 14%, transparent);
-    --color-focus-ring: var(--color-blue-400);
-
-    --color-info-subtle: color-mix(in oklab, var(--color-blue-500) 14%, transparent);
-    --color-success: var(--color-green-400);
-    --color-success-subtle: color-mix(in oklab, var(--color-green-400) 14%, transparent);
-    --color-warning-subtle: color-mix(in oklab, var(--color-orange-400) 14%, transparent);
-    --color-danger-subtle: color-mix(in oklab, var(--color-red-500) 14%, transparent);
-    --color-danger-strong: var(--color-red-500);
-    --color-danger-strong-hover: var(--color-red-300);
-    --color-discovery: var(--color-purple-400);
-    --color-discovery-subtle: color-mix(in oklab, var(--color-purple-400) 14%, transparent);
-
-    --color-code-deletion: var(--color-red-400);
-    --color-code-addition: var(--color-emerald-400);
-    --color-code-thumb: color-mix(in oklab, var(--color-white) 35%, transparent);
-    --color-code-thumb-hover: color-mix(in oklab, var(--color-white) 55%, transparent);
-    --color-code-inline: color-mix(in oklab, var(--color-neutral-100) 12%, transparent);
-
-    --color-notification-unread: color-mix(in srgb, var(--color-accent) 10%, var(--color-surface));
-    --color-notification-unread-hover: color-mix(
-        in srgb,
-        var(--color-accent) 16%,
-        var(--color-surface)
-    );
-
-    --color-activity-comment: var(--color-blue-400);
-    --color-activity-helpful: var(--color-emerald-400);
-    --color-activity-unhelpful: var(--color-rose-400);
-    --color-activity-report: var(--color-amber-400);
-    --color-activity-message: var(--color-violet-400);
-    --color-activity-feedback: var(--color-cyan-400);
-    --color-report-spam: var(--color-red-400);
-    --color-report-harassment: var(--color-amber-400);
-    --color-report-violence: var(--color-orange-400);
-    --color-report-sexual: var(--color-pink-400);
-    --color-report-self-harm: var(--color-purple-400);
-    --color-report-impersonation: var(--color-teal-400);
-    --color-report-privacy: var(--color-blue-400);
-    --color-report-misinformation: var(--color-cyan-400);
-    --color-report-other: var(--color-slate-400);
 
     --color-button-highlight: color-mix(in oklab, var(--color-white) 20%, transparent);
     --color-button-edge: color-mix(in oklab, var(--color-black) 30%, transparent);

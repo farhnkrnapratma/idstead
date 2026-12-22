@@ -107,7 +107,11 @@ beforeEach(() => {
                 if (state.analyticsError) throw new Error('db');
                 return state.analytics;
             },
-            contentLicense: async () => ({ license: 'CC0-1.0' })
+            contentLicense: async () => ({ license: 'CC0-1.0' }),
+            theme: async () => {
+                if (state.analyticsError) throw new Error('db');
+                return { light: 'tomorrow', dark: 'nord', custom: [] };
+            }
         }
     });
 });
@@ -142,6 +146,7 @@ describe('layout load', () => {
         expect(data.sourceUrl).toBe('https://github.com/ada/site');
         expect(data.pinnedRepoNames).toEqual(['shown']);
         expect(data.contentLicense).toBeDefined();
+        expect(data.theme).toEqual({ light: 'tomorrow', dark: 'nord', custom: [] });
         expect(headers[0]['cache-control']).toContain('s-maxage=60');
     });
 
@@ -159,6 +164,7 @@ describe('layout load', () => {
         expect(data.newsletterEnabled).toBe(false);
         expect(data.cookieConsent).toBe(false);
         expect(data.sourceUrl).toBeNull();
+        expect(data.theme).toEqual({ light: 'github', dark: 'github-dark', custom: [] });
     });
 
     test('survives response headers that are already sent', async () => {
