@@ -69,7 +69,7 @@ Each rule file loads when Claude reads or edits a file under the listed paths. R
 | [`.claude/rules/jobs.md`](.claude/rules/jobs.md) | `apps/jobs/**`, render and newsletter queues | Queue consumer, crons, render refresh limits, env aliasing |
 | [`.claude/rules/data-layer.md`](.claude/rules/data-layer.md) | `packages/data/**`, `data.ts`, `repositories.ts`, `tests/contracts/**` | Ports and D1 adapters, `dataStores()`, read cache, contract suites, migrations, moderation |
 | [`.claude/rules/deployment.md`](.claude/rules/deployment.md) | `idstead*.jsonc`, `apps/*/wrangler*.jsonc`, env files, `tooling/**` | Tooling layout, every environment variable, Worker secrets, production, build triggers, previews |
-| [`.claude/rules/mdrs.md`](.claude/rules/mdrs.md) | `packages/mdrs/**`, `docs/008-mdrs/**` | Engine boundaries, resolvers, sanitizer and `mdrs-*` namespace, snapshots, `RENDER_VERSION` |
+| [`.claude/rules/mdrs.md`](.claude/rules/mdrs.md) | `packages/mdrs/**`, `docs/08-mdrs/**` | Engine boundaries, resolvers, sanitizer and `mdrs-*` namespace, snapshots, `RENDER_VERSION` |
 | [`.claude/rules/components.md`](.claude/rules/components.md) | `**/*.svelte`, `**/*.css`, `packages/ui/**`, `packages/domain/**` | Design system contents, app-only components, layout primitives, color tokens, Svelte MCP workflow |
 | [`.claude/rules/agent-tooling.md`](.claude/rules/agent-tooling.md) | `.claude/**`, `.mcp.json` | Skills, review agents, hooks and MCP servers |
 
