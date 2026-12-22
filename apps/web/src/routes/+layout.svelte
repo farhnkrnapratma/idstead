@@ -5,7 +5,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 -->
 
 <script lang="ts">
-    import { themeColors } from '@idstead/ui/themeColors.ts';
+    import ThemeHead from '@idstead/ui/components/ThemeHead.svelte';
     import '#lib/global.css';
     import { onMount } from 'svelte';
     import { installSubmitShortcut } from '@idstead/ui/utils/submitShortcut.ts';
@@ -130,9 +130,6 @@ SPDX-License-Identifier: AGPL-3.0-only
             sizes="180x180"
             href={identityAssetUrl('apple-touch-icon.png', data.author.avatarVersion)} />
     {/if}
-    <meta
-        name="theme-color"
-        content={themeColors(themeStore.isDark ? 'dark' : 'light').theme_color} />
     <link
         rel="alternate"
         type="application/atom+xml"
@@ -149,6 +146,8 @@ SPDX-License-Identifier: AGPL-3.0-only
         title="Public API documentation"
         href={apiUrl('', publicEnv.PUBLIC_API_BASE_URL)} />
 </svelte:head>
+
+<ThemeHead settings={data.theme} />
 
 <SkipLink />
 

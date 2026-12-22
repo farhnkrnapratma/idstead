@@ -5,13 +5,16 @@
 import type { LayoutServerLoad } from './$types';
 import { publicRepositories } from '#lib/server/repositories.ts';
 import { avatarSource } from '#lib/siteIdentity.ts';
+import { siteTheme } from '#lib/server/siteTheme.ts';
 
 export const load: LayoutServerLoad = async ({ fetch }) => {
-    const { author: authorRepository } = publicRepositories(fetch);
-    const [profile, socialLinks] = await Promise.all([
+    const repos = publicRepositories(fetch);
+    const { author: authorRepository } = repos;
+    const [profile, socialLinks, theme] = await Promise.all([
         authorRepository.profile().catch(() => null),
-        authorRepository.socialLinks().catch(() => [])
+        authorRepository.socialLinks().catch(() => []),
+        siteTheme(repos)
     ]);
     const author = profile ? { ...profile, socialLinks } : null;
-    return { author: author ? { ...author, avatar: avatarSource(author) } : author };
+    return { author: author ? { ...author, avatar: avatarSource(author) } : author, theme };
 };

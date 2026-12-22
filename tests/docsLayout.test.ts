@@ -9,7 +9,7 @@ import { describe, expect, test } from 'bun:test';
 const root = resolve(import.meta.dir, '..');
 const docs = join(root, 'docs');
 const EXEMPT = new Set(['README.md', 'SHOWCASE.md']);
-const ENTRY_RE = /^(\d{3})-[a-z0-9]+(?:-[a-z0-9]+)*(\.md)?$/;
+const ENTRY_RE = /^(\d{2})-[a-z0-9]+(?:-[a-z0-9]+)*(\.md)?$/;
 const ROOT_FILES = ['README.md', 'CLAUDE.md', 'CONTRIBUTING.md', 'SECURITY.md'];
 
 function directories(dir: string): string[] {
@@ -63,7 +63,7 @@ function anchors(file: string): Set<string> {
 
 describe('docs layout', () => {
     for (const dir of directories(docs)) {
-        test(`${relative(root, dir) || 'docs'} is numbered 001…n`, () => {
+        test(`${relative(root, dir) || 'docs'} is numbered 01…n`, () => {
             const entries = readdirSync(dir).filter(name => !EXEMPT.has(name));
             const bad = entries.filter(name => {
                 const match = name.match(ENTRY_RE);
@@ -71,7 +71,7 @@ describe('docs layout', () => {
                 return !match || isDir === Boolean(match[2]);
             });
             expect(bad).toEqual([]);
-            const numbers = entries.map(name => Number(name.slice(0, 3))).sort((a, b) => a - b);
+            const numbers = entries.map(name => Number(name.slice(0, 2))).sort((a, b) => a - b);
             expect(numbers).toEqual(numbers.map((_, index) => index + 1));
         });
     }

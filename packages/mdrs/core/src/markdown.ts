@@ -24,7 +24,6 @@ import {
     restoreAllPlaceholders,
     stripPlaceholderChars
 } from './placeholders';
-import { convertGithubAlerts } from './render/alerts';
 import { parseContainers } from './render/containers';
 import { parseDetailsBlocks } from './render/details';
 import { formatFootnoteReferences } from './render/footnotes';
@@ -126,7 +125,7 @@ export async function renderMarkdownUnsafe(
     );
     const references = extractReferences(withInterpolated);
     const icons = await loadIcons(references.markdown);
-    const withContainers = parseContainers(convertGithubAlerts(references.markdown), icons);
+    const withContainers = parseContainers(references.markdown, icons);
     const rawHtml = parseWithOptions(withContainers, options);
     const withDetails = parseDetailsBlocks(rawHtml);
     const withSteps = parseSteps(withDetails);

@@ -4,12 +4,10 @@
 
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 import {
-    HLJS_THEME_BASIS,
     applyCodeThemeVariables,
     bindCodeTheme,
     createCodeActionControls,
     enhanceCodeBlocks,
-    ensureHljsThemeStylesheet,
     getPrettyLanguage,
     getRawLanguage,
     isShellLanguage,
@@ -111,54 +109,15 @@ describe('language helpers', () => {
     });
 });
 
-describe('theme stylesheet', () => {
-    test('reports unknown themes and failing stylesheet imports', async () => {
-        const original = console.error;
-        const errors: unknown[] = [];
-        console.error = (...args: unknown[]) => void errors.push(args);
-        const basis = { ...HLJS_THEME_BASIS };
-        HLJS_THEME_BASIS.light = 'missing-theme';
-        await ensureHljsThemeStylesheet('light');
-        Object.assign(HLJS_THEME_BASIS, basis);
-        mock.module('highlight.js/styles/github-dark.css?url', () => {
-            throw new Error('no stylesheet');
-        });
-        await ensureHljsThemeStylesheet('dark');
-        console.error = original;
-        expect(errors.length).toBe(2);
-        mock.module('highlight.js/styles/github-dark.css?url', () => ({ default: '/dark.css' }));
-    });
-
-    test('loads each theme once and handles sequential and failing loads', async () => {
-        const first = ensureHljsThemeStylesheet('light');
-        const again = ensureHljsThemeStylesheet('light');
-        expect(again).toBe(first);
-        const link = document.head.querySelector('link[rel="stylesheet"]') as HTMLLinkElement;
-        await flush();
-        if (link) fire(link, 'load');
-        await first;
-        await ensureHljsThemeStylesheet('light');
-
-        const dark = ensureHljsThemeStylesheet('dark');
-        await flush();
-        const shared = document.head.querySelector('link[rel="stylesheet"]') as HTMLLinkElement;
-        fire(shared, 'error');
-        await dark;
-        const retry = ensureHljsThemeStylesheet('dark');
-        await flush();
-        fire(shared, 'load');
-        await retry;
-        await ensureHljsThemeStylesheet('dark');
-    });
-
-    test('supersedes an in-flight load with the newer request', async () => {
-        const stale = ensureHljsThemeStylesheet('light');
-        const next = ensureHljsThemeStylesheet('dark');
-        await flush();
-        const link = document.head.querySelector('link[rel="stylesheet"]') as HTMLLinkElement;
-        fire(link, 'load');
-        await Promise.all([stale, next]);
-        expect(link.getAttribute('href')).toBe('/dark.css');
+describe('code block schemes', () => {
+    test('marks code blocks with the scheme of their mode', async () => {
+        const { markCodeTheme } = await import('../packages/mdrs/dom/src/codeBlocks.ts');
+        const element = document.createElement('div');
+        markCodeTheme(element, 'dark');
+        expect(element.dataset.mdrsCodeTheme).toBe('dark');
+        expect(element.dataset.scheme).toBe('github-dark');
+        markCodeTheme(element, 'light');
+        expect(element.dataset.scheme).toBe('github');
     });
 });
 

@@ -3,7 +3,7 @@ paths:
     - apps/api/**
     - packages/lib/src/server/api/**
     - packages/lib/src/openapi.ts
-    - docs/004-api/**
+    - docs/04-api/**
 ---
 
 # Public API (`apps/api`)

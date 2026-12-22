@@ -15,7 +15,6 @@ export type { HeadingAnchorOptions, HeadingLink } from './headingAnchors';
 export {
     refreshCodeBlockPrefs,
     applyCodeThemeVariables,
-    ensureHljsThemeStylesheet,
     splitHighlightedHtmlLines,
     type CodeColorScheme
 } from './codeBlocks';

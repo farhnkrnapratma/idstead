@@ -128,12 +128,42 @@ export function toggleLinePrefix(
     };
 }
 
-export function insertIndent(value: string, start: number, end: number, indent: string): TextEdit {
-    const cursor = start + indent.length;
+export function replaceRange(value: string, start: number, end: number, text: string): TextEdit {
+    const cursor = start + text.length;
     return {
-        value: value.substring(0, start) + indent + value.substring(end),
+        value: value.substring(0, start) + text + value.substring(end),
         selectionStart: cursor,
         selectionEnd: cursor
+    };
+}
+
+function outdentWidth(line: string, indent: string): number {
+    if (line.startsWith('\t')) return 1;
+    const spaces = /^ */.exec(line)?.[0].length ?? 0;
+    return Math.min(spaces, indent === '\t' ? 4 : indent.length);
+}
+
+export function shiftLines(
+    value: string,
+    start: number,
+    end: number,
+    indent: string,
+    outdent: boolean
+): TextEdit {
+    const lineStart = value.lastIndexOf('\n', start - 1) + 1;
+    const lastChar = end > start && value[end - 1] === '\n' ? end - 1 : end;
+    const nextBreak = value.indexOf('\n', lastChar);
+    const lineEnd = nextBreak === -1 ? value.length : nextBreak;
+    const lines = value.substring(lineStart, lineEnd).split('\n');
+    const shifts = lines.map(line => (outdent ? -outdentWidth(line, indent) : indent.length));
+    const block = lines
+        .map((line, index) => (outdent ? line.slice(-shifts[index]) : indent + line))
+        .join('\n');
+    const total = shifts.reduce((sum, shift) => sum + shift, 0);
+    return {
+        value: value.substring(0, lineStart) + block + value.substring(lineEnd),
+        selectionStart: Math.max(lineStart, start + shifts[0]),
+        selectionEnd: Math.max(lineStart, end + total)
     };
 }
 

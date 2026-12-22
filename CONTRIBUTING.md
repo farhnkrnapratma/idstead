@@ -1,6 +1,6 @@
 # Contributing
 
-Read [docs/](docs/README.md) for the architecture and setup, and [CLAUDE.md](CLAUDE.md) for code conventions. Set up locally with [docs/005-development/001-local-setup.md](docs/005-development/001-local-setup.md).
+Read [docs/](docs/README.md) for the architecture and setup, and [CLAUDE.md](CLAUDE.md) for code conventions. Set up locally with [docs/05-development/01-local-setup.md](docs/05-development/01-local-setup.md).
 
 ## Branches
 
@@ -68,7 +68,7 @@ bun run build    # every app
 - Never hardcode content (name, bio, links, resume, …). It comes from the database.
 - **API changes:**
     - Breaking changes go under a new version (`/v2`).
-    - Update `packages/lib/src/openapi.ts`, `apps/api/src/README.md` and `docs/004-api/001-v1/` together.
+    - Update `packages/lib/src/openapi.ts`, `apps/api/src/README.md` and `docs/04-api/01-v1/` together.
 - **Database:** every `UPDATE`/`DELETE` in a function needs a `WHERE` clause.
 - **Docs:** when behaviour changes, update the matching page in `docs/`.
 

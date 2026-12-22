@@ -74,12 +74,16 @@ beforeEach(() => {
 describe('getMermaid', () => {
     test('initializes the shared instance with a theme per call', async () => {
         const dark = await getMermaid();
-        await getMermaid(false);
+        const { findScheme } = await import('../packages/domain/src/colorSchemes.ts');
+        await getMermaid(findScheme('nord')!);
+        await getMermaid(findScheme('github')!);
         expect(typeof dark.render).toBe('function');
         expect(initializations.map(config => config.themeVariables.darkMode)).toEqual([
             true,
+            true,
             false
         ]);
+        expect(initializations[1].themeVariables.textColor).toBe('#e5e9f0');
         expect(initializations[0].securityLevel).toBe('strict');
         expect(initializations[0].themeVariables.git0).toBe(
             initializations[0].themeVariables.primaryColor
@@ -92,7 +96,7 @@ describe('enhanceMermaidBlocks', () => {
         const first = block('graph TD\n A-->B');
         await enhanceMermaidBlocks();
         expect(renders.length).toBe(1);
-        expect(first.getAttribute('data-mdrs-theme')).toBe('light');
+        expect(first.getAttribute('data-mdrs-theme')).toBe('github');
         expect(first.querySelector('svg')?.classList.contains('mdrs-mermaid-svg')).toBe(true);
         expect(first.querySelectorAll('.mdrs-mermaid-toolbar').length).toBe(1);
 
@@ -101,17 +105,17 @@ describe('enhanceMermaidBlocks', () => {
 
         await enhanceMermaidBlocks(document.body, true);
         expect(renders.length).toBe(2);
-        expect(first.getAttribute('data-mdrs-theme')).toBe('dark');
+        expect(first.getAttribute('data-mdrs-theme')).toBe('github-dark');
         expect(first.querySelectorAll('.mdrs-mermaid-toolbar').length).toBe(1);
 
         await enhanceMermaidBlocks(document.body, 'light');
-        expect(first.getAttribute('data-mdrs-theme')).toBe('light');
+        expect(first.getAttribute('data-mdrs-theme')).toBe('github');
         await enhanceMermaidBlocks(document.body, 'dark');
-        expect(first.getAttribute('data-mdrs-theme')).toBe('dark');
+        expect(first.getAttribute('data-mdrs-theme')).toBe('github-dark');
         document.documentElement.classList.add('dark');
         first.removeAttribute('data-mdrs-theme');
         await enhanceMermaidBlocks();
-        expect(first.getAttribute('data-mdrs-theme')).toBe('dark');
+        expect(first.getAttribute('data-mdrs-theme')).toBe('github-dark');
     });
 
     test('ignores incomplete blocks and empty sources', async () => {
@@ -144,7 +148,7 @@ describe('enhanceMermaidBlocks', () => {
         await flush();
         await flush();
         expect(renders.length).toBeGreaterThan(before);
-        expect(watched.getAttribute('data-mdrs-theme')).toBe('dark');
+        expect(watched.getAttribute('data-mdrs-theme')).toBe('github-dark');
     });
 
     test('reports failures while re-rendering after a theme change', async () => {

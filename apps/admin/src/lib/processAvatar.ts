@@ -31,7 +31,7 @@ export async function processAvatar(file: File, signal: AbortSignal): Promise<Im
     const result = await runImageWorker<ImagePackage>(
         () =>
             new Worker(new URL('./workers/avatar.worker.ts', import.meta.url), { type: 'module' }),
-        { bitmap, background: themeColors('light').background_color },
+        { bitmap, background: themeColors().background_color },
         { signal, transfer: [bitmap] }
     );
     return { files: result.files };
