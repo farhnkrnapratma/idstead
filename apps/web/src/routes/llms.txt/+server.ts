@@ -45,6 +45,7 @@ Welcome to the LLM & AI Agent directory for ${authorName}'s developer portfolio.
 
 ## Core Information & APIs
 
+- [Full Text](${SITE_URL}/llms-full.txt): Every published post in full, in one Markdown file.
 - [Profile Markdown](${API_URL}/author?output=md): Full author profile, technical skills, experiences, and contact channels in Markdown.
 - [Public API Documentation](${API_URL}): Human-friendly documentation for REST & Markdown API endpoints.
 - [OpenAPI (JSON)](${API_URL}/openapi.json): Machine-readable OpenAPI v3 JSON specification for all public APIs.

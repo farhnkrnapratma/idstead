@@ -18,6 +18,7 @@ Both OpenAPI files are cached with `s-maxage=300` and get an ETag.
 | --- | --- |
 | `/.well-known/openapi.json`, `/.well-known/openapi.yaml` | Mirror of the spec, with `servers` set from `PUBLIC_API_BASE_URL` |
 | `/llms.txt`, `/.well-known/llms.txt` | Markdown index for LLM agents |
+| `/llms-full.txt` | The full Markdown of every published post in one file, each with its URL, publish date and license notice (`publishedPostsMarkdown()` in `server/rawDocuments.ts`, the same assembly as `/blog/<slug>.md`) |
 | `/.well-known/agent-skills/index.json` | `{skills: [{name, type: "skill-md", description, url, digest}]}`. `digest` is `sha256:<hex>` of the exact UTF-8 bytes of the SKILL.md. |
 | `/.well-known/agent-skills/{name}/SKILL.md` | One skill per OpenAPI path. The name comes from the path: `/v1/blog/content` becomes `blog-content`, and `/v1` becomes `api`. |
 | `/.well-known/api-catalog` | RFC 9727 linkset (`application/linkset+json`) |

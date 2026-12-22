@@ -34,22 +34,36 @@ function notFound() {
     });
 }
 
-export async function blogDocument(slug: string, format: DocumentFormat, fetchFn: typeof fetch) {
-    if (!isValidPostSlug(slug)) return notFound();
-    const repositories = publicRepositories(fetchFn);
-    const post = await repositories.blog.getPublishedBySlug(slug).catch(() => null);
-    if (!post) return notFound();
+type Repositories = ReturnType<typeof publicRepositories>;
+type PublishedPost = NonNullable<Awaited<ReturnType<Repositories['blog']['getPublishedBySlug']>>>;
+type SiteLicense = Awaited<ReturnType<typeof siteContentLicense>>;
+
+async function postDocument(
+    repositories: Repositories,
+    post: PublishedPost,
+    siteLicense: SiteLicense
+) {
     const markdown = (await repositories.blog.readMarkdown(post.source)) ?? '';
-    const [body, siteLicense] = await Promise.all([
-        markdown ? resolveDefines(markdown, fetchJson) : Promise.resolve(post.excerpt || ''),
-        siteContentLicense(repositories)
-    ]);
+    const body = markdown ? await resolveDefines(markdown, fetchJson) : post.excerpt || '';
     const notice = [
         licenseNotice(resolvePostLicense(post.content_license, siteLicense)),
         post.banner_url ? bannerCreditNotice(post.banner_credit) : null
     ]
         .filter(Boolean)
         .join('\n\n');
+    return { body, notice };
+}
+
+export async function blogDocument(slug: string, format: DocumentFormat, fetchFn: typeof fetch) {
+    if (!isValidPostSlug(slug)) return notFound();
+    const repositories = publicRepositories(fetchFn);
+    const post = await repositories.blog.getPublishedBySlug(slug).catch(() => null);
+    if (!post) return notFound();
+    const { body, notice } = await postDocument(
+        repositories,
+        post,
+        await siteContentLicense(repositories)
+    );
 
     if (format === 'txt')
         return documentResponse(
@@ -57,6 +71,25 @@ export async function blogDocument(slug: string, format: DocumentFormat, fetchFn
             'txt'
         );
     return documentResponse(`# ${post.title}\n\n${body}\n\n---\n\n${notice}`, 'md');
+}
+
+export async function publishedPostsMarkdown(fetchFn: typeof fetch, siteUrl: string) {
+    const repositories = publicRepositories(fetchFn);
+    const siteLicense = await siteContentLicense(repositories);
+    const sections: string[] = [];
+    for (let offset = 0; ; offset += 500) {
+        const page = await repositories.blog.listPublished({ limit: 500, offset });
+        for (const post of page.posts) {
+            const { body, notice } = await postDocument(repositories, post, siteLicense);
+            const url = `${siteUrl}/blog/${encodeURIComponent(post.slug)}`;
+            const date = post.created_at.split('T')[0];
+            sections.push(
+                `# ${post.title}\n\nURL: ${url}\nPublished: ${date}\n\n${body}\n\n${notice}`
+            );
+        }
+        if (page.posts.length < 500) break;
+    }
+    return sections;
 }
 
 export async function legalDocument(slug: string, format: DocumentFormat) {
