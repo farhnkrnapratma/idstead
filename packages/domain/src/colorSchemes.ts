@@ -28,6 +28,8 @@ export const BASE16_SLOTS = [
 export type Base16Slot = (typeof BASE16_SLOTS)[number];
 export type Base16Palette = Record<Base16Slot, string>;
 export type SchemeMode = 'light' | 'dark';
+export const APPEARANCES = ['auto', 'light', 'dark'] as const;
+export type Appearance = (typeof APPEARANCES)[number];
 
 export interface ColorScheme {
     id: string;
@@ -37,6 +39,7 @@ export interface ColorScheme {
 }
 
 export interface ThemeSettings {
+    appearance: Appearance;
     light: string;
     dark: string;
     custom: ColorScheme[];
@@ -62,7 +65,8 @@ export const BASE16_SLOT_ROLES: Record<Base16Slot, string> = {
 };
 
 export const DEFAULT_SCHEMES: Record<SchemeMode, string> = { light: 'github', dark: 'github-dark' };
-export const THEME_DEFAULT: ThemeSettings = { ...DEFAULT_SCHEMES, custom: [] };
+export const THEME_DEFAULT: ThemeSettings = { appearance: 'auto', ...DEFAULT_SCHEMES, custom: [] };
+export const SCHEME_SOURCE_MAX = 65536;
 export const CUSTOM_SCHEME_LIMIT = 12;
 export const SCHEME_NAME_MAX = 40;
 
@@ -142,6 +146,9 @@ export function findScheme(
 
 export function parseThemeSettings(input: unknown): ThemeSettings {
     const value = record(input, 'theme');
+    const appearance = value.appearance ?? 'auto';
+    if (!APPEARANCES.includes(appearance as Appearance))
+        throw new ThemeSettingsError('appearance', 'Appearance must be auto, light or dark.');
     const rawCustom = value.custom ?? [];
     if (!Array.isArray(rawCustom)) throw new ThemeSettingsError('custom', 'Expected a list.');
     if (rawCustom.length > CUSTOM_SCHEME_LIMIT)
@@ -160,7 +167,12 @@ export function parseThemeSettings(input: unknown): ThemeSettings {
             throw new ThemeSettingsError(mode, `Choose a ${mode} theme.`);
         return scheme.id;
     };
-    return { light: choice('light'), dark: choice('dark'), custom };
+    return {
+        appearance: appearance as Appearance,
+        light: choice('light'),
+        dark: choice('dark'),
+        custom
+    };
 }
 
 export function storedThemeSettings(value: unknown): ThemeSettings {
@@ -191,23 +203,24 @@ export interface ParsedBase16 {
     palette: Partial<Base16Palette>;
 }
 
-export function parseBase16Yaml(text: string): ParsedBase16 {
+const SCHEME_COLOR =
+    /(?<![\w-])(?:--color-|--|\$)?(["']?)(base0[0-9a-f])\1\s*:\s*["']?#?([0-9a-f]{6})(?![0-9a-f])/gi;
+const SCHEME_FIELD =
+    /(?<![\w-])(["']?)(name|scheme|variant)\1\s*:\s*(?:"([^"\n]*)"|'([^'\n]*)'|([^\s"',;#][^\n,;#]*))/gi;
+
+export function parseSchemeSource(text: string): ParsedBase16 {
     const result: ParsedBase16 = { palette: {} };
-    for (const line of text.split(/\r?\n/)) {
-        const match = line.match(/^\s*([A-Za-z0-9_]+)\s*:\s*(.*)$/);
-        if (!match) continue;
-        const [, key, rest] = match;
-        const quoted = rest.match(/^(["'])(.*?)\1/);
-        const raw = (quoted ? quoted[2] : rest.replace(/\s+#.*$/, '')).trim();
+    const source = text.slice(0, SCHEME_SOURCE_MAX);
+    for (const [, , key, hex] of source.matchAll(SCHEME_COLOR)) {
         const slot = BASE16_SLOTS.find(name => name.toLowerCase() === key.toLowerCase());
-        if (slot) {
-            const hex = normalizeHex(raw);
-            if (hex) result.palette[slot] = hex;
-        } else if (key === 'name' || key === 'scheme') {
-            result.name ??= raw.trim().slice(0, SCHEME_NAME_MAX) || undefined;
-        } else if (key === 'variant' && (raw === 'light' || raw === 'dark')) {
-            result.mode = raw;
-        }
+        if (slot) result.palette[slot] = `#${hex.toLowerCase()}`;
+    }
+    for (const [, , key, double, single, bare] of source.matchAll(SCHEME_FIELD)) {
+        const raw = (double ?? single ?? bare).trim();
+        const field = key.toLowerCase();
+        if (field === 'variant') {
+            if (raw === 'light' || raw === 'dark') result.mode = raw;
+        } else result.name ??= raw.slice(0, SCHEME_NAME_MAX) || undefined;
     }
     return result;
 }

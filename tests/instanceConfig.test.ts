@@ -30,7 +30,11 @@ describe('resolveInstanceConfig', () => {
             jobs: 'idstead-jobs'
         });
         expect(config.cloudflare.newsletterQueue).toBe('idstead-newsletter');
-        expect(config.jobs).toEqual({ cron: '17 3 * * *', hourlyCron: '37 * * * *' });
+        expect(config.jobs).toEqual({
+            cron: '17 3 * * *',
+            hourlyCron: '37 * * * *',
+            publishCron: '* * * * *'
+        });
     });
 
     test('defaults the database name and validates its ID', () => {
@@ -67,13 +71,19 @@ describe('resolveInstanceConfig', () => {
         ).toThrow('access.aud');
     });
 
-    test('rejects an hourly schedule equal to the daily one', () => {
+    test('rejects schedules that share a cron expression', () => {
         expect(() =>
             resolveInstanceConfig({
                 domains: { site: 'example.org' },
                 jobs: { cron: '0 * * * *', hourlyCron: '0 * * * *' }
             })
         ).toThrow('jobs.hourlyCron');
+        expect(() =>
+            resolveInstanceConfig({
+                domains: { site: 'example.org' },
+                jobs: { publishCron: '37 * * * *' }
+            })
+        ).toThrow('jobs.publishCron');
     });
 
     test('rejects invalid domains, names and queue names', () => {

@@ -17,7 +17,7 @@ const SiteThemeSettings = await component(
 
 const nord = findScheme('nord')!;
 const ink = { ...nord, id: 'custom-ink', name: 'Ink' };
-const custom = { light: 'github', dark: ink.id, custom: [ink] };
+const custom = { appearance: 'auto' as const, light: 'github', dark: ink.id, custom: [ink] };
 const realFetch = globalThis.fetch;
 const mounted: object[] = [];
 const root = document.documentElement;
@@ -53,7 +53,9 @@ afterEach(() => {
         } catch {}
     }
     document.body.innerHTML = '';
-    for (const node of document.head.querySelectorAll('meta[name="idstead-schemes"], style'))
+    for (const node of document.head.querySelectorAll(
+        'meta[name="idstead-schemes"], meta[name="idstead-appearance"], style'
+    ))
         node.remove();
     globalThis.fetch = realFetch;
     themeStore.apply('auto');
@@ -100,6 +102,24 @@ describe('themeStore schemes', () => {
             new window.StorageEvent('storage', { key: 'idstead_scheme_dark', newValue: 'dracula' })
         );
         expect(root.dataset.scheme).toBe('dracula');
+        stop?.();
+    });
+
+    test('follows the site appearance until the visitor picks one', () => {
+        localStorage.clear();
+        const stop = themeStore.init();
+        themeStore.configure({ ...THEME_DEFAULT, appearance: 'dark' });
+        expect(themeStore.current).toBe('dark');
+        expect(root.classList.contains('dark')).toBe(true);
+        expect(localStorage.getItem('theme')).toBeNull();
+        window.dispatchEvent(
+            new window.StorageEvent('storage', { key: 'theme', newValue: 'light' })
+        );
+        expect(themeStore.current).toBe('light');
+        themeStore.configure({ ...THEME_DEFAULT, appearance: 'dark' });
+        expect(themeStore.current).toBe('light');
+        window.dispatchEvent(new window.StorageEvent('storage', { key: 'theme', newValue: null }));
+        expect(themeStore.current).toBe('dark');
         stop?.();
     });
 });
@@ -169,6 +189,9 @@ describe('ThemeHead', () => {
         expect(
             document.head.querySelector('meta[name="idstead-schemes"]')?.getAttribute('content')
         ).toBe('github custom-ink');
+        expect(
+            document.head.querySelector('meta[name="idstead-appearance"]')?.getAttribute('content')
+        ).toBe('auto');
         expect(document.head.innerHTML).toContain("[data-scheme='custom-ink']{--base00:#2e3440;");
         expect(themeStore.settings).toEqual(custom);
     });
@@ -217,7 +240,10 @@ describe('SiteThemeSettings', () => {
         flushSync();
         expect(document.body.textContent).toContain('Enter a name.');
 
-        type('#theme-draft-yaml', 'name: "Paper"\nvariant: "light"\npalette:\n  base00: "#fafafa"');
+        type(
+            '#theme-draft-source',
+            'name: "Paper"\nvariant: "light"\npalette:\n  base00: "#fafafa"'
+        );
         button('Import colors')?.click();
         flushSync();
         expect(document.body.textContent).toContain('Imported 1 of 16 colors.');
@@ -250,13 +276,49 @@ describe('SiteThemeSettings', () => {
         });
     });
 
+    test('imports an uploaded scheme file and infers its mode', async () => {
+        serve(custom);
+        mountInto(SiteThemeSettings);
+        await settle();
+        button('Add theme')?.click();
+        await settle();
+        const input = document.querySelector<HTMLInputElement>('input[type="file"]')!;
+        const upload = async (file: File) => {
+            Object.defineProperty(input, 'files', { value: [file], configurable: true });
+            input.dispatchEvent(new window.Event('change', { bubbles: true }));
+            await settle();
+        };
+        await upload(new File(['x'.repeat(65537)], 'big.css'));
+        expect(document.body.textContent).toContain('Choose a file of 64 KB or less.');
+        await upload(
+            new File(
+                ['@theme {\n  --color-base00: #fdfdfd;\n  --color-base05: #202020;\n}'],
+                'paper.css'
+            )
+        );
+        expect(document.body.textContent).toContain('Imported 2 of 16 colors.');
+        expect(document.body.textContent).toContain('paper.css');
+        expect(
+            (document.querySelector('#theme-draft-source') as HTMLTextAreaElement).value
+        ).toContain('--color-base00');
+        type('#theme-draft-name', 'Paper');
+        button('Add to list')?.click();
+        await settle();
+        document.querySelector('form')?.requestSubmit();
+        await settle();
+        expect(posts.at(-1)).toMatchObject({
+            appearance: 'auto',
+            custom: [ink, { id: 'custom-paper', mode: 'light', palette: { base00: '#fdfdfd' } }]
+        });
+    });
+
     test('reports duplicate names, empty imports and rejected saves', async () => {
         serve(custom);
         mountInto(SiteThemeSettings);
         await settle();
         button('Add theme')?.click();
         await settle();
-        type('#theme-draft-yaml', 'nothing here');
+        type('#theme-draft-source', 'nothing here');
         button('Import colors')?.click();
         flushSync();
         expect(document.body.textContent).toContain('No base00–base0F colors were found.');

@@ -164,7 +164,12 @@ describe('layout load', () => {
         expect(data.newsletterEnabled).toBe(false);
         expect(data.cookieConsent).toBe(false);
         expect(data.sourceUrl).toBeNull();
-        expect(data.theme).toEqual({ light: 'github', dark: 'github-dark', custom: [] });
+        expect(data.theme).toEqual({
+            appearance: 'auto',
+            light: 'github',
+            dark: 'github-dark',
+            custom: []
+        });
     });
 
     test('survives response headers that are already sent', async () => {

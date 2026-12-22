@@ -53,6 +53,7 @@ SPDX-License-Identifier: AGPL-3.0-only
         ChevronDown,
         CircleCheckBig,
         CircleDotDashed,
+        CalendarClock,
         Copy,
         DatabaseArrowDown,
         DatabaseArrowUp,
@@ -132,7 +133,7 @@ SPDX-License-Identifier: AGPL-3.0-only
         import('#app/components/admin/IdentityProviderSettings.svelte');
     const loadPostEditor = () => import('#app/components/admin/PostEditor.svelte');
     const loadMarkdownEditor = () => import('@mdrs/editor');
-    import { formatBadgeCount } from '@idstead/domain/formatters.ts';
+    import { formatBadgeCount, formatExactDateTime } from '@idstead/domain/formatters.ts';
     import { LEGAL_SLUGS, isLegalSlug, type LegalSlug } from '@idstead/domain/legal.ts';
     import {
         Button,
@@ -210,6 +211,7 @@ SPDX-License-Identifier: AGPL-3.0-only
         title: string;
         slug: string;
         published: boolean;
+        publish_at: string | null;
         pinned: boolean;
         created_at: string;
         updated_at?: string | null;
@@ -3799,6 +3801,17 @@ SPDX-License-Identifier: AGPL-3.0-only
                                                                     aria-label="Published"
                                                                     role="img">
                                                                     <CircleCheckBig
+                                                                        class="size-3 shrink-0" />
+                                                                </span>
+                                                            {:else if post.publish_at}
+                                                                {const scheduledLabel =
+                                                                    $derived(`Scheduled for ${formatExactDateTime(post.publish_at)}`)}
+                                                                <span
+                                                                    class="inline-flex size-4.5 items-center justify-center rounded-md bg-info-subtle text-info"
+                                                                    title={scheduledLabel}
+                                                                    aria-label={scheduledLabel}
+                                                                    role="img">
+                                                                    <CalendarClock
                                                                         class="size-3 shrink-0" />
                                                                 </span>
                                                             {:else}

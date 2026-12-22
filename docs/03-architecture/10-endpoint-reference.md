@@ -42,7 +42,7 @@ All routes are `GET`/`HEAD` (`OPTIONS` returns 204), rate-limited to 60 requests
 | `/{icon}.png`, `/favicon.ico`, `/avatar.{webp,avif}`, `/hero.png` | identity assets, served from the hook |
 | `/avatar/[hash]` | Gravatar-style lookup: `[hash]` is the SHA-256 (64 hex) or MD5 (32 hex) of the trimmed, lowercased profile email. A match serves the smallest stored avatar at least `s`/`size` pixels (default 80, at most 512); anything else, or a profile without its own avatar, answers 404. CORS `*` |
 | `/static/*`, `/fonts/*`, `/logo/*` | proxied to `PUBLIC_CDN_BASE_URL` from the hook |
-| `/atom.xml`, `/sitemap.xml`, `/robots.txt`, `/site.webmanifest`, `/llms.txt` | metadata |
+| `/atom.xml`, `/sitemap.xml`, `/robots.txt`, `/site.webmanifest`, `/llms.txt`, `/llms-full.txt` | metadata |
 | `/pgp.asc` | the active OpenPGP public key, armored (404 when none is published) |
 | `/.well-known/openpgpkey/hu/[hash]`, `/.well-known/openpgpkey/policy` | Web Key Directory (WKD) lookup for the active key, and its empty policy file |
 | `/.well-known/webfinger` | WebFinger (RFC 7033) for `acct:<username or published email local part>@<site host>` or the site URL: profile page, avatar and OpenID Connect issuer links, filtered by `rel`. CORS `*` |

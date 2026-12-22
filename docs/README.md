@@ -17,6 +17,7 @@ Documentation for Idstead, a self-hostable personal site and identity home. The 
 | --- | --- |
 | [01-instance.md](02-configuration/01-instance.md) | `idstead.jsonc`: domains, Cloudflare resource names, cron, and `bun run configure` |
 | [02-environment.md](02-configuration/02-environment.md) | Every environment variable and binding, per app |
+| [03-color-schemes.md](02-configuration/03-color-schemes.md) | Default appearance and schemes, custom scheme file formats (CSS, SCSS, Tailwind, YAML, JSON), and the color utilities to use in code |
 
 ## 03 Architecture
 

@@ -75,7 +75,7 @@ The suite sends about 50 requests. The rate limit is 60 per minute, so wait a mi
 
 No test covers these:
 
-- the web OpenAPI mirror, `llms.txt`, agent skills or `api-catalog`;
+- the web OpenAPI mirror, `llms.txt`, `llms-full.txt`, agent skills or `api-catalog`;
 - the rate limiter;
 - OpenAPI-versus-handler consistency;
 - the jobs worker's `queue()`/`scheduled()` handlers.

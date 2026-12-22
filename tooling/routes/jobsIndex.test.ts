@@ -13,13 +13,22 @@ const state = {
     notified: [] as unknown[][],
     calls: [] as string[],
     failing: new Set<string>(),
-    refresh: { failed: 0 } as Record<string, unknown>
+    refresh: { failed: 0 } as Record<string, unknown>,
+    due: [] as string[]
 };
 
 const service = {
     writers: { newsletter: { marker: 'newsletter' } },
     renders: {},
-    adminPosts: {},
+    adminPosts: {
+        posts: {
+            publishDue: async () => {
+                state.calls.push('publish');
+                if (state.failing.has('publish')) throw new Error('publish');
+                return state.due;
+            }
+        }
+    },
     maintenance: {
         pruneLockoutFailures: async () => {
             state.calls.push('lockout');
@@ -194,5 +203,39 @@ describe('jobs worker', () => {
         state.calls = [];
         await worker.scheduled({ cron: 'x' }, { WRITES_FROZEN: 'true' }, ctx);
         expect(state.calls).toEqual([]);
+    });
+
+    test('publishes due scheduled posts every minute', async () => {
+        const waits: Promise<unknown>[] = [];
+        const ctx = { waitUntil: (promise: Promise<unknown>) => void waits.push(promise) };
+        const env = { HOURLY_CRON: '0 * * * *', PUBLISH_CRON: '* * * * *' };
+        state.calls = [];
+        state.failing = new Set();
+        state.notified = [];
+        state.due = [];
+        await worker.scheduled({ cron: '* * * * *' }, env, ctx);
+        await Promise.all(waits);
+        expect(state.calls).toEqual(['publish']);
+        expect(state.notified).toEqual([]);
+
+        state.calls = [];
+        state.due = [POST_ID];
+        state.notifyError = true;
+        const before = sentry.exceptions.length;
+        await worker.scheduled({ cron: '* * * * *' }, env, ctx);
+        await Promise.all(waits);
+        expect(state.calls.sort()).toEqual(['publish', 'renders']);
+        expect(state.notified.map(args => args[2])).toEqual([POST_ID]);
+        expect(sentry.exceptions.length).toBe(before + 1);
+        state.notifyError = false;
+
+        state.calls = [];
+        state.failing = new Set(['publish']);
+        await worker.scheduled({ cron: '* * * * *' }, env, ctx);
+        await Promise.all(waits);
+        expect(sentry.exceptions.length).toBe(before + 2);
+        expect(state.calls).toEqual(['publish']);
+        state.failing = new Set();
+        state.due = [];
     });
 });

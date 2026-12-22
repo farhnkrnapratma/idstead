@@ -19,6 +19,7 @@ export interface Env {
     PUBLIC_SENTRY_DSN?: string;
     PUBLIC_SENTRY_ENVIRONMENT?: string;
     HOURLY_CRON?: string;
+    PUBLISH_CRON?: string;
     [key: string]: unknown;
 }
 
@@ -80,6 +81,25 @@ async function hourly(env: Env) {
     await service.maintenance.pruneLockoutFailures().catch(error => Sentry.captureException(error));
 }
 
+async function publishScheduled(env: Env) {
+    const service = dataStores({ env }).service;
+    const published = await service.adminPosts.posts.publishDue();
+    if (!published.length) return;
+    const results = await Promise.allSettled([
+        ...published.map(postId => notifyNewPost(service.writers.newsletter, { env }, postId)),
+        refreshRenders(env)
+    ]);
+    results
+        .filter((result): result is PromiseRejectedResult => result.status === 'rejected')
+        .forEach(result => Sentry.captureException(result.reason));
+}
+
+function scheduledTask(cron: string, env: Env) {
+    if (cron === env.PUBLISH_CRON) return publishScheduled(env);
+    if (cron === env.HOURLY_CRON) return hourly(env);
+    return cleanup(env);
+}
+
 async function cleanup(env: Env) {
     const service = dataStores({ env }).service;
     const results = await Promise.allSettled([
@@ -139,7 +159,9 @@ export default Sentry.withSentry<Env>(
         },
         async scheduled(controller, env, ctx) {
             if (writesFrozen({ env })) return;
-            ctx.waitUntil(controller.cron === env.HOURLY_CRON ? hourly(env) : cleanup(env));
+            ctx.waitUntil(
+                scheduledTask(controller.cron, env).catch(error => Sentry.captureException(error))
+            );
         }
     } satisfies ExportedHandler<Env>
 );

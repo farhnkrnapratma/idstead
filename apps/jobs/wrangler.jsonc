@@ -51,6 +51,6 @@
             { "queue": "idstead-newsletter-dlq", "max_batch_size": 10, "max_retries": 0 }
         ]
     },
-    "vars": { "HOURLY_CRON": "37 * * * *" },
-    "triggers": { "crons": ["17 3 * * *", "37 * * * *"] }
+    "vars": { "HOURLY_CRON": "37 * * * *", "PUBLISH_CRON": "* * * * *" },
+    "triggers": { "crons": ["17 3 * * *", "37 * * * *", "* * * * *"] }
 }
