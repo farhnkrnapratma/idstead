@@ -242,6 +242,13 @@ SPDX-License-Identifier: AGPL-3.0-only
     let isLoading = $state(true);
     let postsLoading = $state(false);
     let postsLoadError = $state('');
+    type AdminPostsPage = {
+        posts: AdminPost[];
+        total: number;
+        totalPages: number;
+        tags: string[];
+    };
+
     let posts = $state<AdminPost[]>([]);
     let isLoggingOut = $state(false);
     let adminUserEmail = $state('');
@@ -331,9 +338,12 @@ SPDX-License-Identifier: AGPL-3.0-only
     async function focusPost(postId: string) {
         selectTab('posts');
         filterStore.clearAllFilters();
-        await tick();
-        const index = filteredPosts.findIndex(p => p.id === postId);
-        if (index >= 0) postsPage = Math.floor(index / POSTS_PAGE_SIZE) + 1;
+        postsPage = 1;
+        await fetchPosts();
+        if (!posts.some(p => p.id === postId)) {
+            openPostEditor(postId);
+            return;
+        }
         await tick();
         document
             .getElementById(`post-${postId}`)
@@ -1896,15 +1906,8 @@ SPDX-License-Identifier: AGPL-3.0-only
 
     const statusFilter = $derived(filterStore.filters['status']?.[0] || 'all');
 
-    const allPostTags = $derived.by(() => {
-        const set = new SvelteSet<string>();
-        for (const post of posts) {
-            if (post.tags) {
-                post.tags.forEach(t => set.add(decodeHtmlEntities(t)));
-            }
-        }
-        return Array.from(set).sort();
-    });
+    let postTags = $state<string[]>([]);
+    const allPostTags = $derived(postTags);
 
     const POST_STATUS_OPTIONS = [
         { value: 'all', label: 'All' },
@@ -1935,7 +1938,7 @@ SPDX-License-Identifier: AGPL-3.0-only
         {
             label: 'Tag',
             mode: 'multi',
-            options: allPostTags.map(t => ({ value: t, label: t })),
+            options: allPostTags.map(t => ({ value: t, label: decodeHtmlEntities(t) })),
             selected: filterStore.filters['tag'] || [],
             onSelect: value => filterStore.toggleMultiFilter('tag', value),
             searchable: true,
@@ -1956,78 +1959,32 @@ SPDX-License-Identifier: AGPL-3.0-only
         return comments.filter(c => c.post_id === postId);
     }
 
-    let filteredPosts = $derived.by(() => {
-        let result = [...posts];
+    let postsPage = $state(1);
+    let postsTotal = $state(0);
+    let postsTotalPages = $state(1);
+    let postsSearch = $state('');
 
-        if (filterStore.search.trim()) {
-            const q = filterStore.search.toLowerCase().trim();
-            result = result.filter(
-                p =>
-                    p.title.toLowerCase().includes(q)
-                    || p.slug.toLowerCase().includes(q)
-                    || (p.excerpt && p.excerpt.toLowerCase().includes(q))
-            );
-        }
-
-        if (statusFilter === 'published') {
-            result = result.filter(p => p.published);
-        } else if (statusFilter === 'draft') {
-            result = result.filter(p => !p.published);
-        }
-
-        const selectedTags = filterStore.filters['tag'] || [];
-        if (selectedTags.length > 0) {
-            result = result.filter(p => p.tags && p.tags.some(t => selectedTags.includes(t)));
-        }
-
-        const { field, direction } = filterStore.sort;
-        const mult = direction === 'asc' ? 1 : -1;
-
-        result.sort((a, b) => {
-            if (field === 'date') {
-                return mult * (new Date(a.created_at).getTime() - new Date(b.created_at).getTime());
-            }
-            if (field === 'title') {
-                return mult * a.title.localeCompare(b.title);
-            }
-            if (field === 'status') {
-                return mult * (Number(a.published) - Number(b.published));
-            }
-            if (field === 'views') {
-                const vA = a.views_count;
-                const vB = b.views_count;
-                return mult * (vA - vB);
-            }
-            if (field === 'comments') {
-                const cA = postCommentCounts.get(a.id) ?? a.comment_count;
-                const cB = postCommentCounts.get(b.id) ?? b.comment_count;
-                return mult * (cA - cB);
-            }
-            if (field === 'readingTime') {
-                const rA = a.read_minutes ?? 0;
-                const rB = b.read_minutes ?? 0;
-                return mult * (rA - rB);
-            }
-            return 0;
-        });
-
-        return result;
+    $effect(() => {
+        const value = filterStore.search.trim();
+        const timer = setTimeout(() => {
+            postsSearch = value;
+        }, 300);
+        return () => clearTimeout(timer);
     });
 
-    const POSTS_PAGE_SIZE = 4;
-
-    let postsPage = $state(1);
-
-    const postsTotalPages = $derived(
-        Math.max(1, Math.ceil(filteredPosts.length / POSTS_PAGE_SIZE))
-    );
-    const postsPageClamped = $derived(Math.min(postsPage, postsTotalPages));
-    const paginatedPosts = $derived(
-        filteredPosts.slice(
-            (postsPageClamped - 1) * POSTS_PAGE_SIZE,
-            postsPageClamped * POSTS_PAGE_SIZE
-        )
-    );
+    let lastPostsQuery = '';
+    $effect(() => {
+        const key = JSON.stringify([
+            postsSearch,
+            statusFilter,
+            filterStore.filters,
+            filterStore.sort,
+            postsPage
+        ]);
+        if (activeAdminTab !== 'posts' || key === lastPostsQuery) return;
+        lastPostsQuery = key;
+        untrack(() => void fetchPosts());
+    });
 
     $effect(() => {
         void filterStore.search;
@@ -2276,24 +2233,36 @@ SPDX-License-Identifier: AGPL-3.0-only
     let postsRequest = 0;
 
     async function fetchPosts() {
-        if (postsLoading) return true;
         const current = ++postsRequest;
         postsLoading = true;
         postsLoadError = '';
+        const params: Record<string, string> = { page: String(postsPage) };
+        if (postsSearch) params.q = postsSearch;
+        if (statusFilter !== 'all') params.status = statusFilter;
+        const tags = filterStore.filters['tag'] ?? [];
+        if (tags.length) params.tag = tags.join(',');
+        if (filterStore.sort.field !== 'date') params.sort = filterStore.sort.field;
+        if (filterStore.sort.direction !== 'desc') params.dir = filterStore.sort.direction;
         try {
-            const { posts: loaded } = await adminRequest<{ posts: AdminPost[] }>('posts/list', {
+            const result = await adminRequest<AdminPostsPage>('posts/list', {
+                params,
                 fallbackMessage: 'Posts could not be loaded. Please try again.'
             });
             if (current !== postsRequest) return true;
-            posts = loaded;
+            posts = result.posts;
+            postsTotal = result.total;
+            postsTotalPages = result.totalPages;
+            postTags = result.tags;
             postCommentCounts.clear();
+            if (postsPage > result.totalPages) postsPage = result.totalPages;
             return true;
         } catch (err) {
+            if (current !== postsRequest) return false;
             console.error('Error fetching admin posts:', err);
             postsLoadError = 'Posts could not be loaded. Please try again.';
             return false;
         } finally {
-            postsLoading = false;
+            if (current === postsRequest) postsLoading = false;
         }
     }
 
@@ -3669,7 +3638,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                     </Button>
                 </div>
 
-                {#if posts.length > 0}
+                {#if postsTotal > 0 || filterStore.isFiltered}
                     <FilterToolbar
                         title="Posts filter"
                         mobileGroups={postMenuGroups}
@@ -3686,8 +3655,8 @@ SPDX-License-Identifier: AGPL-3.0-only
                         {/snippet}
                         {#snippet countSlot()}
                             <SearchResultCount
-                                count={filteredPosts.length}
-                                total={posts.length}
+                                count={posts.length}
+                                total={postsTotal}
                                 itemLabel="posts" />
                         {/snippet}
                         {#snippet filterControlsSlot()}
@@ -3703,7 +3672,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                         multiple
                                         searchable
                                         label="Tag"
-                                        options={allPostTags.map(t => ({ value: t, label: t }))}
+                                        options={allPostTags.map(t => ({ value: t, label: decodeHtmlEntities(t) }))}
                                         value={filterStore.filters['tag'] || []}
                                         onChange={val =>
                                             filterStore.toggleMultiFilter('tag', val)} />
@@ -3739,8 +3708,8 @@ SPDX-License-Identifier: AGPL-3.0-only
                             title="Unable to load posts"
                             description={postsLoadError}
                             onRetry={() => fetchPosts()} />
-                    {:else if filteredPosts.length === 0}
-                        {#if posts.length > 0 && filterStore.isFiltered}
+                    {:else if posts.length === 0}
+                        {#if filterStore.isFiltered}
                             <FilterEmptyState onClearFilters={filterStore.clearAllFilters} />
                         {:else}
                             <Card>
@@ -3752,7 +3721,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                         {/if}
                     {:else}
                         <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
-                            {#each paginatedPosts as post (post.id)}
+                            {#each posts as post (post.id)}
                                 <div class="flex min-w-0 flex-col">
                                     <Card
                                         id="post-{post.id}"
@@ -3868,7 +3837,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                                 {#if post.tags && post.tags.length > 0}
                                                     <div
                                                         class="flex flex-wrap items-center gap-1.5 pt-1">
-                                                        {#each post.tags as tag (tag)}
+                                                        {#each post.tags as tag, index (index)}
                                                             {const cleanTag =
                                                                 $derived(decodeHtmlEntities(tag))}
                                                             {const isSelected =
@@ -4172,7 +4141,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                         </div>
                         <div class="mt-6">
                             <Pagination
-                                page={postsPageClamped}
+                                page={postsPage}
                                 totalPages={postsTotalPages}
                                 onPageChange={p => (postsPage = p)} />
                         </div>

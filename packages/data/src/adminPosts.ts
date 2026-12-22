@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import type { AdminPostListQuery } from '@idstead/domain/adminPostList.ts';
 import type { BannerCredit, ContentLicenseId } from '@idstead/domain/contentLicense.ts';
 
 export interface AdminPost {
@@ -59,8 +60,14 @@ export type PostFlagsUpdate =
     | { status: 'excerpt-required' }
     | { status: 'pin-limit' };
 
+export interface AdminPostPage {
+    posts: AdminPost[];
+    total: number;
+    tags: string[];
+}
+
 export interface AdminPostStore {
-    list(): Promise<AdminPost[]>;
+    list(query: AdminPostListQuery): Promise<AdminPostPage>;
     get(id: string): Promise<AdminPostDraft | null>;
     assetState(id: string): Promise<PostAssetState | null>;
     slugTaken(slug: string, exceptId: string): Promise<boolean>;

@@ -49,7 +49,15 @@ describe('dataStores', () => {
             views: 1
         });
         expect(
-            (await stores.service.adminPosts.posts.list()).map(item => item.views_count)
+            (
+                await stores.service.adminPosts.posts.list({
+                    page: 1,
+                    search: '',
+                    status: 'all',
+                    tags: [],
+                    sort: { field: 'date', direction: 'desc' }
+                })
+            ).posts.map(item => item.views_count)
         ).toEqual([1]);
         await expect(dataStores({ env: {} }).public.legal.pages()).rejects.toThrow();
     });
