@@ -33,6 +33,9 @@ SPDX-License-Identifier: AGPL-3.0-only
         name="idstead-schemes"
         content="{settings.light} {settings.dark}" />
     <meta
+        name="idstead-appearance"
+        content={settings.appearance} />
+    <meta
         name="theme-color"
         content={themeColors(themeStore.scheme).theme_color} />
     {#if customCss}

@@ -11,13 +11,13 @@
         }
     };
     const root = document.documentElement;
-    const theme = read('theme') || 'auto';
+    const meta = name =>
+        document.querySelector(`meta[name="${name}"]`)?.getAttribute('content') || '';
+    const theme = read('theme') || meta('idstead-appearance') || 'auto';
     const dark =
         theme === 'dark' ||
         (theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    const defaults = (
-        document.querySelector('meta[name="idstead-schemes"]')?.getAttribute('content') || ''
-    ).split(' ');
+    const defaults = meta('idstead-schemes').split(' ');
     const scheme =
         read(dark ? 'idstead_scheme_dark' : 'idstead_scheme_light') || defaults[dark ? 1 : 0];
     root.classList.toggle('dark', dark);

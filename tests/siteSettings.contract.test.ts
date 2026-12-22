@@ -42,7 +42,12 @@ describe('D1 site settings adapter', () => {
         const repository = createD1SiteSettingsRepository(db);
         expect(await repository.theme()).toEqual(THEME_DEFAULT);
         const custom = { ...findScheme('nord')!, id: 'custom-deep-sea', name: 'Deep Sea' };
-        const settings = { light: 'tomorrow', dark: custom.id, custom: [custom] };
+        const settings = {
+            appearance: 'dark' as const,
+            light: 'tomorrow',
+            dark: custom.id,
+            custom: [custom]
+        };
         await createD1SiteSettingsWriter(db).saveTheme(settings);
         expect(await repository.theme()).toEqual(settings);
     });
