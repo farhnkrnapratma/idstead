@@ -5,6 +5,7 @@
 import type { RequestHandler } from './$types';
 import { adminServices } from '#lib/server/adminRequest.ts';
 import { apiError } from '#lib/server/apiError.ts';
+import { ADMIN_POST_PAGE_SIZE, parseAdminPostQuery } from '@idstead/domain/adminPostList.ts';
 
 export const GET: RequestHandler = async ({ request, url, platform }) => {
     const admin = await adminServices(request, url, platform, {
@@ -14,8 +15,17 @@ export const GET: RequestHandler = async ({ request, url, platform }) => {
     if (admin.response) return admin.response;
     const { service } = admin;
     try {
-        const posts = await service.adminPosts.posts.list();
-        return Response.json({ posts }, { headers: { 'Cache-Control': 'no-store' } });
+        const query = parseAdminPostQuery(url.searchParams);
+        const result = await service.adminPosts.posts.list(query);
+        return Response.json(
+            {
+                ...result,
+                page: query.page,
+                pageSize: ADMIN_POST_PAGE_SIZE,
+                totalPages: Math.max(1, Math.ceil(result.total / ADMIN_POST_PAGE_SIZE))
+            },
+            { headers: { 'Cache-Control': 'no-store' } }
+        );
     } catch (error) {
         console.error('Admin post list failed:', error);
         return apiError(503, 'BLOG_POSTS_UNAVAILABLE', 'Posts could not be loaded.');

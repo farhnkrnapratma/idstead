@@ -13,10 +13,12 @@ import {
     publicResponse
 } from '#lib/server/publicMetadata.ts';
 
+const LLMS_POST_LIMIT = 50;
+
 export const GET: RequestHandler = async ({ request, platform }) => {
     const [{ siteUrl, profile: author }, posts] = await Promise.all([
         readSite(platform),
-        readPublishedPosts()
+        readPublishedPosts(LLMS_POST_LIMIT)
     ]);
     const SITE_URL = siteUrl;
     const API_URL = apiUrl('', publicEnv.PUBLIC_API_BASE_URL);
@@ -59,6 +61,8 @@ Welcome to the LLM & AI Agent directory for ${authorName}'s developer portfolio.
 - [OpenPGP Public Key](${SITE_URL}/pgp.asc): ASCII-armored key that signs the resume, also discoverable through WKD.
 
 ## Posts (Markdown API)
+
+Recent posts, newest first, up to ${LLMS_POST_LIMIT}. The full catalog is in the JSON Blog Catalog below.
 
 `;
 

@@ -40,7 +40,7 @@ export async function readSite(platform?: unknown) {
     return { siteUrl, profile: site };
 }
 
-export async function readPublishedPosts() {
+export async function readPublishedPosts(limit = Number.POSITIVE_INFINITY) {
     const { blog } = publicRepositories();
     const posts: {
         id: string;
@@ -51,8 +51,10 @@ export async function readPublishedPosts() {
         updated_at: string | null;
     }[] = [];
     try {
-        for (let offset = 0; ; offset += 500) {
-            const page = await blog.listPublished({ limit: 500, offset });
+        for (;;) {
+            const size = Math.min(500, limit - posts.length);
+            if (size <= 0) break;
+            const page = await blog.listPublished({ limit: size, offset: posts.length });
             posts.push(
                 ...page.posts.map(post => ({
                     slug: post.slug,
@@ -63,7 +65,7 @@ export async function readPublishedPosts() {
                     id: post.id
                 }))
             );
-            if (page.posts.length < 500) break;
+            if (page.posts.length < size) break;
         }
     } catch {
         error(503, 'Published content is temporarily unavailable.');

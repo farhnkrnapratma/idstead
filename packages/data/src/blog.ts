@@ -9,6 +9,7 @@ import type {
     RecentComment
 } from '@idstead/domain/blog.ts';
 import type { BannerCredit, ContentLicenseId } from '@idstead/domain/contentLicense.ts';
+import type { PostSortField, SortDirection } from '@idstead/domain/blogList.ts';
 
 export interface PostSource {
     readonly kind: 'post-source';
@@ -28,6 +29,8 @@ export interface PostListOptions {
     limit?: number;
     offset?: number;
     search?: string;
+    tags?: string[];
+    sort?: { field: PostSortField; direction: SortDirection };
     pinnedFirst?: boolean;
 }
 
@@ -49,6 +52,7 @@ export interface ReadOptions {
 export interface BlogRepository {
     listPublished(options?: PostListOptions): Promise<PostPage<PublishedPost>>;
     listPublishedWithStats(options?: PostListOptions): Promise<PostPage<PublishedPostWithStats>>;
+    listPublishedTags(): Promise<string[]>;
     findPublished(reference: string): Promise<PostLookup<PublishedPost>>;
     getPublishedBySlug(slug: string): Promise<PublishedPost | null>;
     postStats(post: PublishedPost): Promise<PostStats>;

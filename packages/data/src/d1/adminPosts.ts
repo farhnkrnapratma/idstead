@@ -18,12 +18,14 @@ import type {
     PostOperationStore
 } from '../adminPosts';
 import { storedBannerCredit, storedPostLicense } from '@idstead/domain/contentLicense.ts';
+import { ADMIN_POST_PAGE_SIZE, type AdminPostSortField } from '@idstead/domain/adminPostList.ts';
 import { DataError } from '../errors';
 import { postMarkdownPath, postRenderPath } from '../paths';
 import {
     contentKey,
     flag,
     jsonStrings,
+    likePattern,
     readContent,
     type ContentBucket,
     type D1Like,
@@ -69,6 +71,16 @@ function operationFromRow(row: D1Row): PostOperation & Record<string, unknown> {
     };
 }
 
+const ADMIN_SEARCH =
+    "(p.title LIKE ?1 ESCAPE '\\' OR p.slug LIKE ?1 ESCAPE '\\' OR p.excerpt LIKE ?1 ESCAPE '\\')";
+const ADMIN_SORT_SQL: Record<AdminPostSortField, string> = {
+    date: 'p.created_at',
+    title: 'p.title COLLATE NOCASE',
+    status: 'p.published',
+    views: 'coalesce(s.view_count, 0)',
+    comments: '(SELECT count(*) FROM db_comments c WHERE c.post_id = p.id)'
+};
+
 export function createD1AdminPostStore(db: D1Like, bucket: ContentBucket): AdminPostStore {
     async function guarded<T>(operation: string, task: () => Promise<T>): Promise<T> {
         try {
@@ -79,44 +91,78 @@ export function createD1AdminPostStore(db: D1Like, bucket: ContentBucket): Admin
     }
 
     return {
-        list: () =>
+        list: query =>
             guarded('adminPosts.list', async () => {
-                const { results } = await db
-                    .prepare(
-                        `SELECT p.*, coalesce(s.view_count, 0) AS view_count, coalesce(s.helpful_yes, 0) AS helpful_yes,
+                const params: unknown[] = [];
+                const conditions: string[] = [];
+                if (query.search) {
+                    params.push(likePattern(query.search));
+                    conditions.push(ADMIN_SEARCH);
+                }
+                if (query.status !== 'all') {
+                    conditions.push(
+                        query.status === 'published' ? 'p.published = 1' : 'p.published = 0'
+                    );
+                }
+                if (query.tags.length) {
+                    const placeholders = query.tags.map(tag => {
+                        params.push(tag);
+                        return `?${params.length}`;
+                    });
+                    conditions.push(
+                        `EXISTS (SELECT 1 FROM json_each(p.tags) WHERE value IN (${placeholders.join(', ')}))`
+                    );
+                }
+                const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
+                const direction = query.sort.direction === 'asc' ? 'ASC' : 'DESC';
+                const order = `${ADMIN_SORT_SQL[query.sort.field]} ${direction}, p.public_id`;
+                const offset = (query.page - 1) * ADMIN_POST_PAGE_SIZE;
+                const [rows, count, tags] = await db.batch([
+                    db
+                        .prepare(
+                            `SELECT p.*, coalesce(s.view_count, 0) AS view_count, coalesce(s.helpful_yes, 0) AS helpful_yes,
                              coalesce(s.helpful_no, 0) AS helpful_no,
                              (SELECT count(*) FROM db_comments c WHERE c.post_id = p.id) AS comment_count
-                         FROM db_posts p LEFT JOIN db_post_stats s ON s.post_id = p.id
-                         ORDER BY p.created_at DESC`
+                         FROM db_posts p LEFT JOIN db_post_stats s ON s.post_id = p.id ${where}
+                         ORDER BY ${order} LIMIT ${ADMIN_POST_PAGE_SIZE} OFFSET ${offset}`
+                        )
+                        .bind(...params),
+                    db.prepare(`SELECT count(*) AS total FROM db_posts p ${where}`).bind(...params),
+                    db.prepare(
+                        'SELECT DISTINCT t.value AS tag FROM db_posts p, json_each(p.tags) t ORDER BY t.value COLLATE NOCASE'
                     )
-                    .all();
-                return results.map(
-                    (row): AdminPost => ({
-                        id: String(row.id),
-                        title: String(row.title),
-                        slug: String(row.slug),
-                        published: flag(row.published),
-                        publish_at: typeof row.publish_at === 'string' ? row.publish_at : null,
-                        pinned: flag(row.pinned),
-                        storage_path:
-                            typeof row.storage_path === 'string' ? row.storage_path : null,
-                        created_at: String(row.created_at),
-                        updated_at: typeof row.updated_at === 'string' ? row.updated_at : null,
-                        banner_version:
-                            typeof row.banner_version === 'string' ? row.banner_version : null,
-                        post_revision: Number(row.post_revision),
-                        excerpt: typeof row.excerpt === 'string' ? row.excerpt : null,
-                        tags: jsonStrings(row.tags),
-                        helpful_yes: Number(row.helpful_yes),
-                        helpful_no: Number(row.helpful_no),
-                        read_minutes:
-                            typeof row.read_time === 'number' && row.read_time > 0
-                                ? row.read_time
-                                : null,
-                        views_count: Number(row.view_count),
-                        comment_count: Number(row.comment_count)
-                    })
-                );
+                ]);
+                return {
+                    posts: rows.results.map(
+                        (row): AdminPost => ({
+                            id: String(row.id),
+                            title: String(row.title),
+                            slug: String(row.slug),
+                            published: flag(row.published),
+                            publish_at: typeof row.publish_at === 'string' ? row.publish_at : null,
+                            pinned: flag(row.pinned),
+                            storage_path:
+                                typeof row.storage_path === 'string' ? row.storage_path : null,
+                            created_at: String(row.created_at),
+                            updated_at: typeof row.updated_at === 'string' ? row.updated_at : null,
+                            banner_version:
+                                typeof row.banner_version === 'string' ? row.banner_version : null,
+                            post_revision: Number(row.post_revision),
+                            excerpt: typeof row.excerpt === 'string' ? row.excerpt : null,
+                            tags: jsonStrings(row.tags),
+                            helpful_yes: Number(row.helpful_yes),
+                            helpful_no: Number(row.helpful_no),
+                            read_minutes:
+                                typeof row.read_time === 'number' && row.read_time > 0
+                                    ? row.read_time
+                                    : null,
+                            views_count: Number(row.view_count),
+                            comment_count: Number(row.comment_count)
+                        })
+                    ),
+                    total: Number(count.results[0]?.total ?? 0),
+                    tags: tags.results.map(row => String(row.tag))
+                };
             }),
 
         get: (id: string) =>

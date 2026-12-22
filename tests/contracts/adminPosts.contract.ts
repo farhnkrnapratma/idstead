@@ -4,6 +4,7 @@
 
 import { describe, expect, test } from 'bun:test';
 import type { AdminPostStore, PostCleanupStore } from '../../packages/data/src/index.ts';
+import type { AdminPostListQuery } from '../../packages/domain/src/adminPostList.ts';
 
 export interface SeedAdminPost {
     id: string;
@@ -70,10 +71,55 @@ const ADMIN_POST_SEED: AdminPostSeed = {
     ]
 };
 
+const LIST_ALL: AdminPostListQuery = {
+    page: 1,
+    search: '',
+    status: 'all',
+    tags: [],
+    sort: { field: 'date', direction: 'desc' }
+};
+
 export function adminPostContract(name: string, factory: AdminPostStoresFactory) {
+    describe(`AdminPostStore paging contract: ${name}`, () => {
+        test('pages, searches, filters and sorts the post list on the server', async () => {
+            const posts = factory(ADMIN_POST_SEED).posts;
+            const past = await posts.list({ ...LIST_ALL, page: 2 });
+            expect(past).toEqual({ posts: [], total: 4, tags: expect.any(Array) });
+            const bySlug = await posts.list({ ...LIST_ALL, search: 'post-2' });
+            expect(bySlug.posts.map(item => item.slug)).toEqual(['post-2']);
+            expect((await posts.list({ ...LIST_ALL, search: 'no-such-post' })).total).toBe(0);
+            const drafts = await posts.list({ ...LIST_ALL, status: 'draft' });
+            expect(drafts.posts.every(item => !item.published)).toBe(true);
+            const published = await posts.list({ ...LIST_ALL, status: 'published' });
+            expect(published.posts.every(item => item.published)).toBe(true);
+            expect((await posts.list({ ...LIST_ALL, tags: ['no-such-tag'] })).total).toBe(0);
+            const oldest = await posts.list({
+                ...LIST_ALL,
+                sort: { field: 'date', direction: 'asc' }
+            });
+            expect(oldest.posts.map(item => item.slug)).toEqual([
+                'post-1',
+                'post-2',
+                'post-3',
+                'post-4'
+            ]);
+            const byViews = await posts.list({
+                ...LIST_ALL,
+                sort: { field: 'views', direction: 'desc' }
+            });
+            const views = byViews.posts.map(item => item.views_count);
+            expect(views).toEqual([...views].sort((a, b) => b - a));
+            const byTitle = await posts.list({
+                ...LIST_ALL,
+                sort: { field: 'title', direction: 'asc' }
+            });
+            const titles = byTitle.posts.map(item => item.title.toLowerCase());
+            expect(titles).toEqual([...titles].sort());
+        });
+    });
     describe(`AdminPostStore contract: ${name}`, () => {
         test('lists every post newest first with counts and read time', async () => {
-            const posts = await factory(ADMIN_POST_SEED).posts.list();
+            const { posts } = await factory(ADMIN_POST_SEED).posts.list(LIST_ALL);
             expect(posts.map(item => item.slug)).toEqual(['post-4', 'post-3', 'post-2', 'post-1']);
             const first = posts.find(item => item.id === uuid(1))!;
             expect(first).toMatchObject({
@@ -122,7 +168,9 @@ export function adminPostContract(name: string, factory: AdminPostStoresFactory)
             });
             const unpublished = await posts.setFlags(uuid(3), { published: false });
             expect(unpublished).toMatchObject({ status: 'updated', post: { published: false } });
-            expect((await posts.list()).find(item => item.id === uuid(3))!.published).toBe(false);
+            expect(
+                (await posts.list(LIST_ALL)).posts.find(item => item.id === uuid(3))!.published
+            ).toBe(false);
             expect(await posts.setFlags(uuid(9), { published: true })).toEqual({
                 status: 'not-found'
             });
@@ -142,7 +190,7 @@ export function adminPostContract(name: string, factory: AdminPostStoresFactory)
                 pendingMarkdown: []
             });
             expect(await posts.publishDue()).toEqual([uuid(5)]);
-            const listed = await posts.list();
+            const { posts: listed } = await posts.list(LIST_ALL);
             expect(listed.find(item => item.id === uuid(5))).toMatchObject({
                 published: true,
                 publish_at: null,

@@ -54,6 +54,16 @@ const posts = [
     }
 ];
 
+const listing = (overrides: Record<string, unknown> = {}) => ({
+    posts,
+    total: 2,
+    page: 1,
+    totalPages: 1,
+    tags: ['rust', 'svelte', 'tests'],
+    query: { page: 1, search: '', tags: [], sort: { field: 'date', direction: 'desc' } },
+    ...overrides
+});
+
 beforeEach(() => {
     (page as unknown as { url: URL }).url = new URL('https://example.com/blog');
     (page as { data: unknown }).data = {
@@ -72,32 +82,75 @@ afterEach(() => {
     document.body.innerHTML = '';
 });
 
-test('lists, searches and sorts the published posts', async () => {
+test('lists the server-paged posts and their count', async () => {
     mounted.push(
-        mount(BlogIndexPage, { target: document.body, props: { data: { posts } } as never })
+        mount(BlogIndexPage, { target: document.body, props: { data: listing() } as never })
     );
     await settle();
     expect(document.body.textContent).toContain('Alpha notes');
     expect(document.body.textContent).toContain('Showing 2 of 2 articles');
+    expect(document.querySelector('nav[aria-label="Pagination"]')).toBeNull();
+});
 
-    const search = document.querySelector<HTMLInputElement>(
-        'input[type="search"], input[name="q"]'
+test('shows the pagination and the filter state of a later page', async () => {
+    mounted.push(
+        mount(BlogIndexPage, {
+            target: document.body,
+            props: {
+                data: listing({
+                    total: 30,
+                    page: 2,
+                    totalPages: 3,
+                    query: {
+                        page: 2,
+                        search: 'alpha',
+                        tags: ['svelte'],
+                        sort: { field: 'views', direction: 'asc' }
+                    }
+                })
+            } as never
+        })
     );
-    if (search) {
-        search.value = 'alpha';
-        search.dispatchEvent(new Event('input', { bubbles: true }));
-        flushSync();
-        await settle();
-        search.value = '';
-        search.dispatchEvent(new Event('input', { bubbles: true }));
-        flushSync();
-        await settle();
-    }
-
-    for (const button of [...document.querySelectorAll<HTMLButtonElement>('button')].slice(0, 6)) {
+    await settle();
+    expect(document.body.textContent).toContain('Showing 2 of 30 articles');
+    expect(document.querySelector<HTMLInputElement>('input[type="search"]')?.value).toBe('alpha');
+    expect(document.querySelector('button[aria-label="Go to page 3"]')).not.toBeNull();
+    for (const button of [...document.querySelectorAll<HTMLButtonElement>('button')]) {
         button.click();
         flushSync();
     }
     await settle();
     expect(document.body.textContent).toContain('Alpha notes');
+}, 60000);
+
+test('explains an empty site and an empty filter result differently', async () => {
+    mounted.push(
+        mount(BlogIndexPage, {
+            target: document.body,
+            props: { data: listing({ posts: [], total: 0 }) } as never
+        })
+    );
+    await settle();
+    expect(document.body.textContent).toContain('No posts yet');
+    unmount(mounted.pop() as never);
+    document.body.innerHTML = '';
+    mounted.push(
+        mount(BlogIndexPage, {
+            target: document.body,
+            props: {
+                data: listing({
+                    posts: [],
+                    total: 0,
+                    query: {
+                        page: 1,
+                        search: 'zzz',
+                        tags: [],
+                        sort: { field: 'date', direction: 'desc' }
+                    }
+                })
+            } as never
+        })
+    );
+    await settle();
+    expect(document.body.textContent).toContain('No articles match these filters');
 }, 60000);

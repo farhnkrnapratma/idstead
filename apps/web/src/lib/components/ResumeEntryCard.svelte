@@ -86,7 +86,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 
     {#if tags.length > 0}
         <TagGroup class="mt-1.5">
-            {#each tags as t (t)}
+            {#each tags as t, index (index)}
                 <Tag
                     variant="neutral"
                     size="sm">
