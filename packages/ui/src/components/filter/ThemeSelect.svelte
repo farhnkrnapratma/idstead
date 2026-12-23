@@ -9,6 +9,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     import { buttonKey } from '../../shortcuts.ts';
     import { Moon, Sun, SunMoon } from '@lucide/svelte';
     import type { SchemeMode } from '@idstead/domain/colorSchemes.ts';
+    import { portal } from '../../utils/attachments';
     import { cn } from '../../utils/cn';
     import { popoverPosition } from '../../utils/popoverPosition';
     import Dropdown from '../Dropdown.svelte';
@@ -52,6 +53,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     let isOpen = $state(false);
     let openPickers = $state(0);
     let containerRef: HTMLDivElement | undefined = $state();
+    let popoverRef: HTMLDivElement | undefined = $state();
 
     const currentTheme = $derived(themeStore.current || theme);
     const currentMode = $derived(MODES.find(mode => mode.value === currentTheme) ?? MODES[2]);
@@ -82,7 +84,14 @@ SPDX-License-Identifier: AGPL-3.0-only
     }
 
     function handleWindowPointerDown(event: PointerEvent) {
-        if (isOpen && !openPickers && containerRef && !containerRef.contains(event.target as Node))
+        const target = event.target as Node;
+        if (
+            isOpen &&
+            !openPickers &&
+            containerRef &&
+            !containerRef.contains(target) &&
+            !popoverRef?.contains(target)
+        )
             close();
     }
 
@@ -143,13 +152,22 @@ SPDX-License-Identifier: AGPL-3.0-only
                 role="dialog"
                 aria-labelledby="theme-settings-heading"
                 data-shortcut-scope={SHORTCUT_SCOPE}
+                {@attach node => {
+                    popoverRef = node;
+                    return () => {
+                        popoverRef = undefined;
+                    };
+                }}
+                {@attach portal()}
                 {@attach modalShortcutScope}
                 {@attach popoverPosition({
                     placement: dropdownDirection === 'up' ? 'top-end' : 'bottom-end',
                     offset: 8,
-                    padding: 8
+                    padding: 8,
+                    strategy: 'fixed',
+                    anchor: containerRef
                 })}
-                class="absolute z-70 flex w-72 max-w-[calc(100vw-1.5rem)] flex-col popover-surface leading-normal">
+                class="fixed z-70 flex w-72 max-w-[calc(100vw-1.5rem)] flex-col popover-surface leading-normal">
                 <div class="flex flex-col gap-3 border-b border-line-subtle p-3">
                     <div class="flex items-center justify-between">
                         <span

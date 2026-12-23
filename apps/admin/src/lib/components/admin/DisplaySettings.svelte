@@ -16,20 +16,14 @@ SPDX-License-Identifier: AGPL-3.0-only
         isRelativeTimestamp
     } from '#lib/adminDateFormat.ts';
     import { adminDisplayStore } from '../../stores/adminDisplayStore.svelte.ts';
-    import { themeStore } from '@idstead/ui/stores/themeStore.svelte.ts';
     import { formatRelativeTime } from '@idstead/domain/formatters.ts';
-    import { CalendarClock, Moon, RotateCcwClock, Sparkles, Sun, SunMoon } from '@lucide/svelte';
+    import { CalendarClock, RotateCcwClock, Sparkles } from '@lucide/svelte';
     import Button from '@idstead/ui/components/Button.svelte';
     import Card from '@idstead/ui/components/Card.svelte';
     import Dropdown from '@idstead/ui/components/Dropdown.svelte';
     import FormSection from '@idstead/ui/layout/FormSection.svelte';
 
     const HOUR_MS = 60 * 60 * 1000;
-    const themes = [
-        { value: 'auto', label: 'System', icon: SunMoon },
-        { value: 'light', label: 'Light', icon: Sun },
-        { value: 'dark', label: 'Dark', icon: Moon }
-    ] as const;
     const modeIcons = {
         smart: Sparkles,
         absolute: CalendarClock,
@@ -71,39 +65,6 @@ SPDX-License-Identifier: AGPL-3.0-only
         { label: 'Chart axis', text: formatAdminDate(now, undefined, prefs.dateFormat, true) }
     ]);
 </script>
-
-<Card
-    variant="bordered"
-    class="border-line-subtle! bg-surface!">
-    <FormSection
-        title="Theme"
-        titleClass="type-card-title"
-        description="Choose how the site looks on this device. System follows your device theme."
-        bare>
-        {#snippet headerActions()}
-            <div
-                role="tablist"
-                aria-label="Theme"
-                class="inline-flex w-fit items-center overflow-hidden rounded-md border border-line-subtle bg-surface">
-                {#each themes as theme (theme.value)}
-                    <button
-                        type="button"
-                        role="tab"
-                        aria-selected={themeStore.current === theme.value}
-                        onclick={() => themeStore.apply(theme.value)}
-                        class="touch-target relative inline-flex h-7 cursor-pointer items-center gap-1.5 px-3 text-xs font-semibold transition-colors select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring {(
-                            themeStore.current === theme.value
-                        ) ?
-                            'bg-accent-strong text-on-accent shadow-xs'
-                        :   'text-fg-secondary hover:bg-surface-hover hover:text-fg'}">
-                        <theme.icon class="size-3.5" />
-                        {theme.label}
-                    </button>
-                {/each}
-            </div>
-        {/snippet}
-    </FormSection>
-</Card>
 
 <Card
     variant="bordered"

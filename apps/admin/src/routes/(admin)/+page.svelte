@@ -3521,20 +3521,30 @@ SPDX-License-Identifier: AGPL-3.0-only
                     {/if}
                 </Button>
 
-                <Button
-                    type="ghost"
-                    size="2xs"
-                    disabled={isLoggingOut}
-                    class="size-7 shrink-0 p-0 transition-opacity duration-150 ease-linear starting:opacity-0 {(
+                <div
+                    class="flex items-center gap-1 transition-opacity duration-150 ease-linear starting:opacity-0 {(
                         sidebarCollapsed
                     ) ?
                         'md:hidden'
-                    :   ''}"
-                    onclick={requestLogout}
-                    aria-label="Sign out"
-                    title="Sign out">
-                    <LogOut class="size-4" />
-                </Button>
+                    :   ''}">
+                    <ThemeSelect
+                        variant="ghost"
+                        size="2xs"
+                        dropdownDirection="up"
+                        class="hidden md:inline-flex"
+                        theme={themeStore.current}
+                        onThemeChange={themeStore.apply} />
+                    <Button
+                        type="ghost"
+                        size="2xs"
+                        disabled={isLoggingOut}
+                        class="size-7 shrink-0 p-0"
+                        onclick={requestLogout}
+                        aria-label="Sign out"
+                        title="Sign out">
+                        <LogOut class="size-4" />
+                    </Button>
+                </div>
             </div>
         </div>
     </aside>
