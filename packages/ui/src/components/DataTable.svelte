@@ -140,9 +140,9 @@ SPDX-License-Identifier: AGPL-3.0-only
                     {#each data as row, i (row.id ?? row.key ?? `${i}-${String(row[columns[0]?.key] ?? '')}`)}
                         <tr
                             class={cn(
-                                'transition-colors hover:bg-surface-hover',
+                                'transition-colors',
                                 onRowSelect
-                                    && 'cursor-pointer focus-visible:bg-surface-hover focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring',
+                                    && 'cursor-pointer hover:bg-surface-hover focus-visible:bg-surface-hover focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring',
                                 rowClass?.(row)
                             )}
                             tabindex={onRowSelect ? 0 : undefined}

@@ -36,7 +36,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 
 <div
     class={cn(
-        'flex flex-col gap-1.5 px-3.5 py-3 transition-all hover:bg-surface-hover/40 sm:gap-2 sm:px-6 sm:py-5',
+        'flex flex-col gap-1.5 px-3.5 py-3 sm:gap-2 sm:px-6 sm:py-5',
         className
     )}>
     <div class="block sm:inline-flex sm:justify-between">

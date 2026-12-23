@@ -11,11 +11,11 @@ SPDX-License-Identifier: AGPL-3.0-only
     interface Props {
         label: string;
         value: string;
-        onRemove?: () => void;
+        onRemove: () => void;
         class?: string;
     }
 
-    let { label, value, onRemove = () => {}, class: className = '' }: Props = $props();
+    let { label, value, onRemove, class: className = '' }: Props = $props();
 </script>
 
 <div
