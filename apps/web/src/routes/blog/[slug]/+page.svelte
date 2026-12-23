@@ -728,7 +728,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                                     'Other collaborators'
                                                 :   'Other collaborator'}
                                             </span>
-                                            {#each hiddenCollaborators as collab (collab)}
+                                            {#each hiddenCollaborators as collab, index (index)}
                                                 <a
                                                     href="https://github.com/{collab}"
                                                     target="_blank"

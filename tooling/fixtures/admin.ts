@@ -297,7 +297,7 @@ export function respond(url: URL, method: string) {
     const path = url.pathname.replace('/api/internal/admin/', '');
     const section = url.searchParams.get('section') ?? '';
     if (path === 'author') return snapshot;
-    if (path === 'posts/list') return { posts };
+    if (path === 'posts/list') return { posts, total: posts.length, totalPages: 1, tags: [] };
     if (path === 'legal') return legal;
     if (path === 'projects') return projects;
     if (path === 'workspace') return workspace(section, url.searchParams.get('id') ?? undefined);

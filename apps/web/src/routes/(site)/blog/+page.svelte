@@ -7,8 +7,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 <script lang="ts">
     import AuthorOgImage from '#app/components/AuthorOgImage.svelte';
     import { cn } from '@idstead/ui/utils/cn.ts';
-    import { onMount } from 'svelte';
-    import { SvelteSet } from 'svelte/reactivity';
+    import { goto } from '$app/navigation';
     import { page } from '$app/state';
     import { Rss, Quote } from '@lucide/svelte';
     import Tag from '@idstead/ui/components/Tag.svelte';
@@ -30,7 +29,6 @@ SPDX-License-Identifier: AGPL-3.0-only
         SearchResultCount,
         SortControl,
         Tooltip,
-        createFilterSortStore,
         sortMenuGroups,
         staggerChildren,
         type FilterMenuGroup
@@ -41,9 +39,6 @@ SPDX-License-Identifier: AGPL-3.0-only
 
     let { data } = $props();
 
-    const PAGE_SIZE = 10;
-
-    const posts = $derived(data.posts ?? []);
     const pageAuthor = $derived((page?.data as any)?.author);
     const authorName = $derived(pageAuthor?.name || '');
     const siteUrl = $derived((pageAuthor?.siteUrl || '').replace(/\/$/, ''));
@@ -51,9 +46,7 @@ SPDX-License-Identifier: AGPL-3.0-only
         `Articles on the things ${authorName || 'I'} ${authorName ? 'is' : 'am'} building, learning, and thinking about.`
     );
 
-    const filters = createFilterSortStore({ defaultSortField: 'date', defaultSortDir: 'desc' });
-
-    const POST_SORT_FIELDS = [
+    const SORT_OPTIONS = [
         { value: 'date', label: 'Date' },
         { value: 'views', label: 'Views' },
         { value: 'comments', label: 'Comments' },
@@ -61,79 +54,114 @@ SPDX-License-Identifier: AGPL-3.0-only
         { value: 'title', label: 'Title' }
     ];
 
-    const allTags = $derived.by(() => {
-        const set = new SvelteSet<string>();
-        for (const post of posts) post.tags?.forEach(tag => set.add(decodeHtmlEntities(tag)));
-        return Array.from(set);
+    interface ListState {
+        q: string;
+        tags: string[];
+        sort: string;
+        dir: 'asc' | 'desc';
+        page: number;
+    }
+
+    const current = $derived<ListState>({
+        q: data.query.search,
+        tags: data.query.tags,
+        sort: data.query.sort.field,
+        dir: data.query.sort.direction,
+        page: data.page
+    });
+    const hasFilters = $derived(
+        Boolean(current.q || current.tags.length || current.sort !== 'date' || current.dir !== 'desc')
+    );
+    const tagOptions = $derived(
+        (data.tags as string[]).map(tag => ({ value: tag, label: decodeHtmlEntities(tag) }))
+    );
+
+    function go(
+        changes: Partial<ListState>,
+        { replace = true, reset = false }: { replace?: boolean; reset?: boolean } = {}
+    ) {
+        const next = { ...current, ...changes };
+        const url = new URL(page.url.href);
+        url.search = '';
+        if (next.q) url.searchParams.set('q', next.q);
+        for (const tag of next.tags) url.searchParams.append('tag', tag);
+        if (next.sort !== 'date') url.searchParams.set('sort', next.sort);
+        if (next.dir !== 'desc') url.searchParams.set('dir', next.dir);
+        if (next.page > 1) url.searchParams.set('page', String(next.page));
+        void goto(`${url.pathname}${url.search}`, { replace, reset });
+    }
+
+    function toggleTag(tag: string) {
+        const tags = current.tags.includes(tag)
+            ? current.tags.filter(value => value !== tag)
+            : [...current.tags, tag];
+        go({ tags, page: 1 });
+    }
+
+    function setSort(field: string) {
+        go({ sort: field, dir: 'desc', page: 1 });
+    }
+
+    function toggleDirection() {
+        go({ dir: current.dir === 'asc' ? 'desc' : 'asc', page: 1 });
+    }
+
+    let searchDraft = $state('');
+    let requestedSearch: string | null = null;
+    let searchTimer: ReturnType<typeof setTimeout> | undefined;
+
+    function onSearchInput(value: string) {
+        searchDraft = value;
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+            requestedSearch = value.trim();
+            go({ q: requestedSearch, page: 1 });
+        }, 300);
+    }
+
+    function clearAll() {
+        clearTimeout(searchTimer);
+        searchDraft = '';
+        requestedSearch = '';
+        go({ q: '', tags: [], sort: 'date', dir: 'desc', page: 1 });
+    }
+
+    $effect(() => {
+        const q = data.query.search;
+        if (q !== requestedSearch) {
+            searchDraft = q;
+            requestedSearch = q;
+        }
+        return () => clearTimeout(searchTimer);
     });
 
-    const postMenuGroups = $derived<FilterMenuGroup[]>([
+    const activeChips = $derived(
+        current.tags.map(tag => ({
+            id: `tag:${tag}`,
+            type: 'tag',
+            value: tag,
+            label: `tag: ${decodeHtmlEntities(tag)}`
+        }))
+    );
+
+    const menuGroups = $derived<FilterMenuGroup[]>([
         {
             label: 'Tags',
             mode: 'multi',
-            options: allTags.map(t => ({ value: t, label: t })),
-            selected: filters.filters['tag'] || [],
-            onSelect: value => filters.toggleMultiFilter('tag', value),
+            options: tagOptions,
+            selected: current.tags,
+            onSelect: toggleTag,
             searchable: true,
             searchPlaceholder: 'Search tags...'
         },
         ...sortMenuGroups({
-            fields: POST_SORT_FIELDS,
-            field: filters.sort.field,
-            direction: filters.sort.direction,
-            onFieldChange: field => filters.setSort(field),
-            onDirectionToggle: () => filters.toggleSortDirection()
+            fields: SORT_OPTIONS,
+            field: current.sort,
+            direction: current.dir,
+            onFieldChange: setSort,
+            onDirectionToggle: toggleDirection
         })
     ]);
-
-    const filteredPosts = $derived.by(() => {
-        const query = filters.search.trim().toLowerCase();
-        const selectedTags = filters.filters['tag'] || [];
-        const direction = filters.sort.direction === 'asc' ? 1 : -1;
-        return posts
-            .filter(
-                post =>
-                    !query
-                    || post.title.toLowerCase().includes(query)
-                    || post.excerpt?.toLowerCase().includes(query)
-            )
-            .filter(post => !selectedTags.length || post.tags?.some(t => selectedTags.includes(t)))
-            .sort((a, b) => {
-                if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
-                switch (filters.sort.field) {
-                    case 'title':
-                        return a.title.localeCompare(b.title) * direction;
-                    case 'readingTime':
-                        return (
-                            (parseInt(a.read_time || '0', 10) - parseInt(b.read_time || '0', 10))
-                            * direction
-                        );
-                    case 'views':
-                        return ((a.views_count ?? 0) - (b.views_count ?? 0)) * direction;
-                    case 'comments':
-                        return ((a.comment_count ?? 0) - (b.comment_count ?? 0)) * direction;
-                    default:
-                        return (
-                            (new Date(a.created_at || 0).getTime()
-                                - new Date(b.created_at || 0).getTime())
-                            * direction
-                        );
-                }
-            });
-    });
-
-    const filterKey = $derived(JSON.stringify([filters.search, filters.filters, filters.sort]));
-    let pageSelection = $state({ key: '', page: 1 });
-    const currentPage = $derived(pageSelection.key === filterKey ? pageSelection.page : 1);
-    const totalPages = $derived(Math.max(1, Math.ceil(filteredPosts.length / PAGE_SIZE)));
-    const pageClamped = $derived(Math.min(currentPage, totalPages));
-    const visiblePosts = $derived(
-        filteredPosts.slice((pageClamped - 1) * PAGE_SIZE, pageClamped * PAGE_SIZE)
-    );
-
-    onMount(() => {
-        filters.parseFromUrl(new URL(window.location.href));
-    });
 </script>
 
 <svelte:head>
@@ -168,12 +196,11 @@ SPDX-License-Identifier: AGPL-3.0-only
 <AuthorOgImage author={pageAuthor} />
 
 {#snippet filterableTag(tag: string)}
-    {const isSelected = $derived(filters.filters['tag']?.includes(tag) ?? false)}
     <Tag
-        variant={isSelected ? 'accent-active' : 'accent'}
-        onclick={() => filters.toggleMultiFilter('tag', tag)}
-        aria-pressed={isSelected}
-        class={isSelected ? 'font-mono' : 'font-mono hover:bg-accent/15'}>
+        variant={current.tags.includes(tag) ? 'accent-active' : 'accent'}
+        onclick={() => toggleTag(tag)}
+        aria-pressed={current.tags.includes(tag)}
+        class={current.tags.includes(tag) ? 'font-mono' : 'font-mono hover:bg-accent/15'}>
         {decodeHtmlEntities(tag)}
     </Tag>
 {/snippet}
@@ -183,10 +210,10 @@ SPDX-License-Identifier: AGPL-3.0-only
         spacing="none"
         class={cn(
             'relative z-10 pt-6 pb-6 sm:pt-8 md:pb-8',
-            posts.length === 0 && 'flex flex-1 flex-col justify-center'
+            data.total === 0 && !hasFilters && 'flex flex-1 flex-col justify-center'
         )}>
         <PageContainer width="standard">
-            {#if posts.length === 0}
+            {#if data.total === 0 && !hasFilters}
                 <EmptyState
                     icon={Quote}
                     headingLevel={1}
@@ -220,67 +247,67 @@ SPDX-License-Identifier: AGPL-3.0-only
                 <div class="mb-6">
                     <FilterToolbar
                         title="Blog posts filter"
-                        mobileGroups={postMenuGroups}
-                        onClearFilters={() => filters.clearAllFilters()}>
+                        mobileGroups={menuGroups}
+                        onClearFilters={clearAll}>
                         {#snippet searchSlot()}
                             <Input
                                 type="search"
                                 placeholder="Search articles..."
-                                value={filters.search}
+                                value={searchDraft}
                                 oninput={e =>
-                                    filters.setSearch((e.target as HTMLInputElement).value)}
+                                    onSearchInput((e.target as HTMLInputElement).value)}
                                 keyboardShortcut={buttonKey('filterSearch')}
                                 shortcutLabel="Search articles"
                                 aria-label="Search articles" />
                         {/snippet}
 
                         {#snippet filterControlsSlot()}
-                            {#if allTags.length > 0}
+                            {#if tagOptions.length > 0}
                                 <Dropdown
                                     multiple
                                     searchable
                                     label="Tags"
-                                    options={allTags.map(t => ({ value: t, label: t }))}
-                                    value={filters.filters['tag'] || []}
-                                    onChange={val => filters.toggleMultiFilter('tag', val)} />
+                                    options={tagOptions}
+                                    value={current.tags}
+                                    onChange={toggleTag} />
                             {/if}
                         {/snippet}
 
                         {#snippet countSlot()}
                             <SearchResultCount
-                                count={filteredPosts.length}
-                                total={posts.length}
+                                count={data.posts.length}
+                                total={data.total}
                                 itemLabel="articles" />
                         {/snippet}
 
                         {#snippet sortSlot()}
                             <SortControl
-                                fields={POST_SORT_FIELDS}
-                                currentField={filters.sort.field}
-                                currentDirection={filters.sort.direction}
-                                onFieldChange={field => filters.setSort(field)}
-                                onDirectionToggle={() => filters.toggleSortDirection()} />
+                                fields={SORT_OPTIONS}
+                                currentField={current.sort}
+                                currentDirection={current.dir}
+                                onFieldChange={setSort}
+                                onDirectionToggle={toggleDirection} />
                         {/snippet}
 
                         {#snippet chipsSlot()}
                             <FilterChipGroup
-                                chips={filters.activeChips}
-                                onRemove={(type, val) => filters.removeFilter(type, val)}
-                                onClearAll={() => filters.clearAllFilters()} />
+                                chips={activeChips}
+                                onRemove={(type, value) => type === 'tag' && toggleTag(value)}
+                                onClearAll={clearAll} />
                         {/snippet}
                     </FilterToolbar>
                 </div>
 
-                {#if filteredPosts.length === 0}
+                {#if data.total === 0}
                     <FilterEmptyState
                         title="No articles match these filters"
                         description="Try adjusting your tag filters or search keyword."
-                        onClearFilters={() => filters.clearAllFilters()} />
+                        onClearFilters={clearAll} />
                 {:else}
                     <div
                         {@attach staggerChildren}
                         class="stagger-children relative z-0 mt-2 grid grid-cols-1 gap-4 sm:auto-rows-fr">
-                        {#each visiblePosts as post (post.id)}
+                        {#each data.posts as post (post.id)}
                             <ContentCard
                                 {...postCard(post, { banner: true })}
                                 headingTag="h2"
@@ -291,12 +318,14 @@ SPDX-License-Identifier: AGPL-3.0-only
                             </ContentCard>
                         {/each}
                     </div>
-                    <div class="mt-6">
-                        <Pagination
-                            page={pageClamped}
-                            {totalPages}
-                            onPageChange={p => (pageSelection = { key: filterKey, page: p })} />
-                    </div>
+                    {#if data.totalPages > 1}
+                        <div class="mt-6">
+                            <Pagination
+                                page={data.page}
+                                totalPages={data.totalPages}
+                                onPageChange={p => go({ page: p }, { replace: false, reset: true })} />
+                        </div>
+                    {/if}
                 {/if}
             {/if}
         </PageContainer>

@@ -191,6 +191,10 @@ export function cachedRepositories(
                 CACHE_TTL_SECONDS,
                 () => repos.blog.listPublished(listOptions)
             ),
+        listPublishedTags: () =>
+            remember(domain('blog'), 'blog.listPublishedTags', [], CACHE_TTL_SECONDS, () =>
+                repos.blog.listPublishedTags()
+            ),
         listPublishedWithStats: listOptions =>
             remember(
                 domain('blog'),

@@ -124,10 +124,21 @@ describe('admin post routes', () => {
     });
 
     test('lists posts and reports a failed list as unavailable', async () => {
-        admin.service = { adminPosts: { posts: { list: async () => [{ id: 'p1' }] } } };
+        admin.service = {
+            adminPosts: {
+                posts: { list: async () => ({ posts: [{ id: 'p1' }], total: 1, tags: [] }) }
+            }
+        };
         const listed = await postList.GET(get('posts/list') as any);
         expect(listed.status).toBe(200);
-        expect(await json(listed)).toEqual({ posts: [{ id: 'p1' }] });
+        expect(await json(listed)).toEqual({
+            posts: [{ id: 'p1' }],
+            total: 1,
+            tags: [],
+            page: 1,
+            pageSize: 4,
+            totalPages: 1
+        });
 
         admin.service = {
             adminPosts: {

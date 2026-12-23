@@ -879,10 +879,15 @@ export function createD1AdminActivityStore(db: D1Like): AdminActivityStore {
                          WHERE ${INBOX_FILTERS} AND ${after.clause} ORDER BY ${inboxOrder(query)} LIMIT 21`,
                         ...params
                     ),
-                    first(
-                        `SELECT count(*) AS total FROM db_admin_notification_items WHERE ${INBOX_FILTERS}`,
-                        ...params.slice(0, 3)
-                    ),
+                    query.query === '' && query.type === 'all'
+                        ? first(
+                              "SELECT count(*) AS total FROM db_admin_notifications WHERE dismissed_at IS NULL AND (?1 = 'all' OR (?1 = 'read') = (read_at IS NOT NULL))",
+                              query.read
+                          )
+                        : first(
+                              `SELECT count(*) AS total FROM db_admin_notification_items WHERE ${INBOX_FILTERS}`,
+                              ...params.slice(0, 3)
+                          ),
                     first(
                         'SELECT count(*) AS total FROM db_admin_notifications WHERE dismissed_at IS NULL AND read_at IS NULL'
                     )
