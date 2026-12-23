@@ -181,6 +181,26 @@ test('signing out asks first, then leaves for the Access logout', async () => {
     expect(window.location.pathname).toBe('/cdn-cgi/access/logout');
 });
 
+test('the sidebar theme menu switches this device between dark and light', async () => {
+    await openAdmin('');
+    sidebar().querySelector<HTMLButtonElement>('button[aria-haspopup="dialog"]')?.click();
+    await settle();
+    const mode = (index: number) =>
+        document.querySelector<HTMLButtonElement>(
+            `[role="dialog"] [aria-label="Appearance"] button:nth-child(${index})`
+        );
+
+    mode(2)?.click();
+    await settle();
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+    expect(localStorage.getItem('theme')).toBe('dark');
+
+    mode(1)?.click();
+    await settle();
+    expect(document.documentElement.classList.contains('dark')).toBe(false);
+    expect(localStorage.getItem('theme')).toBe('light');
+});
+
 function button(name: string) {
     const found = [...document.querySelectorAll<HTMLButtonElement>('button')].find(
         element => element.textContent?.trim() === name

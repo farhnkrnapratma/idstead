@@ -133,6 +133,12 @@ describe('ThemeSelect', () => {
         const dialog = document.querySelector('[role="dialog"]');
         expect(dialog?.textContent).toContain('Light theme');
         expect(dialog?.querySelector('#theme-dark')?.textContent).toContain('GitHub Dark');
+        expect(dialog?.parentElement).toBe(document.body);
+        dialog
+            ?.querySelector('[aria-label="Appearance"]')
+            ?.dispatchEvent(new window.PointerEvent('pointerdown', { bubbles: true }));
+        await settle();
+        expect(document.querySelector('[role="dialog"]')).toBe(dialog);
 
         click('[aria-label="Appearance"] button:nth-child(2)');
         expect(themeStore.current).toBe('dark');
