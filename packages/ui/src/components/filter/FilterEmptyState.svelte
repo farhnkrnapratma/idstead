@@ -12,7 +12,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     interface Props {
         title?: string;
         description?: string;
-        onClearFilters?: () => void;
+        onClearFilters: () => void;
         clearLabel?: string;
         class?: string;
     }
@@ -20,7 +20,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     let {
         title = 'No results found',
         description = 'No items match the selected filters or search query.',
-        onClearFilters = () => {},
+        onClearFilters,
         clearLabel = 'Clear filters',
         class: className = ''
     }: Props = $props();

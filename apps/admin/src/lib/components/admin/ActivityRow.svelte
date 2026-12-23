@@ -46,9 +46,8 @@ SPDX-License-Identifier: AGPL-3.0-only
     class={cn(
         'group relative flex min-w-0 items-start gap-3 px-3 py-2 font-sans transition-colors',
         bordered && 'rounded-md border border-line-subtle',
-        unread ?
-            'bg-notification-unread hover:bg-notification-unread-hover'
-        :   'bg-surface hover:bg-surface-hover'
+        unread ? 'bg-notification-unread' : 'bg-surface',
+        onSelect && (unread ? 'hover:bg-notification-unread-hover' : 'hover:bg-surface-hover')
     )}>
     {#if onSelect}
         <button

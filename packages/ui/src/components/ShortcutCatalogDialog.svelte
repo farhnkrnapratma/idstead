@@ -99,7 +99,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 
 {#snippet row(label: string, combo: string, leader = true)}
     <div
-        class="flex min-w-0 items-center justify-between gap-3 rounded-sm px-2 py-1 text-xs text-fg-secondary transition-colors hover:bg-surface-hover hover:text-fg">
+        class="flex min-w-0 items-center justify-between gap-3 rounded-sm px-2 py-1 text-xs text-fg-secondary">
         <span class="min-w-0 truncate">{label}</span>
         <ShortcutBadge
             {combo}

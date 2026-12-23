@@ -20,16 +20,16 @@ SPDX-License-Identifier: AGPL-3.0-only
 
     interface Props {
         chips: ChipItem[];
-        onRemove?: (type: string, value: string) => void;
-        onClearAll?: () => void;
+        onRemove: (type: string, value: string) => void;
+        onClearAll: () => void;
         clearAllLabel?: string;
         class?: string;
     }
 
     let {
         chips = [],
-        onRemove = () => {},
-        onClearAll = () => {},
+        onRemove,
+        onClearAll,
         clearAllLabel = 'Clear',
         class: className = ''
     }: Props = $props();

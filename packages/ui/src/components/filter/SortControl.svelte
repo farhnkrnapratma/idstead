@@ -23,7 +23,7 @@ SPDX-License-Identifier: AGPL-3.0-only
         currentField: string;
         currentDirection: 'asc' | 'desc';
         onFieldChange?: (field: string) => void;
-        onDirectionToggle?: () => void;
+        onDirectionToggle: () => void;
         size?: 'sm' | 'md';
         labelPrefix?: string;
         fullWidth?: boolean;

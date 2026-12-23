@@ -99,6 +99,34 @@ test('stats grid renders each variant with optional actions and ratios', async (
     expect(document.body.textContent).toContain('Views');
 });
 
+test('stats grid renders a button only for stats with an action', async () => {
+    for (const variant of ['compact', 'funding']) {
+        let clicks = 0;
+        const target = document.body.appendChild(document.createElement('div'));
+        mounted.push(
+            mount(StatsGrid, {
+                target,
+                props: {
+                    variant,
+                    stats: [
+                        { label: 'Views', value: '12' },
+                        { label: 'Posts', value: '3', onclick: () => clicks++ }
+                    ]
+                } as never
+            })
+        );
+        await settle();
+        const buttons = [...target.querySelectorAll<HTMLButtonElement>('button')];
+        expect(buttons.map(button => button.textContent?.includes('Posts'))).toEqual([true]);
+        const plain = target.querySelector('[role="group"]');
+        expect(plain?.textContent).toContain('Views');
+        expect(plain?.className).not.toContain('cursor-pointer');
+        buttons[0]?.click();
+        flushSync();
+        expect(clicks).toBe(1);
+    }
+});
+
 test('pagination moves between pages and clamps at the edges', async () => {
     const changes: number[] = [];
     mounted.push(

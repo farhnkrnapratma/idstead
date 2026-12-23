@@ -181,7 +181,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                 <CommandSectionHeading label="Search filters" />
                 <div class="space-y-0.5 text-2xs">
                     <div
-                        class="flex items-center justify-between gap-3 rounded-md px-2 py-1.5 transition-colors hover:bg-surface-hover/70">
+                        class="flex items-center justify-between gap-3 rounded-md px-2 py-1.5">
                         <div class="flex min-w-0 items-center gap-2">
                             <div
                                 class="flex size-6 shrink-0 items-center justify-center text-fg-secondary select-none">
@@ -196,7 +196,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                         <span class="font-mono text-3xs text-fg-accent">Aa</span>
                     </div>
                     <div
-                        class="flex items-center justify-between gap-3 rounded-md px-2 py-1.5 transition-colors hover:bg-surface-hover/70">
+                        class="flex items-center justify-between gap-3 rounded-md px-2 py-1.5">
                         <div class="flex min-w-0 items-center gap-2">
                             <div
                                 class="flex size-6 shrink-0 items-center justify-center text-fg-secondary select-none">
@@ -211,7 +211,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                         <span class="font-mono text-3xs text-fg-accent">ab</span>
                     </div>
                     <div
-                        class="flex items-center justify-between gap-3 rounded-md px-2 py-1.5 transition-colors hover:bg-surface-hover/70">
+                        class="flex items-center justify-between gap-3 rounded-md px-2 py-1.5">
                         <div class="flex min-w-0 items-center gap-2">
                             <div
                                 class="flex size-6 shrink-0 items-center justify-center text-fg-secondary select-none">
