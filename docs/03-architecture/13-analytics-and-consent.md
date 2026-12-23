@@ -37,7 +37,7 @@ sequenceDiagram
 - **Table:** `db_site_settings` (`key` = `analytics`, `value` = JSON up to 2048 bytes). No row means None. Saving bumps the `site` generation in `db_cache_generations`, so cached reads refresh at once.
 - **Admin endpoint:** `GET`/`POST /api/internal/admin/site-settings/analytics`, behind `blogAdmin`. A rejected field answers `400 SITE_SETTINGS_INVALID` with the field name in `details`. Saving writes the activity log entry `settings.analytics` (category `settings`).
 - **Public API:** `GET /v1/analytics` returns `{ enabled, provider, name, cookies }` without IDs, tokens or URLs ([API](../04-api/01-v1/README.md)).
-- **MDRS:** legal pages read the same facts from `GET /v1/analytics` with `get()`, so they can describe the active provider with `:::if` and `${if}` ([Live data](../08-mdrs/02-extensions/14-live-data.md)).
+- **MDRS:** legal pages read the same facts from `GET /v1/analytics` with `get()`, so they can describe the active provider with `:::if` and `${if}` ([MDRS live data](../08-mdrs/README.md)).
 - The data export includes the setting, and delete-all clears it.
 
 ## Web request

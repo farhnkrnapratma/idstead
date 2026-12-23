@@ -21,7 +21,7 @@ The analytics the site loads, as chosen in the admin ([Analytics and consent](..
 curl "https://api.example.com/v1/analytics"
 ```
 
-MDRS pages read its fields with `get('https://api.example.com/v1/analytics', '.provider')` and similar calls ([Live data](../../08-mdrs/02-extensions/14-live-data.md)).
+MDRS pages read its fields with `get('https://api.example.com/v1/analytics', '.provider')` and similar calls ([MDRS live data](../../08-mdrs/README.md)).
 
 ## Errors
 

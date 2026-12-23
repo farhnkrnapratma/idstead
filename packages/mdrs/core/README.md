@@ -34,4 +34,4 @@ Only this is public. Everything else under `src/` is internal and may change.
 
 The package ships TypeScript source with extensionless relative imports, so a consumer has to bundle it: the Svelte apps list it in `ssr.noExternal` (`apps/web/vite.config.ts`, `apps/admin/vite.config.ts`), and wrangler bundles it for the API and jobs Workers.
 
-The language is documented in [docs/08-mdrs](../../../docs/08-mdrs/README.md). `bun run check` type-checks the package on its own (strict `tsc`); `tests/mdrsDocsSnapshot.test.ts` pins the output of every documented example.
+The language is documented in the MDRS syntax guide in the mdrs repository, linked from [docs/08-mdrs](../../../docs/08-mdrs/README.md); the Rust renderer there is the reference engine. `bun run check` type-checks the package on its own (strict `tsc`); `tests/mdrsDocsSnapshot.test.ts` pins the output of every example in `tests/fixtures/mdrs-examples/`.

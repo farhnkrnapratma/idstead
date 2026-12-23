@@ -8,7 +8,7 @@ import { describe, expect, test } from 'bun:test';
 
 const root = resolve(import.meta.dir, '..');
 const docs = join(root, 'docs');
-const EXEMPT = new Set(['README.md', 'SHOWCASE.md']);
+const EXEMPT = new Set(['README.md']);
 const ENTRY_RE = /^(\d{2})-[a-z0-9]+(?:-[a-z0-9]+)*(\.md)?$/;
 const ROOT_FILES = ['README.md', 'CLAUDE.md', 'CONTRIBUTING.md', 'SECURITY.md'];
 
