@@ -52,13 +52,7 @@ Documentation for Idstead, a self-hostable personal site and identity home. The 
 
 ## 08 MDRS (Markdown syntax)
 
-[08-mdrs/](08-mdrs/README.md) documents MDRS, the Markdown Rich Syntax every post and legal page is written in. [SHOWCASE.md](08-mdrs/SHOWCASE.md) is a draft post that uses every feature. MDRS will move to its own repository; until then its documentation lives here.
-
-| Part | Covers |
-| --- | --- |
-| [01-markdown/](08-mdrs/README.md#part-1-standard-markdown) | Standard Markdown: headings, emphasis, links, lists, tables, code, footnotes, raw HTML |
-| [02-extensions/](08-mdrs/README.md#part-2-mdrs-extensions) | Frontmatter, directives, callouts, details, tabs, steps, code block options, task states, media, math, diagrams, charts, references, variables, live data, conditionals, escaping |
-| [03-reference/](08-mdrs/README.md#part-3-reference) | [Compatibility](08-mdrs/03-reference/01-compatibility.md), [rendering pipeline](08-mdrs/03-reference/02-rendering-pipeline.md), [styling](08-mdrs/03-reference/03-styling.md), [roadmap](08-mdrs/03-reference/04-roadmap.md) |
+Posts and legal pages are written in MDRS, the Markdown Rich Syntax. Its syntax guide lives in the mdrs repository, whose Rust renderer is the reference engine; [08-mdrs/](08-mdrs/README.md) links to it.
 
 ## Related
 
@@ -69,6 +63,6 @@ Documentation for Idstead, a self-hostable personal site and identity home. The 
 
 - Describe what the code does now, and name the source files so the next editor can re-verify.
 - Write for any instance: use `example.com` and the default resource names, never one particular site's domain or Worker names.
-- Name every file and folder under `docs/` with a three-digit position and a kebab-case name (`01-overview.md`, `02-configuration/`). Each folder counts from `001` with no gaps. Only `README.md` (the folder index) and `SHOWCASE.md` are exempt. To insert a page, renumber the ones after it and update their links. `tests/docsLayout.test.ts` checks the names, the numbering and every relative link and anchor.
+- Name every file and folder under `docs/` with a three-digit position and a kebab-case name (`01-overview.md`, `02-configuration/`). Each folder counts from `001` with no gaps. Only `README.md` (the folder index) is exempt. To insert a page, renumber the ones after it and update their links. `tests/docsLayout.test.ts` checks the names, the numbering and every relative link and anchor.
 - Check the Mermaid diagrams with `bunx @mermaid-js/mermaid-cli@11 -i <file> -o /tmp/out.md` before committing.
 - When an API route changes, update `packages/lib/src/openapi.ts`, `apps/api/src/README.md` and `docs/04-api/01-v1/` together.
