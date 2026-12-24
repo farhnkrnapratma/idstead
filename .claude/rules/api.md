@@ -3,7 +3,9 @@ paths:
     - apps/api/**
     - packages/lib/src/server/api/**
     - packages/lib/src/openapi.ts
-    - docs/04-api/**
+    - docs/03-reference/04-api-v1/**
+    - docs/03-reference/05-agent-registry-discovery.md
+    - docs/04-explanation/05-public-api.md
 ---
 
 # Public API (`apps/api`)
