@@ -40,7 +40,7 @@ These are declared in each app's `wrangler.jsonc`. See [deployment](../06-operat
 | `AI` | web, admin | Workers AI (`remote: true`) |
 | `API_RATE_LIMITER` | web (namespace 1001), api (namespace 1002), admin (namespace 1003) | Workers Rate Limiting, 60 requests / 60 s |
 | `NEWSLETTER_QUEUE` | admin | Queue producer for `idstead-newsletter` |
-| `ASSET_BUCKET` | web, admin, jobs | R2 bucket `assetBucket` from `idstead.jsonc`, default `idstead-assets` (`remote: true`): identity assets, banners, content images, resume. Wrapped by `packages/lib/src/server/r2.ts`. |
+| `ASSET_BUCKET` | web, admin, jobs | R2 bucket `assetBucket` from `idstead.jsonc`, default `idstead-assets`: identity assets, banners, content images, resume. Wrapped by `packages/lib/src/server/r2.ts`. |
 
 ## Worker secrets
 

@@ -29,10 +29,10 @@ Taken from each `wrangler.jsonc` (all of them use `compatibility_date 2025-06-28
 
 | Worker | Routes | Bindings and triggers |
 | --- | --- | --- |
-| `idstead-web` | `example.com`, `www.example.com` (custom domains) | `ASSETS` (static assets), `AI` (Workers AI, `remote: true`), `ASSET_BUCKET` (R2 bucket `idstead-assets`, `remote: true`), `ratelimits` `API_RATE_LIMITER` (namespace `1001`, 60 requests / 60 s), observability |
-| `idstead-admin` | `admin.example.com` | `ASSETS`, `AI` (`remote: true`), `ASSET_BUCKET` (`remote: true`), `ratelimits` `API_RATE_LIMITER` (namespace `1003`), queue producer `NEWSLETTER_QUEUE` → `idstead-newsletter`, observability |
+| `idstead-web` | `example.com`, `www.example.com` (custom domains) | `ASSETS` (static assets), `AI` (Workers AI, `remote: true`), `ASSET_BUCKET` (R2 bucket `idstead-assets`), `ratelimits` `API_RATE_LIMITER` (namespace `1001`, 60 requests / 60 s), observability |
+| `idstead-admin` | `admin.example.com` | `ASSETS`, `AI` (`remote: true`), `ASSET_BUCKET`, `ratelimits` `API_RATE_LIMITER` (namespace `1003`), queue producer `NEWSLETTER_QUEUE` → `idstead-newsletter`, observability |
 | `idstead-api` | `api.example.com` | `ratelimits` `API_RATE_LIMITER` (namespace `1002`), a `Text` rule for `**/*.md` (bundles `README.md`), observability |
-| `idstead-jobs` | none (`workers_dev: false`) | `ASSET_BUCKET` (`remote: true`), queue consumers on `idstead-newsletter` (`max_batch_size 10`, `max_retries 5`, `dead_letter_queue idstead-newsletter-dlq`) and `idstead-newsletter-dlq` (`max_retries 0`, reports to Sentry), cron `17 3 * * *`, `$app/env/*` alias to `packages/lib/src/server/workerAppEnv.ts`, observability |
+| `idstead-jobs` | none (`workers_dev: false`) | `ASSET_BUCKET`, queue consumers on `idstead-newsletter` (`max_batch_size 10`, `max_retries 5`, `dead_letter_queue idstead-newsletter-dlq`) and `idstead-newsletter-dlq` (`max_retries 0`, reports to Sentry), cron `17 3 * * *`, `$app/env/*` alias to `packages/lib/src/server/workerAppEnv.ts`, observability |
 
 R2 is bound as `ASSET_BUCKET` (the `assetBucket` from `idstead.jsonc`) on web, admin and jobs, and `packages/lib/src/server/r2.ts` wraps it. The Workers do not read the `R2_*` variables; only `scripts/migrate-cdn-layout.ts` uses them, through the S3 API (see [environment.md](../02-configuration/02-environment.md)).
 
