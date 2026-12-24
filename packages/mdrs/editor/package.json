@@ -21,7 +21,7 @@
         "@idstead/domain": "workspace:*",
         "@idstead/ui": "workspace:*",
         "@lucide/svelte": "^1.94.0",
-        "@mdrs/core": "workspace:*",
+        "@mdrs/core": "0.1.0-alpha.9",
         "@mdrs/dom": "workspace:*",
         "@mdrs/language-server": "^0.3.1",
         "highlight.js": "^11.13.0",

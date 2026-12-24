@@ -67,7 +67,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     import Dropdown from '@idstead/ui/components/Dropdown.svelte';
     import { focusScope } from '@idstead/ui/utils/focusScope.ts';
     import { shortcut } from '@idstead/ui/utils/shortcut.svelte.ts';
-    import { decodeHtmlEntities } from '@mdrs/core';
+    import { decodeHtmlEntities } from '@idstead/domain/entities.ts';
     import { toastStore } from '@idstead/ui/stores/toastStore.svelte.ts';
 
     interface Props {

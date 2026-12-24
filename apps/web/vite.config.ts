@@ -8,6 +8,7 @@ import adapter from '@sveltejs/adapter-cloudflare';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { sentrySvelteKit } from '@sentry/sveltekit/vite';
 import { bundledOpenTelemetryApiPlugin } from '../../tooling/vite/opentelemetry-api-plugin.ts';
+import { mdrsWasmPlugin } from '../../tooling/vite/mdrs-wasm-plugin.ts';
 import { webpWasmPlugin } from '../../tooling/vite/webp-wasm-plugin.ts';
 
 const ENV_DIR = '../..';
@@ -16,6 +17,7 @@ const LOCAL_STATE = '../../.wrangler/state';
 export default defineConfig({
     envDir: ENV_DIR,
     plugins: [
+        mdrsWasmPlugin(),
         webpWasmPlugin(),
         bundledOpenTelemetryApiPlugin(),
         sentrySvelteKit({

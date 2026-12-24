@@ -18,7 +18,7 @@ import { cleanupBlogAssets, putBanner } from '#lib/server/blogBannerStorage.ts';
 import { relocateMarkdownAssets, syncPostAssets } from '#lib/server/blogPostAssets.ts';
 import { cdnBaseUrl } from '#lib/cdn.ts';
 import { UUID_PATTERN } from '#lib/blogBanner.ts';
-import { validateDefineForSave } from '@mdrs/core';
+import { validateDefineForSave } from '@mdrs/core/lazy';
 import { fetchJson } from '#lib/server/mdrsFetch.ts';
 import { buildPostRender } from '#lib/server/postRender.ts';
 import { siteRenderOptions } from '#lib/mdrsOptions.ts';

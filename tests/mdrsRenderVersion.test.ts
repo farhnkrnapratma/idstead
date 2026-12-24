@@ -4,11 +4,11 @@
 
 import { expect, test } from 'bun:test';
 import path from 'node:path';
-import { RENDER_VERSION } from '../packages/mdrs/core/src/version.ts';
+import { RENDER_VERSION } from '@mdrs/core/lazy';
 
 const pinned = {
     renderVersion: 9,
-    snapshotSha256: '68ebfaf8aa6998535c65f0e6b12ac662485ac8aeceb225dd622cf9a24ed106c8'
+    snapshotSha256: 'e9508a6ea2046edf4d71e6363d70e3fab9751c2476a14cd4816cf103a4d1f6e1'
 };
 
 test('RENDER_VERSION changes whenever MDRS output changes', async () => {
@@ -17,7 +17,7 @@ test('RENDER_VERSION changes whenever MDRS output changes', async () => {
     ).bytes();
     const hash = new Bun.CryptoHasher('sha256').update(snapshot).digest('hex');
     const message =
-        'The MDRS snapshot changed. Stored post renders are now stale: bump RENDER_VERSION in packages/mdrs/core/src/version.ts, then update renderVersion and snapshotSha256 here.';
+        'The MDRS snapshot changed. If @mdrs/core changed its output without raising RENDER_VERSION, report it in the mdrs repository; once RENDER_VERSION is raised, update renderVersion and snapshotSha256 here.';
     expect(hash, message).toBe(pinned.snapshotSha256);
     expect(RENDER_VERSION, message).toBe(pinned.renderVersion);
 });

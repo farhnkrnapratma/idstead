@@ -3,9 +3,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { describe, expect, test } from 'bun:test';
-import { resolveDefines } from '../packages/mdrs/core/src/markdown';
-import type { JsonFetcher } from '../packages/mdrs/core/src/define';
-import { markdownToPlainText } from '../packages/mdrs/core/src/plainText';
+import { resolveDefines, resolveDefinesWithFetcher, markdownToPlainText } from '@mdrs/core/lazy';
+import type { JsonFetcher } from '@mdrs/core/lazy';
 
 const resolvers: JsonFetcher = async () => ({
     profile: { name: 'Ann Example', siteUrl: 'https://example.com' }
@@ -20,18 +19,18 @@ This policy covers **\${site}**, run by **\${name}**.`;
 
 describe('resolveDefines', () => {
     test('fills the variables and drops the define block', async () => {
-        expect(await resolveDefines(legal, resolvers)).toBe(
+        expect(await resolveDefinesWithFetcher(legal, resolvers)).toBe(
             'This policy covers **https://example.com**, run by **Ann Example**.'
         );
     });
 
     test('gives plain text without the define block or variable names', async () => {
-        const text = markdownToPlainText(await resolveDefines(legal, resolvers));
+        const text = markdownToPlainText(await resolveDefinesWithFetcher(legal, resolvers));
         expect(text).toBe('This policy covers https://example.com, run by Ann Example.');
         expect(text).not.toContain('get(');
     });
 
-    test('keeps code, escaped variables and verbatim blocks literal', async () => {
+    test('keeps code, escaped variables and literal blocks unresolved', async () => {
         const source = [
             ':::define',
             "name: get('https://api.example.com/v1/author', '.profile.name')",
@@ -43,11 +42,11 @@ describe('resolveDefines', () => {
             'const x = `${name}`;',
             '```',
             '',
-            ':::verbatim',
+            ':::literal',
             '${name}',
             ':::'
         ].join('\n');
-        expect(await resolveDefines(source, resolvers)).toBe(
+        expect(await resolveDefinesWithFetcher(source, resolvers)).toBe(
             [
                 'Hi Ann Example, write `${name}` or \\${name}.',
                 '',
@@ -55,7 +54,7 @@ describe('resolveDefines', () => {
                 'const x = `${name}`;',
                 '```',
                 '',
-                ':::verbatim',
+                ':::literal',
                 '${name}',
                 ':::'
             ].join('\n')
@@ -64,8 +63,8 @@ describe('resolveDefines', () => {
 
     test('keeps frontmatter and returns documents without a define block unchanged', async () => {
         const plain = '# Title\n\nCosts ${price}.';
-        expect(await resolveDefines(plain, resolvers)).toBe(plain);
-        expect(await resolveDefines(`---\ntitle: T\n---\n${legal}`, resolvers)).toBe(
+        expect(await resolveDefinesWithFetcher(plain, resolvers)).toBe(plain);
+        expect(await resolveDefinesWithFetcher(`---\ntitle: T\n---\n${legal}`, resolvers)).toBe(
             '---\ntitle: T\n---\nThis policy covers **https://example.com**, run by **Ann Example**.'
         );
     });

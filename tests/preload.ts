@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { GlobalRegistrator } from '@happy-dom/global-registrator';
+import { readFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { compileModule } from 'svelte/compiler';
 import { compileSvelteComponent } from '../tooling/svelteCompile.ts';
@@ -158,3 +159,26 @@ Bun.plugin({
         });
     }
 });
+
+const wasmModules = Object.fromEntries(
+    ['@mdrs/core/wasm', '@mdrs/core/sanitize/wasm'].map(specifier => [
+        specifier,
+        new WebAssembly.Module(readFileSync(Bun.resolveSync(specifier, import.meta.dir)))
+    ])
+);
+
+Bun.plugin({
+    name: 'mdrs-wasm',
+    setup(build) {
+        for (const [specifier, module] of Object.entries(wasmModules)) {
+            build.module(specifier, () => ({ exports: { default: module }, loader: 'object' }));
+            build.module(`${specifier}?url`, () => ({
+                exports: { default: module },
+                loader: 'object'
+            }));
+        }
+    }
+});
+
+const { loadMdrs } = await import('../packages/lib/src/server/mdrs.ts');
+await loadMdrs();

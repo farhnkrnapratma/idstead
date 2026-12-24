@@ -23,7 +23,7 @@
         "@idstead/lib": "workspace:*",
         "@idstead/ui": "workspace:*",
         "@lucide/svelte": "^1.94.0",
-        "@mdrs/core": "workspace:*",
+        "@mdrs/core": "0.1.0-alpha.9",
         "@mdrs/dom": "workspace:*",
         "@sentry/sveltekit": "^11.28.0",
         "highlight.js": "^11.13.0",

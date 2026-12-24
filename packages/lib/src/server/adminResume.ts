@@ -48,7 +48,7 @@ import {
     verifyKeyserver
 } from '#lib/server/openpgp.ts';
 import { apiError } from './apiError';
-import { decodeHtmlEntities } from '@mdrs/core';
+import { decodeHtmlEntities } from '@idstead/domain/entities.ts';
 import { deleteObjects, findAssetBucket } from './r2';
 
 const RESUME_PROJECT_LIMIT = 4;

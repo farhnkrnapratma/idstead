@@ -2,15 +2,18 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import type { RenderOptions } from '@mdrs/core';
+import type { RenderOptions } from '@mdrs/core/lazy';
 
 export function siteRenderOptions(siteUrl: string | null | undefined): RenderOptions {
     let url: URL;
     try {
         url = new URL(siteUrl ?? '');
     } catch {
-        return {};
+        return { diagrams: 'placeholder' };
     }
     const host = url.hostname.replace(/^www\./, '');
-    return { internalOrigins: [`${url.protocol}//${host}`, `${url.protocol}//www.${host}`] };
+    return {
+        diagrams: 'placeholder',
+        internalOrigins: [`${url.protocol}//${host}`, `${url.protocol}//www.${host}`]
+    };
 }

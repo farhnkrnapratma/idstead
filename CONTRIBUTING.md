@@ -43,7 +43,6 @@ By contributing you agree that your contribution is licensed under the license o
 | `packages/ui` |  | The design system (`@idstead/ui`): tokens, styles, UI primitives and stores. |
 | `packages/domain` |  | Pure helpers and types (`@idstead/domain`), including the instance configuration schema. |
 | `packages/data` |  | The server-only data layer (`@idstead/data`): repository ports and their adapters. |
-| `packages/mdrs/core` |  | The MDRS engine (`@mdrs/core`). |
 | `packages/mdrs/dom` |  | The browser side of MDRS (`@mdrs/dom`) and `mdrs.css`. |
 | `packages/mdrs/editor` |  | The Markdown editor (`@mdrs/editor`). |
 | `tooling/`, `scripts/` |  | Build tooling, Git hooks and one-off migration commands. |

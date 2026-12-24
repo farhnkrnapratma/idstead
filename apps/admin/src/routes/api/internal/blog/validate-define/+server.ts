@@ -5,7 +5,7 @@
 import type { RequestHandler } from './$types';
 import { apiError } from '#lib/server/apiError.ts';
 import { requireSameOriginAdmin } from '#lib/server/adminRequest.ts';
-import { validateDefineForSave } from '@mdrs/core';
+import { validateDefineForSave } from '@mdrs/core/lazy';
 import { fetchJson } from '#lib/server/mdrsFetch.ts';
 
 export const POST: RequestHandler = async ({ request, url, platform }) => {

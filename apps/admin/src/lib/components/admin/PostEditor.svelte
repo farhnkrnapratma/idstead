@@ -27,9 +27,10 @@ SPDX-License-Identifier: AGPL-3.0-only
         PillInput
     } from '@idstead/ui';
     import { MarkdownEditor } from '@mdrs/editor';
-    import { decodeHtmlEntities } from '@mdrs/core';
+    import { decodeHtmlEntities } from '@idstead/domain/entities.ts';
     import { Mail } from '@lucide/svelte';
-    import { importPostDocument, MAX_DOCUMENT_LENGTH, type ImportedPost } from '@mdrs/core';
+    import { importPostDocument, MAX_DOCUMENT_LENGTH, type ImportedPost } from '@mdrs/core/lazy';
+    import { loadMdrsEngine } from '@mdrs/dom/engine.ts';
     import BannerImageUpload from '../BannerImageUpload.svelte';
     import PostLicenseFields from './PostLicenseFields.svelte';
     import {
@@ -422,7 +423,8 @@ SPDX-License-Identifier: AGPL-3.0-only
             toastStore.error('That file is too large to import.');
             return;
         }
-        const imported = importPostDocument(await file.text());
+        const [text] = await Promise.all([file.text(), loadMdrsEngine()]);
+        const imported = importPostDocument(text);
         if (imported.body.length > MAX_DOCUMENT_LENGTH) {
             toastStore.error('That file is too large to import.');
             return;

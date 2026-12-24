@@ -3,8 +3,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { describe, expect, test } from 'bun:test';
-import { validateDefineForSave, type JsonFetcher } from '../packages/mdrs/core/src/define';
-import { resolveDefines } from '../packages/mdrs/core/src/markdown';
+import {
+    validateDefineForSave,
+    type JsonFetcher,
+    resolveDefinesWithFetcher
+} from '@mdrs/core/lazy';
 
 const URL = 'https://api.example.com/v1/data';
 const data = {
@@ -193,7 +196,7 @@ describe('MDRS expression operators', () => {
         ];
         for (const [expression, expected] of cases) {
             await resultOf(expression);
-            const rendered = await resolveDefines(
+            const rendered = await resolveDefinesWithFetcher(
                 `:::define\nv: ${expression}\n:::\n\n\${v}`,
                 resolvers
             );
@@ -207,7 +210,7 @@ describe('MDRS expression operators', () => {
 
 describe('get() values', () => {
     async function valueOf(expression: string) {
-        return resolveDefines(`:::define\nv: ${expression}\n:::\n\n\${v}`, resolvers);
+        return resolveDefinesWithFetcher(`:::define\nv: ${expression}\n:::\n\n\${v}`, resolvers);
     }
 
     test('returns strings, numbers and booleans selected with a jq-style path', async () => {

@@ -4,7 +4,7 @@
 
 import type { RequestHandler } from './$types';
 import { requireSameOriginAdmin } from '#lib/server/adminRequest.ts';
-import { DefineError, checkGetUrl } from '@mdrs/core';
+import { DefineError, checkGetUrl } from '@mdrs/core/lazy';
 import { apiError } from '#lib/server/apiError.ts';
 import { fetchJson } from '#lib/server/mdrsFetch.ts';
 

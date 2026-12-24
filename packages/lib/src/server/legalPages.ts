@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { error } from '@sveltejs/kit';
-import { prepareMarkdownPage } from '@mdrs/core';
+import { prepareMarkdownPageWithFetcher } from '@mdrs/core/lazy';
 import type { LegalSlug } from '@idstead/domain/legal.ts';
 import type { LegalPageData } from '../legalDefaults';
 import { siteRenderOptions } from '../mdrsOptions';
@@ -24,7 +24,7 @@ export async function getLegalPage(slug: string): Promise<LegalPageData> {
 export async function loadLegalPage(slug: LegalSlug, origin: string) {
     const pageData = await getLegalPage(slug);
     if (!pageData.content.trim()) error(404, 'Not found');
-    const { html, headings } = await prepareMarkdownPage(
+    const { html, headings } = await prepareMarkdownPageWithFetcher(
         pageData.content,
         fetchJson,
         siteRenderOptions(origin)

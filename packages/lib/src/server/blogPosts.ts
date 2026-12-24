@@ -12,7 +12,7 @@ import { publicPostFields, type PublicPostFields } from '@idstead/domain/blog.ts
 import { BLOG_PAGE_SIZE, type BlogListQuery } from '@idstead/domain/blogList.ts';
 import { formatReadTime } from '@idstead/domain/formatters.ts';
 import { estimateReadTime } from '@idstead/domain/readTime.ts';
-import { decodeHtmlEntities } from '@mdrs/core';
+import { decodeHtmlEntities } from '@idstead/domain/entities.ts';
 import { publicRepositories } from './repositories';
 
 export interface BlogPost extends PublicPostFields {

@@ -33,7 +33,7 @@ export interface EditorCommands {
     prefixLines(prefix: string): void;
     insertBlock(opening: string, closing?: string): void;
     insertDefine(): void;
-    insertVerbatim(): void;
+    insertLiteral(): void;
     undo(): void;
     redo(): void;
     cut(): void;
@@ -311,7 +311,7 @@ function blockGroups({ commands }: EditorMenuContext): EditorMenuGroup[] {
             title: 'Other',
             items: [
                 block('References', ':::references\n[^1]: Source\n\n:::'),
-                { label: 'Verbatim', run: () => commands.insertVerbatim() }
+                { label: 'Literal', run: () => commands.insertLiteral() }
             ]
         }
     ];

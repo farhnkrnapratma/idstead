@@ -5,6 +5,8 @@
 import { handleErrorWithSentry, replayIntegration } from '@sentry/sveltekit';
 import * as Sentry from '@sentry/sveltekit';
 import * as env from '$app/env/public';
+import type { ClientInit } from '@sveltejs/kit/hooks';
+import { loadMdrsSanitizer } from '@mdrs/dom/sanitizer.ts';
 
 if (!Sentry.getClient()) {
     Sentry.init({
@@ -18,5 +20,10 @@ if (!Sentry.getClient()) {
         dataCollection: {}
     });
 }
+
+export const init: ClientInit = () =>
+    loadMdrsSanitizer().catch(error => {
+        Sentry.captureException(error);
+    });
 
 export const handleError = handleErrorWithSentry();

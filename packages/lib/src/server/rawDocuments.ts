@@ -6,7 +6,7 @@ import { publicRepositories } from './repositories';
 import { fetchJson } from './mdrsFetch';
 import { getLegalPage } from '#lib/server/legalPages.ts';
 import { isValidPostSlug } from '@idstead/domain/slug.ts';
-import { markdownToPlainText, resolveDefines } from '@mdrs/core';
+import { markdownToPlainText, resolveDefinesWithFetcher } from '@mdrs/core/lazy';
 import { siteContentLicense } from './siteLicense';
 import {
     bannerCreditNotice,
@@ -44,7 +44,9 @@ async function postDocument(
     siteLicense: SiteLicense
 ) {
     const markdown = (await repositories.blog.readMarkdown(post.source)) ?? '';
-    const body = markdown ? await resolveDefines(markdown, fetchJson) : post.excerpt || '';
+    const body = markdown
+        ? await resolveDefinesWithFetcher(markdown, fetchJson)
+        : post.excerpt || '';
     const notice = [
         licenseNotice(resolvePostLicense(post.content_license, siteLicense)),
         post.banner_url ? bannerCreditNotice(post.banner_credit) : null
@@ -95,7 +97,7 @@ export async function publishedPostsMarkdown(fetchFn: typeof fetch, siteUrl: str
 export async function legalDocument(slug: string, format: DocumentFormat) {
     const page = await getLegalPage(slug);
     if (!page.content) return notFound();
-    const content = await resolveDefines(page.content, fetchJson);
+    const content = await resolveDefinesWithFetcher(page.content, fetchJson);
     if (format === 'txt') {
         const text = markdownToPlainText(content);
         return documentResponse(page.title ? `${page.title}\n\n${text}` : text, 'txt');

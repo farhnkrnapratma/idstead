@@ -9,13 +9,13 @@ This callout is shown as source.
 ````
 
 ```mdrs
-:::verbatim
+:::literal
 ${not_a_variable} $$not math$$ <b>not bold</b>
 :::
 ```
 
 ```mdrs
-::::verbatim
+::::literal
 :::note
 A callout shown as source.
 :::

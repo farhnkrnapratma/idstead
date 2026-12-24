@@ -3,11 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { describe, expect, test } from 'bun:test';
-import {
-    RENDER_VERSION,
-    unavailableFetcher,
-    usesLiveData
-} from '../packages/mdrs/core/src/index.ts';
+import { RENDER_VERSION, unavailableFetcher, usesLiveData } from '@mdrs/core/lazy';
 import {
     buildPostRender,
     parsePostRender,

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { formatMonthAbbrev } from '#lib/author.ts';
-import { decodeHtmlEntities } from '@mdrs/core';
+import { decodeHtmlEntities } from '@idstead/domain/entities.ts';
 
 export interface SkillGroup {
     category: string;

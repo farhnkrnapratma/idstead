@@ -12,7 +12,7 @@ import { reactiveValue } from './support/reactiveValue.svelte';
 interface CodeArea {
     insert(prefix: string, suffix?: string): void;
     insertBlock(opening: string, closing?: string): void;
-    insertVerbatim(): void;
+    insertLiteral(): void;
     insertDefine(): void;
     prefixLines(prefix: string): void;
     focus(): void;
@@ -116,9 +116,9 @@ test('every exported edit changes the text and keeps the selection', async () =>
     textarea.dispatchEvent(new Event('input', { bubbles: true }));
     flushSync();
     select(textarea, 0, textarea.value.length);
-    area.insertVerbatim();
+    area.insertLiteral();
     await settle();
-    expect(textarea.value.startsWith('::::verbatim\n:::tip')).toBe(true);
+    expect(textarea.value.startsWith('::::literal\n:::tip')).toBe(true);
     expect(textarea.value.endsWith(':::\n::::')).toBe(true);
 });
 

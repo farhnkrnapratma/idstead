@@ -31,7 +31,14 @@
         "$app/env/public": "../../packages/lib/src/server/workerAppEnv.ts"
     },
     "secrets": { "required": ["PUBLIC_SENTRY_DSN", "PUBLIC_SENTRY_ENVIRONMENT"] },
-    "rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": true }],
+    "rules": [
+        { "type": "Text", "globs": ["**/*.md"], "fallthrough": true },
+        {
+            "type": "CompiledWasm",
+            "globs": ["@mdrs/core/wasm", "@mdrs/core/sanitize/wasm"],
+            "fallthrough": true
+        }
+    ],
     "ratelimits": [
         {
             "name": "API_RATE_LIMITER",

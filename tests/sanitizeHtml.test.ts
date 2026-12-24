@@ -3,9 +3,14 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { describe, expect, test } from 'bun:test';
-import { sanitizeHtml, sanitizeUrl } from '../packages/mdrs/core/src/sanitize';
-import { renderMarkdown, renderMarkdownUnsafe } from '../packages/mdrs/core/src/markdown';
-import { injectHeadingIds, prefixHashLinks } from '../packages/mdrs/core/src/index';
+import {
+    sanitizeHtml,
+    sanitizeUrl,
+    renderMarkdown,
+    renderMarkdownUnsafe,
+    injectHeadingIds,
+    prefixHashLinks
+} from '@mdrs/core/lazy';
 
 const markdown = await Bun.file(new URL('./fixtures/markdown-demo.md', import.meta.url)).text();
 

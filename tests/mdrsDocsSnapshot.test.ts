@@ -48,11 +48,9 @@ const cases = markdownFiles.flatMap((file, fileIndex) =>
 let render: (markdown: string) => Promise<string>;
 
 beforeAll(async () => {
-    const markdown = await import('../packages/mdrs/core/src/markdown');
-    render = source =>
-        markdown.renderMarkdown(source, undefined, {
-            internalOrigins: ['https://my-site.example']
-        });
+    const { renderMarkdown } = await import('@mdrs/core/lazy');
+    const { siteRenderOptions } = await import('../packages/lib/src/mdrsOptions.ts');
+    render = async source => renderMarkdown(source, siteRenderOptions('https://my-site.example'));
 });
 
 describe('MDRS docs examples render unchanged', () => {

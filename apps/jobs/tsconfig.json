@@ -18,5 +18,5 @@
             "$app/env/public": ["../../packages/lib/src/server/workerAppEnv.ts"]
         }
     },
-    "include": ["src"]
+    "include": ["src", "../../packages/lib/src/mdrs-wasm.d.ts"]
 }

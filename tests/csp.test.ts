@@ -73,7 +73,7 @@ describe('content security policy', () => {
     });
 
     test('dangerous capabilities stay closed', () => {
-        expect(policy).not.toContain('unsafe-eval');
+        expect(policy).not.toContain("'unsafe-eval'");
         expect(directive('object-src')).toEqual(["'none'"]);
         expect(directive('frame-ancestors')).toEqual(["'none'"]);
         expect(directive('base-uri')).toEqual(["'self'"]);
@@ -91,8 +91,13 @@ describe('content security policy', () => {
         expect(directive('script-src')).toContain("'self'");
         const hashed = buildContentSecurityPolicy({ scriptHashes: ["'sha256-abc='"] });
         expect(hashed).toContain(
-            "script-src 'self' https://challenges.cloudflare.com https://api.dashboard.instatus.com 'unsafe-hashes' 'sha256-7dQwUgLau1NFCCGjfn9FsYptB6ZtWxJin6VohGIu20I=' 'sha256-abc='"
+            "script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://api.dashboard.instatus.com 'unsafe-hashes' 'sha256-7dQwUgLau1NFCCGjfn9FsYptB6ZtWxJin6VohGIu20I=' 'sha256-abc='"
         );
+    });
+
+    test('scripts may compile WebAssembly for the MDRS engine but never eval', () => {
+        expect(directive('script-src')).toContain("'wasm-unsafe-eval'");
+        expect(directive('script-src')).not.toContain("'unsafe-eval'");
     });
 
     test("allows only Svelte's image event replay handler by hash", () => {

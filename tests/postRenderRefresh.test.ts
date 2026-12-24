@@ -4,7 +4,7 @@
 
 import { describe, expect, test } from 'bun:test';
 import type { PostRenderStore, PostSource } from '../packages/data/src/index.ts';
-import { RENDER_VERSION, unavailableFetcher } from '../packages/mdrs/core/src/index.ts';
+import { RENDER_VERSION, unavailableFetcher } from '@mdrs/core/lazy';
 import { refreshPostRenders } from '../packages/lib/src/server/postRender.ts';
 
 const post = (n: number) =>

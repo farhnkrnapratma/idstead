@@ -4,7 +4,8 @@
 
 import { publicCommentAuthor, type PostStats, type PublicComment } from '@idstead/domain/blog.ts';
 import type { PublishedPost, Repositories } from '@idstead/data';
-import { markdownToPlainText } from '@mdrs/core';
+import { markdownToPlainText } from '@mdrs/core/lazy';
+import { loadMdrs } from '../mdrs';
 import { ApiRequestError, parseApiParams, parsePositiveInt, resolveOutput } from './params';
 import { jsonResponse, textResponse } from './responses';
 
@@ -206,7 +207,10 @@ export async function getBlogContent(ctx: ApiContext) {
     const output = resolveOutput(params, ctx.request, ['md', 'txt', 'json'], 'md');
     const post = await requirePost(ctx, params.get('id'));
     const markdown = await postMarkdown(ctx, post);
-    if (output === 'txt') return textResponse(markdownToPlainText(markdown), 'txt');
+    if (output === 'txt') {
+        await loadMdrs();
+        return textResponse(markdownToPlainText(markdown), 'txt');
+    }
     if (output === 'json')
         return jsonResponse({ id: post.id, slug: post.slug, title: post.title, content: markdown });
     return textResponse(markdown, 'md');

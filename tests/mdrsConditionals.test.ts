@@ -3,9 +3,14 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { describe, expect, test } from 'bun:test';
-import { renderMarkdown, resolveDefines } from '../packages/mdrs/core/src/markdown';
-import { validateDefineForSave, type JsonFetcher } from '../packages/mdrs/core/src/define';
-import { usesLiveData } from '../packages/mdrs/core/src/liveData';
+import {
+    resolveDefines,
+    renderMarkdownWithFetcher,
+    resolveDefinesWithFetcher,
+    validateDefineForSave,
+    type JsonFetcher,
+    usesLiveData
+} from '@mdrs/core/lazy';
 
 const ANALYTICS_URL = 'https://api.example.com/v1/analytics';
 
@@ -24,10 +29,13 @@ const resolvers: JsonFetcher = async url => {
 
 const a = (field: string) => `get('${ANALYTICS_URL}', '.${field}')`;
 
-const render = (markdown: string) => renderMarkdown(markdown, resolvers);
+const render = (markdown: string) => renderMarkdownWithFetcher(markdown, resolvers);
 
 async function value(expression: string, defines = '') {
-    return resolveDefines(`:::define\n${defines}v: ${expression}\n:::\n\n\${v}`, resolvers);
+    return resolveDefinesWithFetcher(
+        `:::define\n${defines}v: ${expression}\n:::\n\n\${v}`,
+        resolvers
+    );
 }
 
 describe('MDRS strings', () => {
@@ -99,22 +107,24 @@ describe(':::if blocks', () => {
     });
 
     test('resolveDefines and the HTML agree', async () => {
-        expect(await resolveDefines(policy, resolvers)).toBe('We use Umami, without cookies.');
+        expect(await resolveDefinesWithFetcher(policy, resolvers)).toBe(
+            'We use Umami, without cookies.'
+        );
     });
 
     test('falls through to nothing when no branch matches', async () => {
-        expect(await resolveDefines(':::if false\nhidden\n:::endif\nshown', resolvers)).toBe(
-            'shown'
-        );
+        expect(
+            await resolveDefinesWithFetcher(':::if false\nhidden\n:::endif\nshown', resolvers)
+        ).toBe('shown');
     });
 
     test('directives inside code stay literal', async () => {
         const source = '```mdrs\n:::if true\nx\n:::endif\n```';
-        expect(await resolveDefines(source, resolvers)).toBe(source);
+        expect(await resolveDefinesWithFetcher(source, resolvers)).toBe(source);
     });
 
     test('an unclosed block stays plain text from its opening line', async () => {
-        const output = await resolveDefines('before\n:::if true\nafter', resolvers);
+        const output = await resolveDefinesWithFetcher('before\n:::if true\nafter', resolvers);
         expect(output).toBe('before\n:::if true\nafter');
     });
 
@@ -149,7 +159,7 @@ describe('inline ${if}', () => {
 
     test('chooses a branch inside a sentence, with Markdown and variables', async () => {
         expect(
-            await resolveDefines(
+            await resolveDefinesWithFetcher(
                 `${defines}Analytics: \${if enabled}**on** (\${name})\${else}off\${endif}.`,
                 resolvers
             )
@@ -158,11 +168,13 @@ describe('inline ${if}', () => {
 
     test('supports elif and nesting', async () => {
         const source = `${defines}\${if provider == "ga4"}GA\${elif provider == 'umami'}U\${if cookies}+c\${endif}\${else}-\${endif}`;
-        expect(await resolveDefines(source, resolvers)).toBe('U');
+        expect(await resolveDefinesWithFetcher(source, resolvers)).toBe('U');
     });
 
     test('stays literal without a :::define block', async () => {
-        expect(await resolveDefines('${if true}x${endif}', resolvers)).toBe('${if true}x${endif}');
+        expect(await resolveDefinesWithFetcher('${if true}x${endif}', resolvers)).toBe(
+            '${if true}x${endif}'
+        );
     });
 
     test('stray and unclosed tags are errors', async () => {
@@ -176,7 +188,7 @@ describe('inline ${if}', () => {
 describe('get()', () => {
     test('a boolean drives an inline condition directly', async () => {
         expect(
-            await resolveDefines(
+            await resolveDefinesWithFetcher(
                 `:::define\nn: 1\n:::\n\n\${if ${a('cookies')}}cookies\${else}none\${endif}`,
                 resolvers
             )
@@ -189,7 +201,7 @@ describe('get()', () => {
             calls++;
             return resolvers(url);
         };
-        await resolveDefines(
+        await resolveDefinesWithFetcher(
             `:::define\nx: ${a('name')}\ny: ${a('provider')}\n:::\n\n:::if ${a('enabled')}\n\${x} \${y}\n:::endif`,
             counting
         );

@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { DefineError, checkGetUrl } from '@mdrs/core';
+import { DefineError, checkGetUrl } from '@mdrs/core/lazy';
 
 const MAX_JSON_BYTES = 256_000;
 const TIMEOUT_MS = 5000;
