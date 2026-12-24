@@ -11,6 +11,7 @@ This guide is for people who change Idstead itself: set it up locally, run the c
 - [Tooling](#tooling)
 - [Branches](#branches)
 - [Commits](#commits)
+- [Releases](#releases)
 - [Writing docs](#writing-docs)
 - [Before you push](#before-you-push)
 - [Rules of thumb](#rules-of-thumb)
@@ -242,10 +243,11 @@ Biome enforces these import boundaries: the GritQL plugins in `tooling/biome/` (
 
 ## Branches
 
-This repo uses [git-flow-next](https://git-flow.sh/) with the classic preset. The config lives in `.git/config`. On a fresh clone, run:
+This repo uses [git-flow-next](https://git-flow.sh/) with the classic preset. The shared settings (tag prefix `v`, signed tags and tag messages) are in `.gitflow`. On a fresh clone, run:
 
 ```sh
 git-flow init --preset=classic --defaults --main main
+git-flow config sync
 ```
 
 | Branch | From | Merges into | Notes |
@@ -264,6 +266,17 @@ git-flow init --preset=classic --defaults --main main
     ```sh
     printf '%s' "docs: add v1 API reference" | bunx commitlint
     ```
+
+## Releases
+
+Versions are zero-based semver with dotted pre-release ids (`0.1.0-alpha.1`, then `-beta.N`, `-rc.N`, `0.1.0`). Each release raises exactly one number, and a release tag must fall on a later calendar day (Asia/Jakarta) than the previous one; hotfixes are exempt.
+
+1. Collect user-facing changes under `## [Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md) ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/)) as they land on `develop`.
+2. On the release branch, move them under `## [<version>] - <YYYY-MM-DD>`, dated the day the tag is created.
+3. Tag `main` after the merge with an annotated, GPG-signed tag: `git-flow release finish` and `git-flow hotfix finish` sign it and write the message from `.gitflow` (`chore(release): <version>` or `hotfix: <version>`). By hand: `git tag -s v<version> -m "chore(release): <version>"`.
+4. Push the tag. CircleCI's `release-gate` job checks the signature against [`KEYS`](KEYS), the version step, the date and the changelog section, then `github-release` publishes that section as the GitHub release.
+
+`main` deploys on push, so the gate checks the tag after the deploy; run `bun tooling/release-gate.ts v<version>` locally before pushing the tag. A hotfix is exempt from the date rule only when the tag message starts with `hotfix:` and the tagged commit's message contains `hotfix/<name>`: when a hotfix pull request is squash-merged, keep `hotfix/<name>` in the squash commit body.
 
 ## Writing docs
 
