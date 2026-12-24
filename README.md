@@ -2,44 +2,95 @@
 <p align="center">A self-hostable personal site and identity home: profile, blog, projects, resume, funding and contact pages, an admin portal and a public API, running on Cloudflare Workers.</p>
 <p align="center"><a href="https://fkp.my.id/">Live example</a></p>
 
-[![CircleCI](https://dl.circleci.com/status-badge/img/circleci/stZqvYiNAK17m5zy7ERCb/BDLW7JXAHEyjA2xUDLSUa5/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/circleci/stZqvYiNAK17m5zy7ERCb/BDLW7JXAHEyjA2xUDLSUa5/tree/main) [![codecov](https://codecov.io/gh/farhnkrnapratma/idstead/graph/badge.svg)](https://codecov.io/gh/farhnkrnapratma/idstead) [![Conventional Commits](https://img.shields.io/badge/Conventional_Commits-1.0.0-fe5196?logo=conventionalcommits&logoColor=white)](https://www.conventionalcommits.org) [![Built with Nix](https://img.shields.io/badge/built_with-Nix-5277C3?logo=nixos&logoColor=white)](https://nixos.org) [![Checked with Biome](https://img.shields.io/badge/Checked_with-Biome-60a5fa?style=flat&logo=biome)](https://biomejs.dev) ![License](https://img.shields.io/badge/license-AGPL--3.0--only-blue)
+[![CircleCI](https://dl.circleci.com/status-badge/img/circleci/stZqvYiNAK17m5zy7ERCb/BDLW7JXAHEyjA2xUDLSUa5/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/circleci/stZqvYiNAK17m5zy7ERCb/BDLW7JXAHEyjA2xUDLSUa5/tree/main) [![codecov](https://codecov.io/gh/farhnkrnapratma/idstead/graph/badge.svg)](https://codecov.io/gh/farhnkrnapratma/idstead) ![License](https://img.shields.io/badge/license-AGPL--3.0--only-blue)
 
 ---
 
-> **Warning:** Idstead is being extracted from a personal site and is not ready for other deployments yet. Data lives in Cloudflare D1 and R2, and Cloudflare Access guards the admin. Expect breaking changes until the first release.
+Idstead gives one person a complete web presence on their own domain, with no server to run: a site, a blog, an admin portal and a public API, all on Cloudflare Workers. Every piece of content lives in the database, so you set it up once and edit everything in the admin.
 
-## Features
+> **Note:** Idstead is being extracted from a personal site. Expect breaking changes before the first release.
 
-- **Public site:** profile homepage, `/blog`, `/projects`, `/resume`, `/funding`, `/contact` and legal pages.
-- **Blog in [MDRS](docs/08-mdrs/README.md):** a Markdown superset with callouts, tabs, math, diagrams and live data; search, comments, feedback and a newsletter.
-- **Machine-readable output:** `.md` and `.txt` twins, Atom feed, sitemap, `llms.txt` and `.well-known` documents.
-- **Public REST API** (`/v1`, read-only) with an OpenAPI description.
-- **Admin portal** behind Cloudflare Access: post editor, moderation, profile, resume, legal pages, analytics and theme settings.
-- **Identity home:** WebFinger, avatars by email hash and an OpenID Connect provider ([identity provider](docs/03-architecture/12-identity-provider.md)).
-- **Visitor controls:** light, dark or system mode with base16 color schemes, font scale, reduced motion, higher contrast and a dyslexia-friendly font.
+## Example
 
-All personal content lives in the database, so one codebase serves any number of sites.
+Every instance serves its posts, profile and resume through a read-only API:
+
+```sh
+curl "https://api.example.com/v1/blog?limit=1"
+```
+
+Output, formatted:
+
+```json
+{
+    "data": [
+        {
+            "id": "c2c28b35ffefb573dc8ae3cbd0decfef3cd9aee92fc2edbd817b078be77a9493",
+            "slug": "seed-7-cupiditas-conscendo-vetus-triduana-vociferor",
+            "title": "Cupiditas conscendo vetus triduana vociferor",
+            "excerpt": "Expedita varietas tertius argentum color carpo tam. Molestiae tempus utor.",
+            "tags": [
+                "tune-up",
+                "conservative",
+                "basket",
+                "release"
+            ],
+            "collaborators": [],
+            "created_at": "2026-12-24T12:48:35.261Z",
+            "updated_at": "2026-12-24T12:48:35.261Z"
+        }
+    ],
+    "pagination": {
+        "page": 1,
+        "limit": 1,
+        "total": 8,
+        "totalPages": 8,
+        "hasNextPage": true,
+        "hasPrevPage": false
+    }
+}
+```
 
 ## Quick start
 
-Requires [Bun](https://bun.com/) and a Cloudflare account with a domain.
+You need [Bun](https://bun.com/) and a Cloudflare account with a domain.
 
 ```sh
 git clone https://github.com/farhnkrnapratma/idstead.git
 cd idstead
 bun install
-bun run setup          # dry run; `bun run setup apply` creates the instance
+cp .env.example .env   # fill in your keys
+bun run setup          # dry run: checks everything, changes nothing
+bun run setup apply    # creates and deploys the instance
 ```
 
-See [getting started](docs/01-getting-started/README.md) for the setup script, manual setup and local development.
+[Getting started](docs/01-getting-started/README.md) walks through every step, including the keys `.env` needs.
+
+## Features
+
+- **Your own site:** profile, blog, projects, resume, funding, contact and legal pages on your domain.
+- **Rich posts:** write in [MDRS](docs/03-reference/09-mdrs.md), a Markdown superset with callouts, tabs, math, diagrams and live data, with search, comments and a newsletter built in.
+- **Readable by machines:** Markdown and plain-text versions of every page, an Atom feed, a sitemap, `llms.txt` and `.well-known` documents.
+- **A public API** at `/v1`, read-only, with an OpenAPI description.
+- **A private admin portal** behind Cloudflare Access, for posts, moderation, profile, resume, analytics and theme.
+- **An identity home:** WebFinger, avatars by email hash, and [Sign in with Idstead](docs/02-guides/07-enable-sign-in-with-idstead.md) through OpenID Connect.
+- **Visitor comfort:** light, dark or system mode, base16 color schemes, font scale, reduced motion, higher contrast and a dyslexia-friendly font.
 
 ## Documentation
 
-Everything else is in [`docs/`](docs/README.md): configuration, architecture, the [public API](docs/04-api/README.md), development, operations and security.
+The [documentation](docs/README.md) is split by what you need:
+
+- [Getting started](docs/01-getting-started/README.md): set up a new instance.
+- [Guides](docs/README.md#02-guides): deploy, configure, fix the newsletter, use the API.
+- [Reference](docs/README.md#03-reference): every setting, variable, endpoint and table.
+- [Explanation](docs/04-explanation/README.md): how each part works and why.
 
 ## Contributing
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) for branches, commits and checks. To report a vulnerability, follow [`SECURITY.md`](SECURITY.md) rather than opening a public issue.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, checks, branches and commits.
+
+## Security
+
+Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md), not in a public issue.
 
 ## License
 
