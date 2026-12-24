@@ -269,7 +269,7 @@ git-flow config sync
 
 ## Releases
 
-Versions are zero-based semver with dotted pre-release ids (`0.1.0-alpha.1`, then `-beta.N`, `-rc.N`, `0.1.0`). Each release raises exactly one number, and a release tag must fall on a later calendar day (Asia/Jakarta) than the previous one; hotfixes are exempt.
+Versions are semver with dotted pre-release ids, starting at `0.1.0-alpha.1` (then `-beta.N`, `-rc.N`, `0.1.0`). Each release takes exactly one step: after a final `x.y.z` the next version is `x.y.(z+1)`, `x.(y+1).0` or `(x+1).0.0`, and a release tag must fall on a later calendar day (Asia/Jakarta) than the previous one; hotfixes are exempt.
 
 1. Collect user-facing changes under `## [Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md) ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/)) as they land on `develop`.
 2. On the release branch, move them under `## [<version>] - <YYYY-MM-DD>`, dated the day the tag is created.
