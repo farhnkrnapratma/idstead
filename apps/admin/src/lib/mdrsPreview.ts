@@ -2,7 +2,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { DefineError, renderMarkdown } from '@mdrs/core';
+import { DefineError, renderMarkdownWithFetcher } from '@mdrs/core/lazy';
+import { loadMdrsEngine } from '@mdrs/dom/engine.ts';
 import { adminFetch } from './adminClient';
 import * as publicEnv from '$app/env/public';
 import { siteRenderOptions } from '#lib/mdrsOptions.ts';
@@ -35,6 +36,11 @@ function cached(url: string): Promise<unknown> {
     return value;
 }
 
-export function renderMdrsPreview(markdown: string): Promise<string> {
-    return renderMarkdown(markdown, cached, siteRenderOptions(publicEnv.PUBLIC_SITE_URL));
+export async function renderMdrsPreview(markdown: string): Promise<string> {
+    await loadMdrsEngine();
+    return renderMarkdownWithFetcher(
+        markdown,
+        cached,
+        siteRenderOptions(publicEnv.PUBLIC_SITE_URL)
+    );
 }

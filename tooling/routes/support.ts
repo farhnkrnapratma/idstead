@@ -177,8 +177,8 @@ mock.module('../../packages/lib/src/server/analytics.ts', () => ({
         slot.analyticsSources ? slot.analyticsSources(...args) : realAnalyticsSources(...args)
 }));
 
-const realMdrs = await import('@mdrs/core');
-mock.module('@mdrs/core', () => ({
+const realMdrs = await import('@mdrs/core/lazy');
+mock.module('@mdrs/core/lazy', () => ({
     ...realMdrs,
     validateDefineForSave: (...args: unknown[]) =>
         slot.validateDefineForSave

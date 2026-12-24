@@ -8,8 +8,8 @@ let render: (markdown: string) => Promise<string>;
 let getDownloadFilename: (className: string, filename?: string) => string;
 
 beforeAll(async () => {
-    const markdown = await import('../packages/mdrs/core/src/markdown');
-    render = markdownSource => markdown.renderMarkdown(markdownSource);
+    const markdown = await import('@mdrs/core/lazy');
+    render = async markdownSource => markdown.renderMarkdown(markdownSource);
     getDownloadFilename = (await import('../packages/mdrs/dom/src/codeBlockExtensions'))
         .getDownloadFilename;
 });
@@ -351,38 +351,6 @@ describe('robustness and removed directives', () => {
     });
 });
 
-describe('icon resolution', () => {
-    let resolve: (value: string) => Promise<string>;
-
-    beforeAll(async () => {
-        resolve = (await import('../packages/mdrs/core/src/icons')).resolveIconMarkup;
-    });
-
-    test('lucide wins when the name exists in both libraries', async () => {
-        expect(await resolve('list')).toContain('mdrs-icon mdrs-icon-list"');
-        expect(await resolve('rocket')).toContain('<path');
-    });
-
-    test('falls back to bootstrap when lucide has no such icon', async () => {
-        expect(await resolve('facebook')).toBe(
-            '<i class="mdrs-icon bi bi-facebook" aria-hidden="true"></i>'
-        );
-    });
-
-    test('prefixes force the library', async () => {
-        expect(await resolve('lucide-rocket')).toContain('mdrs-icon-rocket');
-        expect(await resolve('bi-facebook')).toContain('bi bi-facebook');
-        expect(await resolve('bi-rocket')).toContain('bi bi-rocket');
-        expect(await resolve('lucide-facebook')).toBe('');
-    });
-
-    test('unknown or malformed names render nothing', async () => {
-        expect(await resolve('definitely-not-an-icon')).toBe('');
-        expect(await resolve('../../etc/passwd')).toBe('');
-        expect(await resolve('')).toBe('');
-    });
-});
-
 describe('hardening', () => {
     test('entity-encoded schemes cannot smuggle javascript urls', async () => {
         const html = await render(
@@ -399,7 +367,7 @@ describe('hardening', () => {
 
     test('self-referencing placeholder text cannot blow up output', async () => {
         const hostile = Array(8).fill('@@IGNORE_RENDER_0@@').join(' ');
-        const html = await render(`:::verbatim\n${hostile}\n:::`);
+        const html = await render(`:::literal\n${hostile}\n:::`);
         expect(html.length).toBeLessThan(100_000);
         const inline = await render(Array(8).fill('`@@INLINE_CODE_0@@`').join(' '));
         expect(inline.length).toBeLessThan(100_000);
@@ -501,7 +469,7 @@ describe('plain text export', () => {
     let toText: (markdown: string) => string;
 
     beforeAll(async () => {
-        toText = (await import('../packages/mdrs/core/src/plainText')).markdownToPlainText;
+        toText = (await import('@mdrs/core/lazy')).markdownToPlainText;
     });
 
     test('fences with the new info string keep their body intact', () => {
@@ -532,7 +500,7 @@ describe('plain text export', () => {
 
 describe('headings with math', () => {
     test('inline math in a heading yields a clean id and toc text', async () => {
-        const { prepareMarkdownPage } = await import('../packages/mdrs/core/src/markdown');
+        const { prepareMarkdownPage } = await import('@mdrs/core/lazy');
         const { html, headings } = await prepareMarkdownPage('## Title $$ x^2 $$\n\ntext');
         expect(html).toContain('id="mdrs-title-x2"');
         expect(headings).toEqual([{ id: 'mdrs-title-x2', text: 'Title x^2', level: 2 }]);
@@ -679,20 +647,20 @@ describe('drop-in compatibility', () => {
     });
 
     test('a punctuation-only heading gets a fallback id', async () => {
-        const { prepareMarkdownPage } = await import('../packages/mdrs/core/src/markdown');
+        const { prepareMarkdownPage } = await import('@mdrs/core/lazy');
         const { html } = await prepareMarkdownPage('## !!!\n\n## Main');
         expect(html).toContain('id="mdrs-heading-0"');
         expect(html).toContain('id="mdrs-main"');
     });
 
     test('same-document links follow the prefixed heading ids', async () => {
-        const { prepareMarkdownPage } = await import('../packages/mdrs/core/src/markdown');
+        const { prepareMarkdownPage } = await import('@mdrs/core/lazy');
         const { html } = await prepareMarkdownPage('## Setup\n\nSee [setup](#setup).');
         expect(html).toContain('href="#mdrs-setup"');
     });
 
-    test('a longer verbatim fence can hold a ::: line', async () => {
-        const html = await render('::::verbatim\n:::note\nx\n:::\n::::');
+    test('a longer literal fence can hold a ::: line', async () => {
+        const html = await render('::::literal\n:::note\nx\n:::\n::::');
         expect(html).toContain('<pre>:::note\nx\n:::</pre>');
     });
 });
@@ -717,7 +685,7 @@ describe('scanner robustness', () => {
         await render('$$ ' + 'a '.repeat(100_000));
         await render(':::define\nn: 1\n:::\n' + '['.repeat(100_000));
         await render(':::define\nn: 1\n:::\n' + '${'.repeat(50_000));
-        await render(':::math\n:::verbatim\nx\n'.repeat(10_000));
+        await render(':::math\n:::literal\nx\n'.repeat(10_000));
         expect(performance.now() - started).toBeLessThan(5000);
     });
 });

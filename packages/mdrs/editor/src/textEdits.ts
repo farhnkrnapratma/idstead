@@ -263,7 +263,7 @@ export function placeDefine(value: string): TextEdit {
     };
 }
 
-export function verbatimFence(text: string): string {
+export function literalFence(text: string): string {
     const longest = Math.max(
         0,
         ...[...text.matchAll(/^ {0,3}(:+)/gm)].map(match => match[1].length)

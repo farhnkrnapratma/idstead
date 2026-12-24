@@ -768,7 +768,6 @@ SPDX-License-Identifier: AGPL-3.0-only
                             <PageActions
                                 slug={post.slug}
                                 pageId={post.id}
-                                title={post.title}
                                 viewMarkdownUrl="/blog/{post.slug}.md"
                                 viewTextUrl="/blog/{post.slug}.txt" />
                         {/if}

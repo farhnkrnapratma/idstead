@@ -63,7 +63,10 @@
                 "apps/admin/src/lib/**"
             ]
         },
-        { "path": "./tooling/biome/mdrs-core-imports.grit", "includes": ["packages/mdrs/core/**"] },
+        {
+            "path": "./tooling/biome/mdrs-core-imports.grit",
+            "includes": ["apps/**", "packages/**", "tests/**", "tooling/**"]
+        },
         { "path": "./tooling/biome/ui-imports.grit", "includes": ["packages/ui/**"] },
         { "path": "./tooling/biome/mdrs-dom-imports.grit", "includes": ["packages/mdrs/dom/**"] },
         {

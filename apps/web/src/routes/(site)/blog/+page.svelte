@@ -34,7 +34,7 @@ SPDX-License-Identifier: AGPL-3.0-only
         type FilterMenuGroup
     } from '@idstead/ui';
     import { Section } from '@idstead/ui';
-    import { decodeHtmlEntities } from '@mdrs/core';
+    import { decodeHtmlEntities } from '@idstead/domain/entities.ts';
     import { buttonKey } from '@idstead/ui/shortcuts.ts';
 
     let { data } = $props();

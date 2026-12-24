@@ -16,7 +16,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | `packages/ui` | — | — | `@idstead/ui`: the design system: tokens, global styles, UI primitives, layout primitives, UI stores and the keyboard shortcut system. |
 | `packages/domain` | — | — | `@idstead/domain`: pure, framework-free helpers and types (formatters, read time, slugs, pagination, validation, sanitizers, public post DTOs). |
 | `packages/data` | — | — | `@idstead/data`: the server-only data layer: repository ports, their D1 adapters and the read cache. |
-| `packages/mdrs/core` | — | — | `@mdrs/core`: the standalone MDRS engine (render, `:::define`, frontmatter, sanitizer). |
 | `packages/mdrs/dom` | — | — | `@mdrs/dom`: the browser side of MDRS (code blocks, tabs, charts, Mermaid, heading anchors) and `mdrs.css`. |
 | `packages/mdrs/editor` | — | — | `@mdrs/editor`: the Markdown/MDRS editor (`MarkdownEditor`). |
 

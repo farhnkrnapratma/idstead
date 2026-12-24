@@ -9,7 +9,9 @@ SPDX-License-Identifier: AGPL-3.0-only
     import '#lib/global.css';
     import { onMount } from 'svelte';
     import { installSubmitShortcut } from '@idstead/ui/utils/submitShortcut.ts';
-    import { onNavigate } from '$app/navigation';
+    import { beforeNavigate, onNavigate } from '$app/navigation';
+    import { mdrsSanitizerFailed } from '@mdrs/dom/sanitizer.ts';
+    import { loadFullPageWithoutSanitizer } from '#app/sanitizerFallback.ts';
     import { page } from '$app/state';
     import * as publicEnv from '$app/env/public';
     import { apiUrl } from '#lib/apiConfig.ts';
@@ -82,6 +84,10 @@ SPDX-License-Identifier: AGPL-3.0-only
     });
 
     const BLOG_POST_ROUTE_ID = '/blog/[slug]';
+
+    beforeNavigate(navigation =>
+        loadFullPageWithoutSanitizer(navigation, mdrsSanitizerFailed())
+    );
 
     onNavigate(navigation => {
         if (navigation.shallow || !document.startViewTransition || a11yStore.current.reduceMotion)

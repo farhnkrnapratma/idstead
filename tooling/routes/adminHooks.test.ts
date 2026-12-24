@@ -156,6 +156,9 @@ describe('admin responses', () => {
             new Response('<html></html>', { headers: { 'content-type': 'text/html' } });
         const { response } = await call('/');
         expect(response.headers.get('content-security-policy')).toContain('default-src');
+        expect(response.headers.get('content-security-policy')).toContain(
+            "script-src 'self' 'wasm-unsafe-eval' "
+        );
         expect(response.headers.get('x-robots-tag')).toBe('noindex, nofollow');
         expect(response.headers.get('cache-control')).toBe('no-store');
     });

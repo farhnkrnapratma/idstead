@@ -26,7 +26,7 @@
         "@idstead/ui": "workspace:*",
         "@jsquash/webp": "1.5.0",
         "@lucide/svelte": "^1.94.0",
-        "@mdrs/core": "workspace:*",
+        "@mdrs/core": "0.1.0-alpha.9",
         "@mdrs/dom": "workspace:*",
         "@noble/hashes": "^2.5.1",
         "@pdf-lib/fontkit": "^1.1.1",

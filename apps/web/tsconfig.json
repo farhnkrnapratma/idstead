@@ -6,7 +6,6 @@
         "test",
         "*",
         "../../packages/lib/src",
-        "../../packages/mdrs/core/src",
         "../../packages/ui/src",
         "../../packages/domain/src",
         "../../packages/mdrs/dom/src",

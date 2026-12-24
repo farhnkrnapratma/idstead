@@ -4,7 +4,7 @@
 
 import type { Project } from '@idstead/domain/types.ts';
 import { formatReadTime } from '@idstead/domain/formatters.ts';
-import { decodeHtmlEntities } from '@mdrs/core';
+import { decodeHtmlEntities } from '@idstead/domain/entities.ts';
 import { avifSources } from '#lib/blogBanner.ts';
 import type { ImageSource } from '@idstead/ui/types.ts';
 import { isRepoNew, isRepoPinned } from './projectLists';

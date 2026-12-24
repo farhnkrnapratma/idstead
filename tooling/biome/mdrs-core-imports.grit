@@ -8,7 +8,6 @@ or {
     `export { $_ } from $source`,
     `export * from $source`
 } as $import where {
-    not $import <: r"import\s+type\s[\s\S]*",
-    $source <: r"['\"](?:#lib[^'\"]*|@idstead/[^'\"]*|\$app/[^'\"]*|\$lib[^'\"]*|svelte|svelte/[^'\"]*)['\"]",
-    register_diagnostic(span=$source, message="@mdrs/core is a standalone engine: no app, lib, Svelte or data-access imports; inject resolvers instead.")
+    $source <: r"['\"]@mdrs/core['\"]",
+    register_diagnostic(span=$source, message="Import @mdrs/core through a subpath (/lazy, /sanitize, /highlight, /language): the bare entry loads the native addon under Node and fetches WebAssembly in browsers.")
 }

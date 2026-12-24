@@ -18,7 +18,6 @@ SPDX-License-Identifier: AGPL-3.0-only
         TextAlignStart
     } from '@lucide/svelte';
     import { page } from '$app/state';
-    import { markdownToPlainText } from '@mdrs/core';
     import Dropdown from '@idstead/ui/components/Dropdown.svelte';
     import { toastStore } from '@idstead/ui/stores/toastStore.svelte.ts';
     import { cn } from '@idstead/ui/utils/cn.ts';
@@ -29,7 +28,6 @@ SPDX-License-Identifier: AGPL-3.0-only
     interface Props {
         slug: string;
         pageId?: string | null;
-        title?: string;
         markdownContent?: string;
         viewMarkdownUrl: string;
         viewTextUrl: string;
@@ -41,7 +39,6 @@ SPDX-License-Identifier: AGPL-3.0-only
     let {
         slug,
         pageId = null,
-        title = '',
         markdownContent,
         viewMarkdownUrl,
         viewTextUrl,
@@ -63,6 +60,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     }
 
     let cachedMarkdown = $state<string | null>(null);
+    let cachedText = $state<string | null>(null);
     let copied = $state<string | null>(null);
     let copiedTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -83,8 +81,11 @@ SPDX-License-Identifier: AGPL-3.0-only
     }
 
     async function getPlainText(): Promise<string> {
-        const text = markdownToPlainText(await getMarkdown());
-        return title ? `${title}\n\n${text}` : text;
+        if (cachedText) return cachedText;
+        const res = await fetch(viewTextUrl);
+        if (!res.ok) throw new Error('Failed to fetch text');
+        cachedText = await res.text();
+        return cachedText;
     }
 
     async function copy(id: string, read: () => Promise<string> | string, done: string) {

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
 import { expect, test } from 'bun:test';
-import { extractHeadings, injectHeadingIds } from '../packages/mdrs/core/src/render/headings.ts';
+import { extractHeadings, injectHeadingIds } from '@mdrs/core/lazy';
 
 test('keeps repeated headings unique and leaves hidden headings out of the outline', () => {
     const injected = injectHeadingIds('<h2>Intro</h2><h2>Intro</h2>');

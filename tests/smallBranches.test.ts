@@ -3,14 +3,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { describe, expect, test } from 'bun:test';
-import { importPostDocument } from '../packages/mdrs/core/src/frontmatter';
+import { importPostDocument, MAX_DOCUMENT_LENGTH, validateDefineForSave } from '@mdrs/core/lazy';
 import { activitySentence } from '../packages/lib/src/adminActivity.ts';
 import { segmentRounding } from '../apps/admin/src/lib/chartRounding.ts';
 import { parseAdminSettings } from '../packages/lib/src/adminSettings.ts';
 import { highlightMarkdown } from '../packages/mdrs/editor/src/highlight.ts';
 import { isHiddenCommand } from '../apps/web/src/lib/commandVisibility.ts';
 import { page } from '$app/state';
-import { MAX_DOCUMENT_LENGTH, validateDefineForSave } from '../packages/mdrs/core/src/define';
 import { encodeIndexedPng } from '../packages/lib/src/png.ts';
 import { runApi } from '../packages/lib/src/server/api/responses.ts';
 import { ApiRequestError } from '../packages/lib/src/server/api/params.ts';

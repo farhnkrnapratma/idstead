@@ -4,13 +4,14 @@
 
 import {
     RENDER_VERSION,
-    prepareMarkdownPage,
+    prepareMarkdownPageWithFetcher,
     usesLiveData,
     type JsonFetcher,
     type HeadingItem,
     type RenderOptions
-} from '@mdrs/core';
+} from '@mdrs/core/lazy';
 import type { PostRenderStore } from '@idstead/data';
+import { loadMdrs } from './mdrs';
 import { estimateReadTime } from '@idstead/domain/readTime.ts';
 
 export { postRenderPath } from '@idstead/data';
@@ -30,7 +31,8 @@ export async function buildPostRender(
     fetcher: JsonFetcher,
     options: RenderOptions = {}
 ): Promise<PostRender> {
-    const { html, headings } = await prepareMarkdownPage(markdown, fetcher, options);
+    await loadMdrs();
+    const { html, headings } = await prepareMarkdownPageWithFetcher(markdown, fetcher, options);
     return {
         version: RENDER_VERSION,
         live: usesLiveData(markdown),

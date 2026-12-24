@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { decodeHtmlEntities } from '@mdrs/core';
+import { decodeHtmlEntities } from '@idstead/domain/entities.ts';
 
 export type CommentFilter = 'all' | 'replied' | 'unanswered' | 'admin' | 'reported';
 export type CommentSort = 'date' | 'replies' | 'author';

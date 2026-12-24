@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { describe, expect, test } from 'bun:test';
-import { decodeHtmlEntities } from '../packages/mdrs/core/src/index.ts';
+import { decodeHtmlEntities } from '@mdrs/core/sanitize';
 
 describe('decodeHtmlEntities', () => {
     test('decodes one level only, so an escaped entity stays literal text', () => {

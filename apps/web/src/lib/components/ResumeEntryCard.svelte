@@ -9,7 +9,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     import Tag from '@idstead/ui/components/Tag.svelte';
     import TagGroup from '@idstead/ui/components/TagGroup.svelte';
     import { cn } from '@idstead/ui/utils/cn.ts';
-    import { decodeHtmlEntities } from '@mdrs/core';
+    import { decodeHtmlEntities } from '@idstead/domain/entities.ts';
 
     interface Props {
         role: string;

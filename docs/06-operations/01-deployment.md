@@ -4,10 +4,10 @@ The [setup script](../01-getting-started/01-setup-script.md) deploys every Worke
 
 | Worker | Build | Deploy | Watch paths |
 | --- | --- | --- | --- |
-| `idstead-web` | `cd apps/web && bun run build` | `cd apps/web && bunx cf deploy --prebuilt` | `apps/web/*`, `packages/{lib,data,domain,ui}/*`, `packages/mdrs/{core,dom}/*`, `tooling/cloudflareConfig.ts` |
+| `idstead-web` | `cd apps/web && bun run build` | `cd apps/web && bunx cf deploy --prebuilt` | `apps/web/*`, `packages/{lib,data,domain,ui}/*`, `packages/mdrs/dom/*`, `tooling/cloudflareConfig.ts` |
 | `idstead-admin` | `cd apps/admin && bun run build` | `cd apps/admin && bunx cf deploy --prebuilt` | `apps/admin/*`, `packages/*`, `tooling/cloudflareConfig.ts` |
-| `idstead-api` | `cd apps/api && bun run build` | `cd apps/api && bunx wrangler deploy` | `apps/api/*`, `packages/{lib,data,domain}/*`, `packages/mdrs/core/*` |
-| `idstead-jobs` | `cd apps/jobs && bun run build` | `cd apps/jobs && bunx wrangler deploy` | `apps/jobs/*`, `packages/{lib,data,domain}/*`, `packages/mdrs/core/*` |
+| `idstead-api` | `cd apps/api && bun run build` | `cd apps/api && bunx wrangler deploy` | `apps/api/*`, `packages/{lib,data,domain}/*` |
+| `idstead-jobs` | `cd apps/jobs && bun run build` | `cd apps/jobs && bunx wrangler deploy` | `apps/jobs/*`, `packages/{lib,data,domain}/*` |
 
 Every trigger also watches `package.json`, `bun.lock` and `bunfig.toml`, and build caching is on. A Worker that starts importing another package needs that package in its watch paths, or changes to it will not redeploy the Worker. The Worker names, routes and resource names come from `idstead.jsonc` through the committed `apps/*/wrangler.jsonc` ([instance configuration](../02-configuration/01-instance.md)).
 

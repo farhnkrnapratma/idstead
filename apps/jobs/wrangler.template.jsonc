@@ -33,6 +33,13 @@
         "$app/env/private": "../../packages/lib/src/server/workerAppEnv.ts",
         "$app/env/public": "../../packages/lib/src/server/workerAppEnv.ts"
     },
+    "rules": [
+        {
+            "type": "CompiledWasm",
+            "globs": ["@mdrs/core/wasm", "@mdrs/core/sanitize/wasm"],
+            "fallthrough": true
+        }
+    ],
     "queues": {
         "consumers": [
             {

@@ -25,7 +25,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     import ArticleMeta from '#lib/article/ArticleMeta.svelte';
     import { toastStore } from '@idstead/ui/stores/toastStore.svelte.ts';
     import { readingModeStore } from '@idstead/ui/stores/readingModeStore.svelte.ts';
-    import type { HeadingItem } from '@mdrs/core';
+    import type { HeadingItem } from '@mdrs/core/lazy';
     import { formatReadTime } from '@idstead/domain/formatters.ts';
     import { countReadingMinutes } from '@idstead/domain/readTime.ts';
     import { enhanceMarkdownContent } from '@mdrs/dom/enhance.ts';
@@ -296,7 +296,6 @@ SPDX-License-Identifier: AGPL-3.0-only
                         {#if !readingModeStore.active}
                             <PageActions
                                 {slug}
-                                {title}
                                 markdownContent={content}
                                 showCopyUrl={false}
                                 viewMarkdownUrl="/{slug}.md"

@@ -30,7 +30,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     } from '@idstead/ui';
     import Tag from '@idstead/ui/components/Tag.svelte';
     import { buttonKey } from '@idstead/ui/shortcuts.ts';
-    import { decodeHtmlEntities } from '@mdrs/core';
+    import { decodeHtmlEntities } from '@idstead/domain/entities.ts';
     import FooterSection from '#app/layout/FooterSection.svelte';
     import ContentCard from '#app/components/ContentCard.svelte';
     import ProjectMeta from '#app/components/ProjectMeta.svelte';

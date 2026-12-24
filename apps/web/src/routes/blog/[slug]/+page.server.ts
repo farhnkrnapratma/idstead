@@ -4,12 +4,12 @@
 
 import { error } from '@sveltejs/kit';
 import {
-    renderMarkdown,
+    renderMarkdownWithFetcher,
     injectHeadingIds,
     extractHeadings,
     prefixHashLinks,
     type HeadingItem
-} from '@mdrs/core';
+} from '@mdrs/core/lazy';
 import type { PublishedPost } from '@idstead/data';
 import { publicPostFields } from '@idstead/domain/blog.ts';
 import { estimateReadTime } from '@idstead/domain/readTime.ts';
@@ -80,7 +80,7 @@ export const load: PageServerLoad = async ({ params, fetch, url }) => {
             const markdown = await blog.readMarkdown(post.source, { timeoutMs: 5000 });
             if (markdown === null) throw new Error('Failed to fetch markdown file.');
             readTime = estimateReadTime(markdown);
-            const rawHtml = await renderMarkdown(
+            const rawHtml = await renderMarkdownWithFetcher(
                 markdown,
                 fetchJson,
                 siteRenderOptions(url.origin)

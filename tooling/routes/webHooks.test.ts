@@ -235,6 +235,9 @@ describe('web handle', () => {
         state.analytics = { settings: { provider: 'x' } };
         const page = await call({ path: '/blog' });
         expect(page.headers.get('Content-Security-Policy')).toContain('default-src');
+        expect(page.headers.get('Content-Security-Policy')).toContain(
+            "script-src 'self' 'wasm-unsafe-eval' "
+        );
         expect(page.headers.get('Link')).toContain('api.example.com');
         expect(page.headers.get('Vary')).toContain('Accept');
         expect(state.resolved.at(-1)!.chunk).toContain('window.a=1');

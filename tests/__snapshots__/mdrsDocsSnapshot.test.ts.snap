@@ -8,7 +8,8 @@ It continues on this line.</p>
 `;
 
 exports[`MDRS docs examples render unchanged 01-markdown/01-paragraphs-and-headings.md #2 1`] = `
-"<p>Line one<br>Line two
+"<p>Line one<br>
+Line two
 Line three</p>
 "
 `;
@@ -56,7 +57,7 @@ exports[`MDRS docs examples render unchanged 01-markdown/02-emphasis-and-inline.
 `;
 
 exports[`MDRS docs examples render unchanged 01-markdown/02-emphasis-and-inline.md #3 1`] = `
-"<p>&copy; 2026 · 5 &times; 3 &rarr; 15</p>
+"<p>© 2026 · 5 × 3 → 15</p>
 "
 `;
 
@@ -131,20 +132,27 @@ exports[`MDRS docs examples render unchanged 01-markdown/04-lists.md #3 1`] = `
 <li class="mdrs-list-item">Configure rendering:<ul class="mdrs-list mdrs-list--unordered">
 <li class="mdrs-list-item"><span class="mdrs-list-marker" aria-hidden="true"></span><div class="mdrs-list-content">KaTeX on the server</div></li>
 <li class="mdrs-list-item"><span class="mdrs-list-marker" aria-hidden="true"></span><div class="mdrs-list-content">Mermaid in the browser</div></li>
-</ul></li>
+</ul>
+</li>
 <li class="mdrs-list-item">Ship it</li>
 </ol>
 <ul class="mdrs-list mdrs-list--unordered mdrs-list--loose">
-<li class="mdrs-list-item"><span class="mdrs-list-marker" aria-hidden="true"></span><div class="mdrs-list-content"><p>An item with two paragraphs.</p>
-<p>The second paragraph, indented under the item.</p></div></li>
+<li class="mdrs-list-item"><span class="mdrs-list-marker" aria-hidden="true"></span><div class="mdrs-list-content">
+<p>An item with two paragraphs.</p>
+<p>The second paragraph, indented under the item.</p>
+</div></li>
 </ul>
 "
 `;
 
 exports[`MDRS docs examples render unchanged 01-markdown/04-lists.md #4 1`] = `
 "<ul class="mdrs-list mdrs-list--unordered mdrs-list--loose">
-<li class="mdrs-list-item"><span class="mdrs-list-marker" aria-hidden="true"></span><div class="mdrs-list-content"><p>First</p></div></li>
-<li class="mdrs-list-item"><span class="mdrs-list-marker" aria-hidden="true"></span><div class="mdrs-list-content"><p>Second</p></div></li>
+<li class="mdrs-list-item"><span class="mdrs-list-marker" aria-hidden="true"></span><div class="mdrs-list-content">
+<p>First</p>
+</div></li>
+<li class="mdrs-list-item"><span class="mdrs-list-marker" aria-hidden="true"></span><div class="mdrs-list-content">
+<p>Second</p>
+</div></li>
 </ul>
 "
 `;
@@ -167,16 +175,21 @@ exports[`MDRS docs examples render unchanged 01-markdown/04-lists.md #6 1`] = `
 
 exports[`MDRS docs examples render unchanged 01-markdown/04-lists.md #7 1`] = `
 "<ol class="mdrs-list mdrs-list--ordered mdrs-list--loose">
-<li class="mdrs-list-item"><p>Install the dependencies.</p>
+<li class="mdrs-list-item">
+<p>Install the dependencies.</p>
 <div class="mdrs-alert mdrs-alert--tip">
   <div class="mdrs-alert-title">
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-lightbulb"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
     <span>Tip</span>
   </div>
-  <div class="mdrs-alert-content"><p>Use <code>bun install</code> at the repository root.</p>
+  <div class="mdrs-alert-content">
+<p>Use <code>bun install</code> at the repository root.</p>
 </div>
-</div></li>
-<li class="mdrs-list-item"><p>Start the dev server.</p></li>
+</div>
+</li>
+<li class="mdrs-list-item">
+<p>Start the dev server.</p>
+</li>
 </ol>
 "
 `;
@@ -201,7 +214,8 @@ exports[`MDRS docs examples render unchanged 01-markdown/05-blockquotes-and-tabl
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-info"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
     <span>Note</span>
   </div>
-  <div class="mdrs-alert-content"><p>Callouts render inside the quote.</p>
+  <div class="mdrs-alert-content">
+<p>Callouts render inside the quote.</p>
 </div>
 </div>
 </blockquote>
@@ -307,22 +321,13 @@ exports[`MDRS docs examples render unchanged 01-markdown/07-footnotes.md #3 1`] 
 exports[`MDRS docs examples render unchanged 01-markdown/08-raw-html.md #1 1`] = `
 "<dl><dt>Term</dt><dd>Definition</dd></dl>
 
-Old <kbd>Ctrl</kbd>"
+Old <kbd>Ctrl</kbd>
+"
 `;
 
 exports[`MDRS docs examples render unchanged 01-markdown/08-raw-html.md #2 1`] = `
-"<details class="mdrs-details">
- <summary class="mdrs-details-summary">
- <span class="mdrs-details-title">Raw HTML details</span>
- <span class="mdrs-details-icon" aria-hidden="true">
- <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-up-down"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
- <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-down-up"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg>
- </span>
- </summary>
- <div class="mdrs-details-body">
- <p>Markdown still works inside when blank lines surround it.</p>
- </div>
-</details>"
+"<details class="mdrs-details"><summary class="mdrs-details-summary"><span class="mdrs-details-title">Raw HTML details</span><span class="mdrs-details-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-up-down"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-down-up"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg></span></summary><div class="mdrs-details-body"><p>Markdown still works inside when blank lines surround it.</p></div></details>
+"
 `;
 
 exports[`MDRS docs examples render unchanged 02-extensions/01-frontmatter.md #1 1`] = `
@@ -341,46 +346,41 @@ exports[`MDRS docs examples render unchanged 02-extensions/02-directives.md #1 1
   <div class="mdrs-callout-title">
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-rocket" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg><span>Changelog</span>
   </div>
-  <div class="mdrs-callout-content"><p>Any <strong>Markdown</strong>, including other directives.</p>
+  <div class="mdrs-callout-content">
+<p>Any <strong>Markdown</strong>, including other directives.</p>
 </div>
 </div>
 "
 `;
 
 exports[`MDRS docs examples render unchanged 02-extensions/02-directives.md #2 1`] = `
-"<details class="mdrs-details">
- <summary class="mdrs-details-summary">
- <span class="mdrs-details-title">Troubleshooting</span>
- <span class="mdrs-details-icon" aria-hidden="true">
- <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-up-down"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
- <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-down-up"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg>
- </span>
- </summary>
- <div class="mdrs-details-body">
- <div class="mdrs-alert mdrs-alert--warning">
+"<details class="mdrs-details"><summary class="mdrs-details-summary"><span class="mdrs-details-title">Troubleshooting</span><span class="mdrs-details-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-up-down"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-down-up"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg></span></summary><div class="mdrs-details-body"><div class="mdrs-alert mdrs-alert--warning">
   <div class="mdrs-alert-title">
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-alert-triangle"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
     <span>Warning</span>
   </div>
-  <div class="mdrs-alert-content"><p>Restart the dev server after changing environment variables.</p>
+  <div class="mdrs-alert-content">
+<p>Restart the dev server after changing environment variables.</p>
 </div>
-</div><p>Still stuck? Open an issue.</p>
- </div>
-</details>
+</div>
+<p>Still stuck? Open an issue.</p></div></details>
 "
 `;
 
 exports[`MDRS docs examples render unchanged 02-extensions/02-directives.md #3 1`] = `
 "<ul class="mdrs-list mdrs-list--unordered mdrs-list--loose">
-<li class="mdrs-list-item"><span class="mdrs-list-marker" aria-hidden="true"></span><div class="mdrs-list-content"><p>Step one</p>
+<li class="mdrs-list-item"><span class="mdrs-list-marker" aria-hidden="true"></span><div class="mdrs-list-content">
+<p>Step one</p>
 <div class="mdrs-alert mdrs-alert--tip">
   <div class="mdrs-alert-title">
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-lightbulb"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
     <span>Tip</span>
   </div>
-  <div class="mdrs-alert-content"><p>Indented under the list item.</p>
+  <div class="mdrs-alert-content">
+<p>Indented under the list item.</p>
 </div>
-</div></div></li>
+</div>
+</div></li>
 </ul>
 <blockquote>
 <div class="mdrs-alert mdrs-alert--caution">
@@ -388,7 +388,8 @@ exports[`MDRS docs examples render unchanged 02-extensions/02-directives.md #3 1
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-circle-alert"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
     <span>Caution</span>
   </div>
-  <div class="mdrs-alert-content"><p>Inside a blockquote.</p>
+  <div class="mdrs-alert-content">
+<p>Inside a blockquote.</p>
 </div>
 </div>
 </blockquote>
@@ -401,35 +402,44 @@ exports[`MDRS docs examples render unchanged 02-extensions/03-callouts.md #1 1`]
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-info"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
     <span>Note</span>
   </div>
-  <div class="mdrs-alert-content"><p>Background information the reader can safely skip.</p>
+  <div class="mdrs-alert-content">
+<p>Background information the reader can safely skip.</p>
 </div>
-</div><div class="mdrs-alert mdrs-alert--tip">
+</div>
+<div class="mdrs-alert mdrs-alert--tip">
   <div class="mdrs-alert-title">
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-lightbulb"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
     <span>Tip</span>
   </div>
-  <div class="mdrs-alert-content"><p>A shortcut or best practice that saves time.</p>
+  <div class="mdrs-alert-content">
+<p>A shortcut or best practice that saves time.</p>
 </div>
-</div><div class="mdrs-alert mdrs-alert--important">
+</div>
+<div class="mdrs-alert mdrs-alert--important">
   <div class="mdrs-alert-title">
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-message-square-warning"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v2"/><path d="M12 13h.01"/></svg>
     <span>Important</span>
   </div>
-  <div class="mdrs-alert-content"><p>A prerequisite or step that must not be skipped.</p>
+  <div class="mdrs-alert-content">
+<p>A prerequisite or step that must not be skipped.</p>
 </div>
-</div><div class="mdrs-alert mdrs-alert--warning">
+</div>
+<div class="mdrs-alert mdrs-alert--warning">
   <div class="mdrs-alert-title">
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-alert-triangle"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
     <span>Warning</span>
   </div>
-  <div class="mdrs-alert-content"><p>A deprecation, breaking change or surprising behaviour.</p>
+  <div class="mdrs-alert-content">
+<p>A deprecation, breaking change or surprising behaviour.</p>
 </div>
-</div><div class="mdrs-alert mdrs-alert--caution">
+</div>
+<div class="mdrs-alert mdrs-alert--caution">
   <div class="mdrs-alert-title">
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-circle-alert"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
     <span>Caution</span>
   </div>
-  <div class="mdrs-alert-content"><p>An action that risks data loss, security exposure or irreversible damage.</p>
+  <div class="mdrs-alert-content">
+<p>An action that risks data loss, security exposure or irreversible damage.</p>
 </div>
 </div>
 "
@@ -440,13 +450,16 @@ exports[`MDRS docs examples render unchanged 02-extensions/03-callouts.md #2 1`]
   <div class="mdrs-callout-title">
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-list" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg><span>Changelog</span>
   </div>
-  <div class="mdrs-callout-content"><p><strong>v2.1</strong>: added variables and live data.</p>
+  <div class="mdrs-callout-content">
+<p><strong>v2.1</strong>: added variables and live data.</p>
 </div>
-</div><div class="mdrs-callout">
+</div>
+<div class="mdrs-callout">
   <div class="mdrs-callout-title">
     <span>No icon</span>
   </div>
-  <div class="mdrs-callout-content"><p>The <code>icon</code> attribute is optional.</p>
+  <div class="mdrs-callout-content">
+<p>The <code>icon</code> attribute is optional.</p>
 </div>
 </div>
 "
@@ -457,65 +470,35 @@ exports[`MDRS docs examples render unchanged 02-extensions/03-callouts.md #3 1`]
   <div class="mdrs-callout-title">
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-rocket" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg><span>Forced Lucide icon</span>
   </div>
-  <div class="mdrs-callout-content"><p>Always the Lucide rocket.</p>
+  <div class="mdrs-callout-content">
+<p>Always the Lucide rocket.</p>
 </div>
-</div><div class="mdrs-callout">
+</div>
+<div class="mdrs-callout">
   <div class="mdrs-callout-title">
     <i class="mdrs-icon bi bi-github" aria-hidden="true"></i><span>Forced Bootstrap icon</span>
   </div>
-  <div class="mdrs-callout-content"><p>Always the Bootstrap Icons GitHub logo.</p>
+  <div class="mdrs-callout-content">
+<p>Always the Bootstrap Icons GitHub logo.</p>
 </div>
 </div>
 "
 `;
 
 exports[`MDRS docs examples render unchanged 02-extensions/04-details.md #1 1`] = `
-"<details class="mdrs-details">
- <summary class="mdrs-details-summary">
- <span class="mdrs-details-title">What does server-side rendered math mean?</span>
- <span class="mdrs-details-icon" aria-hidden="true">
- <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-up-down"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
- <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-down-up"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg>
- </span>
- </summary>
- <div class="mdrs-details-body">
- <p>KaTeX turns the TeX source into HTML and MathML on the server, so formulas
-appear without any client JavaScript.</p>
- </div>
-</details>
+"<details class="mdrs-details"><summary class="mdrs-details-summary"><span class="mdrs-details-title">What does server-side rendered math mean?</span><span class="mdrs-details-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-up-down"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-down-up"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg></span></summary><div class="mdrs-details-body"><p>KaTeX turns the TeX source into HTML and MathML on the server, so formulas
+appear without any client JavaScript.</p></div></details>
 "
 `;
 
 exports[`MDRS docs examples render unchanged 02-extensions/04-details.md #2 1`] = `
-"<details class="mdrs-details">
- <summary class="mdrs-details-summary">
- <span class="mdrs-details-title">Outer</span>
- <span class="mdrs-details-icon" aria-hidden="true">
- <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-up-down"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
- <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-down-up"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg>
- </span>
- </summary>
- <div class="mdrs-details-body">
- <p>Some text.</p>
-<details class="mdrs-details">
- <summary class="mdrs-details-summary">
- <span class="mdrs-details-title">Inner</span>
- <span class="mdrs-details-icon" aria-hidden="true">
- <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-up-down"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
- <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-down-up"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg>
- </span>
- </summary>
- <div class="mdrs-details-body">
- <ul class="mdrs-list mdrs-list--unordered">
+"<details class="mdrs-details"><summary class="mdrs-details-summary"><span class="mdrs-details-title">Outer</span><span class="mdrs-details-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-up-down"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-down-up"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg></span></summary><div class="mdrs-details-body"><p>Some text.</p>
+<details class="mdrs-details"><summary class="mdrs-details-summary"><span class="mdrs-details-title">Inner</span><span class="mdrs-details-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-up-down"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-down-up"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg></span></summary><div class="mdrs-details-body"><ul class="mdrs-list mdrs-list--unordered">
 <li class="mdrs-list-item"><span class="mdrs-list-marker" aria-hidden="true"></span><div class="mdrs-list-content">A list</div></li>
 <li class="mdrs-list-item"><span class="mdrs-list-marker" aria-hidden="true"></span><div class="mdrs-list-content">inside the nested section</div></li>
 </ul>
 <pre><code class="language-sh">echo &quot;code works too&quot;
-</code></pre>
- </div>
-</details>
- </div>
-</details>
+</code></pre></div></details></div></details>
 "
 `;
 
@@ -527,8 +510,10 @@ exports[`MDRS docs examples render unchanged 02-extensions/05-tabs-and-snippets.
     </div>
   </div>
   <div class="mdrs-tabs-body">
-    <div role="tabpanel" class="mdrs-tab-panel"><p>The full HTML is built on the server, so search engines and slow devices see real content.</p>
-</div><div role="tabpanel" class="mdrs-tab-panel" hidden><p>A minimal shell is sent and the page is built in the browser.</p>
+    <div role="tabpanel" class="mdrs-tab-panel">
+<p>The full HTML is built on the server, so search engines and slow devices see real content.</p>
+</div><div role="tabpanel" class="mdrs-tab-panel" hidden>
+<p>A minimal shell is sent and the page is built in the browser.</p>
 </div>
   </div>
 </div>
@@ -544,9 +529,11 @@ exports[`MDRS docs examples render unchanged 02-extensions/05-tabs-and-snippets.
     <div class="mdrs-snippets-actions"></div>
   </div>
   <div class="mdrs-snippets-body">
-    <div role="tabpanel" class="mdrs-tab-panel"><pre><code class="language-sh">bun add katex
+    <div role="tabpanel" class="mdrs-tab-panel">
+<pre><code class="language-sh">bun add katex
 </code></pre>
-</div><div role="tabpanel" class="mdrs-tab-panel" hidden><pre><code class="language-sh">npm install katex
+</div><div role="tabpanel" class="mdrs-tab-panel" hidden>
+<pre><code class="language-sh">npm install katex
 </code></pre>
 </div>
   </div>
@@ -563,9 +550,11 @@ exports[`MDRS docs examples render unchanged 02-extensions/05-tabs-and-snippets.
     <div class="mdrs-snippets-actions"></div>
   </div>
   <div class="mdrs-snippets-body">
-    <div role="tabpanel" class="mdrs-tab-panel"><pre><code class="language-sh">bun run dev
+    <div role="tabpanel" class="mdrs-tab-panel">
+<pre><code class="language-sh">bun run dev
 </code></pre>
-</div><div role="tabpanel" class="mdrs-tab-panel" hidden><pre><code class="language-sh">npm run dev
+</div><div role="tabpanel" class="mdrs-tab-panel" hidden>
+<pre><code class="language-sh">npm run dev
 </code></pre>
 </div>
   </div>
@@ -646,7 +635,8 @@ exports[`MDRS docs examples render unchanged 02-extensions/08-task-states.md #1 
 <li class="mdrs-list-item mdrs-task mdrs-task--todo"><span class="mdrs-task-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon"><rect width="18" height="18" x="3" y="3" rx="2"/></svg></span><span class="mdrs-sr-only">To do: </span><div class="mdrs-task-content">Footnote animations (planned)<ul class="mdrs-list mdrs-list--unordered">
 <li class="mdrs-list-item mdrs-task mdrs-task--done"><span class="mdrs-task-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 12 2 2 4-4"/></svg></span><span class="mdrs-sr-only">Done: </span><div class="mdrs-task-content">Multi-reference letters</div></li>
 <li class="mdrs-list-item mdrs-task mdrs-task--todo"><span class="mdrs-task-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon"><rect width="18" height="18" x="3" y="3" rx="2"/></svg></span><span class="mdrs-sr-only">To do: </span><div class="mdrs-task-content">Accessibility audit</div></li>
-</ul></div></li>
+</ul>
+</div></li>
 </ul>
 "
 `;
@@ -662,7 +652,9 @@ exports[`MDRS docs examples render unchanged 02-extensions/09-media-and-embeds.m
 `;
 
 exports[`MDRS docs examples render unchanged 02-extensions/09-media-and-embeds.md #3 1`] = `
-"<div class="mdrs-embed"><iframe src="https://www.youtube.com/embed/VyPwEZTIpVc" loading="lazy" allowfullscreen title="Embedded content"></iframe></div><div class="mdrs-embed"><iframe src="https://www.youtube.com/embed/VyPwEZTIpVc" loading="lazy" allowfullscreen title="Embedded content"></iframe></div><div class="mdrs-embed"><iframe src="https://codepen.io/user/embed/abcdef?default-tab=result" loading="lazy" allowfullscreen title="Embedded content"></iframe></div>
+"<div class="mdrs-embed"><iframe src="https://www.youtube.com/embed/VyPwEZTIpVc" loading="lazy" allowfullscreen title="Embedded content"></iframe></div>
+<div class="mdrs-embed"><iframe src="https://www.youtube.com/embed/VyPwEZTIpVc" loading="lazy" allowfullscreen title="Embedded content"></iframe></div>
+<div class="mdrs-embed"><iframe src="https://codepen.io/user/embed/abcdef?default-tab=result" loading="lazy" allowfullscreen title="Embedded content"></iframe></div>
 "
 `;
 
@@ -673,7 +665,7 @@ exports[`MDRS docs examples render unchanged 02-extensions/09-media-and-embeds.m
 
 exports[`MDRS docs examples render unchanged 02-extensions/10-math.md #1 1`] = `
 "<p>Euler&#39;s identity <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi></mrow></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">e^{i\\pi} + 1 = 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.908em;vertical-align:-0.0833em"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8247em"><span style="top:-3.063em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em">iπ</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em"></span><span class="mord">0</span></span></span></span> and the quadratic formula
-<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><mrow><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></mrow></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.3845em;vertical-align:-0.345em"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0395em"><span style="top:-2.655em"><span class="pstrut" style="height:3em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span><span class="mord mathnormal mtight">a</span></span></span></span><span style="top:-3.23em"><span class="pstrut" style="height:3em"></span><span class="frac-line" style="border-bottom-width:0.04em"></span></span><span style="top:-3.394em"><span class="pstrut" style="height:3em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mathnormal mtight">b</span><span class="mbin mtight">±</span><span class="mord sqrt mtight"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9221em"><span class="svg-align" style="top:-3em"><span class="pstrut" style="height:3em"></span><span class="mord mtight" style="padding-left:0.833em"><span class="mord mtight"><span class="mord mathnormal mtight">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7463em"><span style="top:-2.786em;margin-right:0.0714em"><span class="pstrut" style="height:2.5em"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mbin mtight">−</span><span class="mord mtight">4</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">c</span></span></span><span style="top:-2.8821em"><span class="pstrut" style="height:3em"></span><span class="hide-tail mtight" style="min-width:0.853em;height:1.08em"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><mrow><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></mrow></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.3845em;vertical-align:-0.345em"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0395em"><span style="top:-2.655em"><span class="pstrut" style="height:3em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span><span class="mord mathnormal mtight">a</span></span></span></span><span style="top:-3.23em"><span class="pstrut" style="height:3em"></span><span class="frac-line" style="border-bottom-width:0.04em"></span></span><span style="top:-3.394em"><span class="pstrut" style="height:3em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mathnormal mtight">b</span><span class="mbin mtight">±</span><span class="mord sqrt mtight"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9221em"><span class="svg-align" style="top:-3em"><span class="pstrut" style="height:3em"></span><span class="mord mtight" style="padding-left:0.833em"><span class="mord mtight"><span class="mord mathnormal mtight">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7463em"><span style="top:-2.786em;margin-right:0.0714em"><span class="pstrut" style="height:2.5em"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mbin mtight">−</span><span class="mord mtight">4</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">c</span></span></span><span style="top:-2.8821em"><span class="pstrut" style="height:3em"></span><span class="hide-tail mtight" style="min-width:0.853em;height:1.08em"><svg xmlns="http://www.w3.org/2000/svg" height="1.08em" preserveAspectRatio="xMinYMin slice" viewBox="0 0 400000 1080" width="400em"><path d="M95,702
 c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
 c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
 c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
@@ -689,7 +681,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 `;
 
 exports[`MDRS docs examples render unchanged 02-extensions/10-math.md #2 1`] = `
-"<div class="mdrs-math mdrs-math--block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><mi mathvariant="normal">∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mtext> </mtext><mi>d</mi><mi>x</mi><mo>=</mo><msqrt><mi>π</mi></msqrt></mrow><annotation encoding="application/x-tex">\\int_{-\\infty}^{\\infty} e^{-x^2} \\, dx = \\sqrt{\\pi}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.3846em;vertical-align:-0.9703em"></span><span class="mop"><span class="mop op-symbol large-op" style="margin-right:0.4445em;position:relative;top:-0.0011em">∫</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4143em"><span style="top:-1.7881em;margin-left:-0.4445em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">∞</span></span></span></span><span style="top:-3.8129em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">∞</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9703em"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.0369em"><span style="top:-3.113em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8913em"><span style="top:-2.931em;margin-right:0.0714em"><span class="pstrut" style="height:2.5em"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.1908em"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8492em"><span class="svg-align" style="top:-3em"><span class="pstrut" style="height:3em"></span><span class="mord" style="padding-left:0.833em"><span class="mord mathnormal" style="margin-right:0.0359em">π</span></span></span><span style="top:-2.8092em"><span class="pstrut" style="height:3em"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+"<div class="mdrs-math mdrs-math--block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><mi mathvariant="normal">∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mtext> </mtext><mi>d</mi><mi>x</mi><mo>=</mo><msqrt><mi>π</mi></msqrt></mrow><annotation encoding="application/x-tex">\\int_{-\\infty}^{\\infty} e^{-x^2} \\, dx = \\sqrt{\\pi}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.3846em;vertical-align:-0.9703em"></span><span class="mop"><span class="mop op-symbol large-op" style="margin-right:0.4445em;position:relative;top:-0.0011em">∫</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4143em"><span style="top:-1.7881em;margin-left:-0.4445em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">∞</span></span></span></span><span style="top:-3.8129em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">∞</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9703em"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.0369em"><span style="top:-3.113em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8913em"><span style="top:-2.931em;margin-right:0.0714em"><span class="pstrut" style="height:2.5em"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.1908em"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8492em"><span class="svg-align" style="top:-3em"><span class="pstrut" style="height:3em"></span><span class="mord" style="padding-left:0.833em"><span class="mord mathnormal" style="margin-right:0.0359em">π</span></span></span><span style="top:-2.8092em"><span class="pstrut" style="height:3em"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em"><svg xmlns="http://www.w3.org/2000/svg" height="1.08em" preserveAspectRatio="xMinYMin slice" viewBox="0 0 400000 1080" width="400em"><path d="M95,702
 c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
 c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
 c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
@@ -706,11 +698,13 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 
 exports[`MDRS docs examples render unchanged 02-extensions/10-math.md #3 1`] = `
 "<ol class="mdrs-list mdrs-list--ordered mdrs-list--loose">
-<li class="mdrs-list-item"><p>The Basel problem:</p>
-<div class="mdrs-math mdrs-math--block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mfrac><mn>1</mn><msup><mi>n</mi><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><msup><mi>π</mi><mn>2</mn></msup><mn>6</mn></mfrac></mrow><annotation encoding="application/x-tex">\\sum_{n=1}^{\\infty} \\frac{1}{n^2} = \\frac{\\pi^2}{6}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.9185em;vertical-align:-1.2671em"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6514em"><span style="top:-1.8829em;margin-left:0em"><span class="pstrut" style="height:3.05em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em"><span class="pstrut" style="height:3.05em"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em"><span class="pstrut" style="height:3.05em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">∞</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2671em"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em"><span style="top:-2.314em"><span class="pstrut" style="height:3em"></span><span class="mord"><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em"><span style="top:-2.989em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em"><span class="pstrut" style="height:3em"></span><span class="frac-line" style="border-bottom-width:0.04em"></span></span><span style="top:-3.677em"><span class="pstrut" style="height:3em"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1771em;vertical-align:-0.686em"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em"><span style="top:-2.314em"><span class="pstrut" style="height:3em"></span><span class="mord"><span class="mord">6</span></span></span><span style="top:-3.23em"><span class="pstrut" style="height:3em"></span><span class="frac-line" style="border-bottom-width:0.04em"></span></span><span style="top:-3.677em"><span class="pstrut" style="height:3em"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em">π</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em"><span style="top:-3.063em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div></li>
+<li class="mdrs-list-item">
+<p>The Basel problem:</p>
+<div class="mdrs-math mdrs-math--block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mfrac><mn>1</mn><msup><mi>n</mi><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><msup><mi>π</mi><mn>2</mn></msup><mn>6</mn></mfrac></mrow><annotation encoding="application/x-tex">\\sum_{n=1}^{\\infty} \\frac{1}{n^2} = \\frac{\\pi^2}{6}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.9185em;vertical-align:-1.2671em"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6514em"><span style="top:-1.8829em;margin-left:0em"><span class="pstrut" style="height:3.05em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em"><span class="pstrut" style="height:3.05em"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em"><span class="pstrut" style="height:3.05em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">∞</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2671em"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em"><span style="top:-2.314em"><span class="pstrut" style="height:3em"></span><span class="mord"><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em"><span style="top:-2.989em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em"><span class="pstrut" style="height:3em"></span><span class="frac-line" style="border-bottom-width:0.04em"></span></span><span style="top:-3.677em"><span class="pstrut" style="height:3em"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1771em;vertical-align:-0.686em"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em"><span style="top:-2.314em"><span class="pstrut" style="height:3em"></span><span class="mord"><span class="mord">6</span></span></span><span style="top:-3.23em"><span class="pstrut" style="height:3em"></span><span class="frac-line" style="border-bottom-width:0.04em"></span></span><span style="top:-3.677em"><span class="pstrut" style="height:3em"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em">π</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em"><span style="top:-3.063em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+</li>
 </ol>
 <blockquote>
-<div class="mdrs-math mdrs-math--block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mo>=</mo><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">E = mc^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em"></span><span class="mord mathnormal" style="margin-right:0.0576em">E</span><span class="mspace" style="margin-right:0.2778em"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8641em"></span><span class="mord mathnormal">m</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em"><span style="top:-3.113em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></div>
+<div class="mdrs-math mdrs-math--block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">E = mc^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em"></span><span class="mord mathnormal" style="margin-right:0.0576em">E</span><span class="mspace" style="margin-right:0.2778em"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8641em"></span><span class="mord mathnormal">m</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em"><span style="top:-3.113em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></div>
 </blockquote>
 "
 `;
@@ -855,9 +849,11 @@ exports[`MDRS docs examples render unchanged README.md #1 1`] = `
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-lightbulb"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
     <span>Tip</span>
   </div>
-  <div class="mdrs-alert-content"><p>Directives open with <code>:::name</code> and close with a bare <code>:::</code>.</p>
+  <div class="mdrs-alert-content">
+<p>Directives open with <code>:::name</code> and close with a bare <code>:::</code>.</p>
 </div>
-</div><p>This build is a preview.</p>
+</div>
+<p>This build is a preview.</p>
 <p>Inline math: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi></mrow></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">e^{i\\pi} + 1 = 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.908em;vertical-align:-0.0833em"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8247em"><span style="top:-3.063em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em">iπ</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em"></span><span class="mord">0</span></span></span></span></p>
 "
 `;
@@ -868,37 +864,34 @@ exports[`MDRS docs examples render unchanged README.md #2 1`] = `
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-info"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
     <span>Note</span>
   </div>
-  <div class="mdrs-alert-content"><p>Also :::tip, :::important, :::warning and :::caution.</p>
+  <div class="mdrs-alert-content">
+<p>Also :::tip, :::important, :::warning and :::caution.</p>
 </div>
-</div><div class="mdrs-callout">
+</div>
+<div class="mdrs-callout">
   <div class="mdrs-callout-title">
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-rocket" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg><span>Changelog</span>
   </div>
-  <div class="mdrs-callout-content"><p>Custom callout. <code>title</code> is required, <code>icon</code> is optional.</p>
+  <div class="mdrs-callout-content">
+<p>Custom callout. <code>title</code> is required, <code>icon</code> is optional.</p>
 </div>
-</div><details class="mdrs-details">
- <summary class="mdrs-details-summary">
- <span class="mdrs-details-title">Click to expand</span>
- <span class="mdrs-details-icon" aria-hidden="true">
- <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-up-down"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
- <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-down-up"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg>
- </span>
- </summary>
- <div class="mdrs-details-body">
- <p>Collapsible content.</p>
- </div>
-</details><div class="mdrs-tabs">
+</div>
+<details class="mdrs-details"><summary class="mdrs-details-summary"><span class="mdrs-details-title">Click to expand</span><span class="mdrs-details-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-up-down"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-down-up"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg></span></summary><div class="mdrs-details-body"><p>Collapsible content.</p></div></details>
+<div class="mdrs-tabs">
   <div class="mdrs-tabs-header" role="tablist">
     <div class="mdrs-tabs-nav">
       <button type="button" role="tab" class="mdrs-tab mdrs-is-active" data-mdrs-tab-label="One" aria-selected="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-zap" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg>One</button><button type="button" role="tab" class="mdrs-tab" data-mdrs-tab-label="Two" aria-selected="false">Two</button>
     </div>
   </div>
   <div class="mdrs-tabs-body">
-    <div role="tabpanel" class="mdrs-tab-panel"><p>Any Markdown.</p>
-</div><div role="tabpanel" class="mdrs-tab-panel" hidden><p>More Markdown.</p>
+    <div role="tabpanel" class="mdrs-tab-panel">
+<p>Any Markdown.</p>
+</div><div role="tabpanel" class="mdrs-tab-panel" hidden>
+<p>More Markdown.</p>
 </div>
   </div>
-</div><div class="mdrs-snippets" data-mdrs-tab-key="pm">
+</div>
+<div class="mdrs-snippets" data-mdrs-tab-key="pm">
   <div class="mdrs-snippets-header hljs" role="tablist">
     <div class="mdrs-snippets-nav">
       <button type="button" role="tab" class="mdrs-tab mdrs-is-active" data-mdrs-tab-label="bun" aria-selected="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-terminal" aria-hidden="true"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></svg>bun</button>
@@ -906,20 +899,24 @@ exports[`MDRS docs examples render unchanged README.md #2 1`] = `
     <div class="mdrs-snippets-actions"></div>
   </div>
   <div class="mdrs-snippets-body">
-    <div role="tabpanel" class="mdrs-tab-panel"><pre><code class="language-sh">bun add katex
+    <div role="tabpanel" class="mdrs-tab-panel">
+<pre><code class="language-sh">bun add katex
 </code></pre>
 </div>
   </div>
-</div><div class="mdrs-steps">
+</div>
+<div class="mdrs-steps">
 <ol class="mdrs-steps-list">
 <li class="mdrs-step">First</li>
 <li class="mdrs-step">Second</li>
 </ol>
-</div><div class="mdrs-embed"><iframe src="https://www.youtube.com/embed/VIDEO_ID" loading="lazy" allowfullscreen title="Embedded content"></iframe></div><ul class="mdrs-list mdrs-list--unordered">
+</div>
+<div class="mdrs-embed"><iframe src="https://www.youtube.com/embed/VIDEO_ID" loading="lazy" allowfullscreen title="Embedded content"></iframe></div>
+<ul class="mdrs-list mdrs-list--unordered">
 <li class="mdrs-list-item mdrs-task mdrs-task--in-progress"><span class="mdrs-task-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 8v8"/><path d="m8.5 14 7-4"/><path d="m8.5 10 7 4"/></svg></span><span class="mdrs-sr-only">In progress: </span><div class="mdrs-task-content">In progress, also [/] [-] [!] [?]</div></li>
 </ul>
 <p>Inline <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">a^2 + b^2 = c^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8974em;vertical-align:-0.0833em"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em"><span style="top:-3.063em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em"><span style="top:-3.063em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em"><span style="top:-3.063em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> and a block:</p>
-<div class="mdrs-math mdrs-math--block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><mi mathvariant="normal">∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mtext> </mtext><mi>d</mi><mi>x</mi><mo>=</mo><msqrt><mi>π</mi></msqrt></mrow><annotation encoding="application/x-tex">\\int_{-\\infty}^{\\infty} e^{-x^2} \\, dx = \\sqrt{\\pi}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.3846em;vertical-align:-0.9703em"></span><span class="mop"><span class="mop op-symbol large-op" style="margin-right:0.4445em;position:relative;top:-0.0011em">∫</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4143em"><span style="top:-1.7881em;margin-left:-0.4445em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">∞</span></span></span></span><span style="top:-3.8129em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">∞</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9703em"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.0369em"><span style="top:-3.113em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8913em"><span style="top:-2.931em;margin-right:0.0714em"><span class="pstrut" style="height:2.5em"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.1908em"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8492em"><span class="svg-align" style="top:-3em"><span class="pstrut" style="height:3em"></span><span class="mord" style="padding-left:0.833em"><span class="mord mathnormal" style="margin-right:0.0359em">π</span></span></span><span style="top:-2.8092em"><span class="pstrut" style="height:3em"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+<div class="mdrs-math mdrs-math--block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><mi mathvariant="normal">∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mtext> </mtext><mi>d</mi><mi>x</mi><mo>=</mo><msqrt><mi>π</mi></msqrt></mrow><annotation encoding="application/x-tex">\\int_{-\\infty}^{\\infty} e^{-x^2} \\, dx = \\sqrt{\\pi}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.3846em;vertical-align:-0.9703em"></span><span class="mop"><span class="mop op-symbol large-op" style="margin-right:0.4445em;position:relative;top:-0.0011em">∫</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4143em"><span style="top:-1.7881em;margin-left:-0.4445em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">∞</span></span></span></span><span style="top:-3.8129em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">∞</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9703em"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.0369em"><span style="top:-3.113em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8913em"><span style="top:-2.931em;margin-right:0.0714em"><span class="pstrut" style="height:2.5em"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.1908em"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8492em"><span class="svg-align" style="top:-3em"><span class="pstrut" style="height:3em"></span><span class="mord" style="padding-left:0.833em"><span class="mord mathnormal" style="margin-right:0.0359em">π</span></span></span><span style="top:-2.8092em"><span class="pstrut" style="height:3em"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em"><svg xmlns="http://www.w3.org/2000/svg" height="1.08em" preserveAspectRatio="xMinYMin slice" viewBox="0 0 400000 1080" width="400em"><path d="M95,702
 c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
 c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
 c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
@@ -955,9 +952,11 @@ exports[`MDRS docs examples render unchanged markdown-demo fixture 1`] = `
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-info"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
     <span>Note</span>
   </div>
-  <div class="mdrs-alert-content"><p><strong>Welcome to my-site.example, where markdown comes alive.</strong> This is not your average markdown renderer. What you are reading right now is a living document: every heading, chart, formula, and data point on this page is processed by our custom-built <strong>Next-Gen Markdown Engine</strong>, compiled at the edge, and delivered in under 100ms. Below is everything it can do.</p>
+  <div class="mdrs-alert-content">
+<p><strong>Welcome to my-site.example, where markdown comes alive.</strong> This is not your average markdown renderer. What you are reading right now is a living document: every heading, chart, formula, and data point on this page is processed by our custom-built <strong>Next-Gen Markdown Engine</strong>, compiled at the edge, and delivered in under 100ms. Below is everything it can do.</p>
 </div>
-</div><hr>
+</div>
+<hr>
 <h2>Typography That Speaks</h2>
 <p>Formatting is the foundation. We support every inline style you would expect, and a few you would not.</p>
 <ul class="mdrs-list mdrs-list--unordered">
@@ -984,7 +983,8 @@ exports[`MDRS docs examples render unchanged markdown-demo fixture 1`] = `
 <blockquote>
 <p>A greater than sign opens a blockquote.</p>
 </blockquote>
-<p>A backslash at the end of a line<br>forces a line break.</p>
+<p>A backslash at the end of a line<br>
+forces a line break.</p>
 <p>Three asterisks or three dashes draw a thematic break:</p>
 <hr>
 <hr>
@@ -995,7 +995,8 @@ exports[`MDRS docs examples render unchanged markdown-demo fixture 1`] = `
 <li class="mdrs-list-item">Configure server-side rendering:<ol class="mdrs-list mdrs-list--ordered">
 <li class="mdrs-list-item">Set up KaTeX compilation</li>
 <li class="mdrs-list-item">Wire Mermaid lazy hydration</li>
-</ol></li>
+</ol>
+</li>
 <li class="mdrs-list-item">Ship it</li>
 </ol>
 <h3>Unordered Lists</h3>
@@ -1017,7 +1018,8 @@ exports[`MDRS docs examples render unchanged markdown-demo fixture 1`] = `
 <li class="mdrs-list-item mdrs-task mdrs-task--done"><span class="mdrs-task-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 12 2 2 4-4"/></svg></span><span class="mdrs-sr-only">Done: </span><div class="mdrs-task-content">Sub-task: multi-backref letter indexing</div></li>
 <li class="mdrs-list-item mdrs-task mdrs-task--in-progress"><span class="mdrs-task-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 8v8"/><path d="m8.5 14 7-4"/><path d="m8.5 10 7 4"/></svg></span><span class="mdrs-sr-only">In progress: </span><div class="mdrs-task-content">Sub-task: smooth scroll behavior</div></li>
 <li class="mdrs-list-item mdrs-task mdrs-task--todo"><span class="mdrs-task-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon"><rect width="18" height="18" x="3" y="3" rx="2"/></svg></span><span class="mdrs-sr-only">To do: </span><div class="mdrs-task-content">Sub-task: accessibility audit</div></li>
-</ul></div></li>
+</ul>
+</div></li>
 </ul>
 <hr>
 <h2>Callouts</h2>
@@ -1032,37 +1034,47 @@ Background context.
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-info"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
     <span>Note</span>
   </div>
-  <div class="mdrs-alert-content"><p>Background context or supplementary information: things the reader should know but can safely skip.</p>
+  <div class="mdrs-alert-content">
+<p>Background context or supplementary information: things the reader should know but can safely skip.</p>
 </div>
-</div><div class="mdrs-alert mdrs-alert--tip">
+</div>
+<div class="mdrs-alert mdrs-alert--tip">
   <div class="mdrs-alert-title">
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-lightbulb"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
     <span>Tip</span>
   </div>
-  <div class="mdrs-alert-content"><p>Performance tricks, shortcuts, or best practices that save time.</p>
+  <div class="mdrs-alert-content">
+<p>Performance tricks, shortcuts, or best practices that save time.</p>
 </div>
-</div><div class="mdrs-alert mdrs-alert--important">
+</div>
+<div class="mdrs-alert mdrs-alert--important">
   <div class="mdrs-alert-title">
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-message-square-warning"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v2"/><path d="M12 13h.01"/></svg>
     <span>Important</span>
   </div>
-  <div class="mdrs-alert-content"><p>Prerequisites, critical configuration, or steps that must not be skipped.</p>
+  <div class="mdrs-alert-content">
+<p>Prerequisites, critical configuration, or steps that must not be skipped.</p>
 </div>
-</div><div class="mdrs-alert mdrs-alert--warning">
+</div>
+<div class="mdrs-alert mdrs-alert--warning">
   <div class="mdrs-alert-title">
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-alert-triangle"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
     <span>Warning</span>
   </div>
-  <div class="mdrs-alert-content"><p>Deprecations, breaking changes, or behaviors that might surprise you.</p>
+  <div class="mdrs-alert-content">
+<p>Deprecations, breaking changes, or behaviors that might surprise you.</p>
 </div>
-</div><div class="mdrs-alert mdrs-alert--caution">
+</div>
+<div class="mdrs-alert mdrs-alert--caution">
   <div class="mdrs-alert-title">
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-circle-alert"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
     <span>Caution</span>
   </div>
-  <div class="mdrs-alert-content"><p>Actions that risk data loss, security exposure, or irreversible damage.</p>
+  <div class="mdrs-alert-content">
+<p>Actions that risk data loss, security exposure, or irreversible damage.</p>
 </div>
-</div><h3>Custom Callouts</h3>
+</div>
+<h3>Custom Callouts</h3>
 <p>Beyond the five fixed types, <code>:::callout</code> takes a required <code>title</code> and an optional <code>icon</code>. Icons resolve to Lucide first and fall back to Bootstrap Icons. Use <code>lucide-</code> or <code>bi-</code> to pick a library explicitly:</p>
 <pre data-mdrs-filename="callout.md"><code class="language-markdown">:::callout title=&quot;Changelog&quot; icon=&quot;list&quot;
 Content with **Markdown**.
@@ -1072,33 +1084,43 @@ Content with **Markdown**.
   <div class="mdrs-callout-title">
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-list" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg><span>Changelog</span>
   </div>
-  <div class="mdrs-callout-content"><p><strong>v2.1.0</strong>: Added <code>:::define</code> variable interpolation with live <code>get()</code> data binding, rich media embeds, and custom callouts.</p>
+  <div class="mdrs-callout-content">
+<p><strong>v2.1.0</strong>: Added <code>:::define</code> variable interpolation with live <code>get()</code> data binding, rich media embeds, and custom callouts.</p>
 </div>
-</div><div class="mdrs-callout">
+</div>
+<div class="mdrs-callout">
   <div class="mdrs-callout-title">
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-zap" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg><span>Pro Tip</span>
   </div>
-  <div class="mdrs-callout-content"><p>Combine <code>:::define</code> variables with <code>\${if condition}…\${endif}</code> syntax to show or hide entire paragraphs based on runtime state, no JavaScript required.</p>
+  <div class="mdrs-callout-content">
+<p>Combine <code>:::define</code> variables with <code>\${if condition}…\${endif}</code> syntax to show or hide entire paragraphs based on runtime state, no JavaScript required.</p>
 </div>
-</div><div class="mdrs-callout">
+</div>
+<div class="mdrs-callout">
   <div class="mdrs-callout-title">
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-rocket" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg><span>Forced Lucide icon</span>
   </div>
-  <div class="mdrs-callout-content"><p><code>icon=&quot;lucide-rocket&quot;</code> always uses the Lucide library.</p>
+  <div class="mdrs-callout-content">
+<p><code>icon=&quot;lucide-rocket&quot;</code> always uses the Lucide library.</p>
 </div>
-</div><div class="mdrs-callout">
+</div>
+<div class="mdrs-callout">
   <div class="mdrs-callout-title">
     <i class="mdrs-icon bi bi-facebook" aria-hidden="true"></i><span>Forced Bootstrap icon</span>
   </div>
-  <div class="mdrs-callout-content"><p><code>icon=&quot;bi-facebook&quot;</code> always uses Bootstrap Icons.</p>
+  <div class="mdrs-callout-content">
+<p><code>icon=&quot;bi-facebook&quot;</code> always uses Bootstrap Icons.</p>
 </div>
-</div><div class="mdrs-callout">
+</div>
+<div class="mdrs-callout">
   <div class="mdrs-callout-title">
     <span>No icon</span>
   </div>
-  <div class="mdrs-callout-content"><p>The <code>icon</code> attribute is optional.</p>
+  <div class="mdrs-callout-content">
+<p>The <code>icon</code> attribute is optional.</p>
 </div>
-</div><hr>
+</div>
+<hr>
 <h2>Code Blocks</h2>
 <h3>Filename and Line Markers</h3>
 <p>Add <code>filename=&quot;...&quot;</code> after the language to show a file name next to it. The downloaded file gets the same name. Add <code>mark=...</code> to spotlight lines; ranges use <code>..</code>. Both are optional. Here, lines 2 and 5 to 7 are highlighted:</p>
@@ -1152,7 +1174,7 @@ export function createAuthStore(initialSession: AuthSession | null) {
 <h2>Mathematical Formulas</h2>
 <p>KaTeX compiles entirely server-side, with zero client JavaScript for math rendering.</p>
 <h3>Inline</h3>
-<p>Wrap a formula in double dollar signs on a single line: <code>$$ formula $$</code>. Euler&#39;s identity <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi></mrow></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">e^{i\\pi} + 1 = 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.908em;vertical-align:-0.0833em"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8247em"><span style="top:-3.063em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em">iπ</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em"></span><span class="mord">0</span></span></span></span> is often called the most beautiful equation in mathematics. The Pythagorean theorem <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">a^2 + b^2 = c^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8974em;vertical-align:-0.0833em"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em"><span style="top:-3.063em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em"><span style="top:-3.063em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em"><span style="top:-3.063em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> and the quadratic formula <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><mrow><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></mrow></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.3845em;vertical-align:-0.345em"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0395em"><span style="top:-2.655em"><span class="pstrut" style="height:3em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span><span class="mord mathnormal mtight">a</span></span></span></span><span style="top:-3.23em"><span class="pstrut" style="height:3em"></span><span class="frac-line" style="border-bottom-width:0.04em"></span></span><span style="top:-3.394em"><span class="pstrut" style="height:3em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mathnormal mtight">b</span><span class="mbin mtight">±</span><span class="mord sqrt mtight"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9221em"><span class="svg-align" style="top:-3em"><span class="pstrut" style="height:3em"></span><span class="mord mtight" style="padding-left:0.833em"><span class="mord mtight"><span class="mord mathnormal mtight">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7463em"><span style="top:-2.786em;margin-right:0.0714em"><span class="pstrut" style="height:2.5em"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mbin mtight">−</span><span class="mord mtight">4</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">c</span></span></span><span style="top:-2.8821em"><span class="pstrut" style="height:3em"></span><span class="hide-tail mtight" style="min-width:0.853em;height:1.08em"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+<p>Wrap a formula in double dollar signs on a single line: <code>$$ formula $$</code>. Euler&#39;s identity <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi></mrow></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">e^{i\\pi} + 1 = 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.908em;vertical-align:-0.0833em"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8247em"><span style="top:-3.063em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em">iπ</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em"></span><span class="mord">0</span></span></span></span> is often called the most beautiful equation in mathematics. The Pythagorean theorem <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">a^2 + b^2 = c^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8974em;vertical-align:-0.0833em"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em"><span style="top:-3.063em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em"><span style="top:-3.063em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em"><span style="top:-3.063em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> and the quadratic formula <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><mrow><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></mrow></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.3845em;vertical-align:-0.345em"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0395em"><span style="top:-2.655em"><span class="pstrut" style="height:3em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span><span class="mord mathnormal mtight">a</span></span></span></span><span style="top:-3.23em"><span class="pstrut" style="height:3em"></span><span class="frac-line" style="border-bottom-width:0.04em"></span></span><span style="top:-3.394em"><span class="pstrut" style="height:3em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mathnormal mtight">b</span><span class="mbin mtight">±</span><span class="mord sqrt mtight"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9221em"><span class="svg-align" style="top:-3em"><span class="pstrut" style="height:3em"></span><span class="mord mtight" style="padding-left:0.833em"><span class="mord mtight"><span class="mord mathnormal mtight">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7463em"><span style="top:-2.786em;margin-right:0.0714em"><span class="pstrut" style="height:2.5em"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mbin mtight">−</span><span class="mord mtight">4</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">c</span></span></span><span style="top:-2.8821em"><span class="pstrut" style="height:3em"></span><span class="hide-tail mtight" style="min-width:0.853em;height:1.08em"><svg xmlns="http://www.w3.org/2000/svg" height="1.08em" preserveAspectRatio="xMinYMin slice" viewBox="0 0 400000 1080" width="400em"><path d="M95,702
 c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
 c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
 c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
@@ -1166,7 +1188,7 @@ c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
 M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1179em"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span> render seamlessly inline. A single dollar sign stays plain text, so prices like $5 and $10 are safe.</p>
 <h3>Block Display</h3>
 <p>Use a <code>:::math</code> block for display equations. The Gaussian integral, one of the most important results in probability theory:</p>
-<div class="mdrs-math mdrs-math--block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><mi mathvariant="normal">∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mtext> </mtext><mi>d</mi><mi>x</mi><mo>=</mo><msqrt><mi>π</mi></msqrt></mrow><annotation encoding="application/x-tex">\\int_{-\\infty}^{\\infty} e^{-x^2} \\, dx = \\sqrt{\\pi}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.3846em;vertical-align:-0.9703em"></span><span class="mop"><span class="mop op-symbol large-op" style="margin-right:0.4445em;position:relative;top:-0.0011em">∫</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4143em"><span style="top:-1.7881em;margin-left:-0.4445em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">∞</span></span></span></span><span style="top:-3.8129em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">∞</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9703em"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.0369em"><span style="top:-3.113em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8913em"><span style="top:-2.931em;margin-right:0.0714em"><span class="pstrut" style="height:2.5em"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.1908em"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8492em"><span class="svg-align" style="top:-3em"><span class="pstrut" style="height:3em"></span><span class="mord" style="padding-left:0.833em"><span class="mord mathnormal" style="margin-right:0.0359em">π</span></span></span><span style="top:-2.8092em"><span class="pstrut" style="height:3em"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+<div class="mdrs-math mdrs-math--block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><mi mathvariant="normal">∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mtext> </mtext><mi>d</mi><mi>x</mi><mo>=</mo><msqrt><mi>π</mi></msqrt></mrow><annotation encoding="application/x-tex">\\int_{-\\infty}^{\\infty} e^{-x^2} \\, dx = \\sqrt{\\pi}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.3846em;vertical-align:-0.9703em"></span><span class="mop"><span class="mop op-symbol large-op" style="margin-right:0.4445em;position:relative;top:-0.0011em">∫</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4143em"><span style="top:-1.7881em;margin-left:-0.4445em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">∞</span></span></span></span><span style="top:-3.8129em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">∞</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9703em"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.0369em"><span style="top:-3.113em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8913em"><span style="top:-2.931em;margin-right:0.0714em"><span class="pstrut" style="height:2.5em"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.1908em"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8492em"><span class="svg-align" style="top:-3em"><span class="pstrut" style="height:3em"></span><span class="mord" style="padding-left:0.833em"><span class="mord mathnormal" style="margin-right:0.0359em">π</span></span></span><span style="top:-2.8092em"><span class="pstrut" style="height:3em"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em"><svg xmlns="http://www.w3.org/2000/svg" height="1.08em" preserveAspectRatio="xMinYMin slice" viewBox="0 0 400000 1080" width="400em"><path d="M95,702
 c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
 c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
 c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
@@ -1179,7 +1201,7 @@ s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
 c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
 M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1908em"><span></span></span></span></span></span></span></span></span></span></div>
 <p>The Basel problem, solved by Euler in 1734:</p>
-<div class="mdrs-math mdrs-math--block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mfrac><mn>1</mn><msup><mi>n</mi><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><msup><mi>π</mi><mn>2</mn></msup><mn>6</mn></mfrac></mrow><annotation encoding="application/x-tex">\\sum_{n=1}^{\\infty} \\frac{1}{n^2} = \\frac{\\pi^2}{6}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.9185em;vertical-align:-1.2671em"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6514em"><span style="top:-1.8829em;margin-left:0em"><span class="pstrut" style="height:3.05em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em"><span class="pstrut" style="height:3.05em"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em"><span class="pstrut" style="height:3.05em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">∞</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2671em"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em"><span style="top:-2.314em"><span class="pstrut" style="height:3em"></span><span class="mord"><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em"><span style="top:-2.989em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em"><span class="pstrut" style="height:3em"></span><span class="frac-line" style="border-bottom-width:0.04em"></span></span><span style="top:-3.677em"><span class="pstrut" style="height:3em"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1771em;vertical-align:-0.686em"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em"><span style="top:-2.314em"><span class="pstrut" style="height:3em"></span><span class="mord"><span class="mord">6</span></span></span><span style="top:-3.23em"><span class="pstrut" style="height:3em"></span><span class="frac-line" style="border-bottom-width:0.04em"></span></span><span style="top:-3.677em"><span class="pstrut" style="height:3em"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em">π</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em"><span style="top:-3.063em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<div class="mdrs-math mdrs-math--block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mfrac><mn>1</mn><msup><mi>n</mi><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><msup><mi>π</mi><mn>2</mn></msup><mn>6</mn></mfrac></mrow><annotation encoding="application/x-tex">\\sum_{n=1}^{\\infty} \\frac{1}{n^2} = \\frac{\\pi^2}{6}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.9185em;vertical-align:-1.2671em"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6514em"><span style="top:-1.8829em;margin-left:0em"><span class="pstrut" style="height:3.05em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em"><span class="pstrut" style="height:3.05em"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em"><span class="pstrut" style="height:3.05em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">∞</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2671em"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em"><span style="top:-2.314em"><span class="pstrut" style="height:3em"></span><span class="mord"><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em"><span style="top:-2.989em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em"><span class="pstrut" style="height:3em"></span><span class="frac-line" style="border-bottom-width:0.04em"></span></span><span style="top:-3.677em"><span class="pstrut" style="height:3em"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1771em;vertical-align:-0.686em"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em"><span style="top:-2.314em"><span class="pstrut" style="height:3em"></span><span class="mord"><span class="mord">6</span></span></span><span style="top:-3.23em"><span class="pstrut" style="height:3em"></span><span class="frac-line" style="border-bottom-width:0.04em"></span></span><span style="top:-3.677em"><span class="pstrut" style="height:3em"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em">π</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em"><span style="top:-3.063em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
 <hr>
 <h2>Architecture Diagrams</h2>
 <p>Mermaid.js renders lazily in the browser. The engine injects a loading placeholder at SSR time and hydrates the SVG on scroll.</p>
@@ -1214,7 +1236,8 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
     </div>
   </div>
   <div class="mdrs-tabs-body">
-    <div role="tabpanel" class="mdrs-tab-panel"><p>SSR generates the full HTML on the server before sending it to the browser. The page is immediately readable: search engines index real content, and users on slow connections see meaningful output without waiting for JavaScript to boot.</p>
+    <div role="tabpanel" class="mdrs-tab-panel">
+<p>SSR generates the full HTML on the server before sending it to the browser. The page is immediately readable: search engines index real content, and users on slow connections see meaningful output without waiting for JavaScript to boot.</p>
 <h4>When to use SSR</h4>
 <div class="mdrs-steps">
 <ol class="mdrs-steps-list">
@@ -1222,7 +1245,9 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li class="mdrs-step">Users on low-powered devices or constrained networks.</li>
 <li class="mdrs-step">Pages where time-to-first-byte is more important than interactivity latency.</li>
 </ol>
-</div></div><div role="tabpanel" class="mdrs-tab-panel" hidden><p>CSR ships a minimal HTML shell and builds the page entirely in the browser via JavaScript. The initial load is faster in bytes, but the page is blank until the framework hydrates, making it unsuitable for content that needs to be indexed or immediately visible.</p>
+</div>
+</div><div role="tabpanel" class="mdrs-tab-panel" hidden>
+<p>CSR ships a minimal HTML shell and builds the page entirely in the browser via JavaScript. The initial load is faster in bytes, but the page is blank until the framework hydrates, making it unsuitable for content that needs to be indexed or immediately visible.</p>
 <h4>When to use CSR</h4>
 <div class="mdrs-steps">
 <ol class="mdrs-steps-list">
@@ -1230,9 +1255,11 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li class="mdrs-step">Authenticated pages behind a login wall (no SEO needed).</li>
 <li class="mdrs-step">Single-page apps where subsequent navigation speed matters more than first paint.</li>
 </ol>
-</div></div>
+</div>
+</div>
   </div>
-</div><h3>Code Snippets (<code>:::snippets</code>)</h3>
+</div>
+<h3>Code Snippets (<code>:::snippets</code>)</h3>
 <p><code>:::snippets</code> is the code-oriented variant: it adds copy and download controls for the active tab. The optional <code>key</code> synchronizes every snippet group that shares it. Pick your package manager once, and every code block updates:</p>
 <div class="mdrs-snippets" data-mdrs-tab-key="bundler">
   <div class="mdrs-snippets-header hljs" role="tablist">
@@ -1242,17 +1269,22 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
     <div class="mdrs-snippets-actions"></div>
   </div>
   <div class="mdrs-snippets-body">
-    <div role="tabpanel" class="mdrs-tab-panel"><pre><code class="language-bash">bun add layerchart katex mermaid
+    <div role="tabpanel" class="mdrs-tab-panel">
+<pre><code class="language-bash">bun add layerchart katex mermaid
 </code></pre>
-</div><div role="tabpanel" class="mdrs-tab-panel" hidden><pre><code class="language-bash">npm install layerchart katex mermaid
+</div><div role="tabpanel" class="mdrs-tab-panel" hidden>
+<pre><code class="language-bash">npm install layerchart katex mermaid
 </code></pre>
-</div><div role="tabpanel" class="mdrs-tab-panel" hidden><pre><code class="language-bash">pnpm add layerchart katex mermaid
+</div><div role="tabpanel" class="mdrs-tab-panel" hidden>
+<pre><code class="language-bash">pnpm add layerchart katex mermaid
 </code></pre>
-</div><div role="tabpanel" class="mdrs-tab-panel" hidden><pre><code class="language-bash">yarn add layerchart katex mermaid
+</div><div role="tabpanel" class="mdrs-tab-panel" hidden>
+<pre><code class="language-bash">yarn add layerchart katex mermaid
 </code></pre>
 </div>
   </div>
-</div><p>Select a tab above, then notice the selection carries over here:</p>
+</div>
+<p>Select a tab above, then notice the selection carries over here:</p>
 <div class="mdrs-snippets" data-mdrs-tab-key="bundler">
   <div class="mdrs-snippets-header hljs" role="tablist">
     <div class="mdrs-snippets-nav">
@@ -1261,17 +1293,22 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
     <div class="mdrs-snippets-actions"></div>
   </div>
   <div class="mdrs-snippets-body">
-    <div role="tabpanel" class="mdrs-tab-panel"><pre><code class="language-bash">bun run dev
+    <div role="tabpanel" class="mdrs-tab-panel">
+<pre><code class="language-bash">bun run dev
 </code></pre>
-</div><div role="tabpanel" class="mdrs-tab-panel" hidden><pre><code class="language-bash">npm run dev
+</div><div role="tabpanel" class="mdrs-tab-panel" hidden>
+<pre><code class="language-bash">npm run dev
 </code></pre>
-</div><div role="tabpanel" class="mdrs-tab-panel" hidden><pre><code class="language-bash">pnpm dev
+</div><div role="tabpanel" class="mdrs-tab-panel" hidden>
+<pre><code class="language-bash">pnpm dev
 </code></pre>
-</div><div role="tabpanel" class="mdrs-tab-panel" hidden><pre><code class="language-bash">yarn dev
+</div><div role="tabpanel" class="mdrs-tab-panel" hidden>
+<pre><code class="language-bash">yarn dev
 </code></pre>
 </div>
   </div>
-</div><hr>
+</div>
+<hr>
 <h2>Step-by-Step Timelines</h2>
 <p>The <code>:::steps</code> directive transforms lists and headings into a numbered timeline with connecting lines.</p>
 <h3>Heading-Based</h3>
@@ -1286,7 +1323,8 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <div class="mdrs-step"><h3>Verify and Ship</h3>
 <pre><code class="language-bash">bun run check &amp;&amp; bun run lint
 </code></pre></div>
-</div><h3>Ordered List-Based</h3>
+</div>
+<h3>Ordered List-Based</h3>
 <div class="mdrs-steps">
 <ol class="mdrs-steps-list">
 <li class="mdrs-step">Clone the repository and create your <code>.env</code> from the example template.</li>
@@ -1294,14 +1332,16 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li class="mdrs-step">Start the dev server with <code>bun run dev</code>, hot module replacement included.</li>
 <li class="mdrs-step">Verify with <code>bun run check</code> and <code>bun run lint</code> before pushing.</li>
 </ol>
-</div><h3>Unordered List-Based</h3>
+</div>
+<h3>Unordered List-Based</h3>
 <div class="mdrs-steps">
 <ol class="mdrs-steps-list">
 <li class="mdrs-step"><div class="mdrs-list-content">Provision edge functions and R2 storage buckets.</div></li>
 <li class="mdrs-step"><div class="mdrs-list-content">Run the integration smoke test suite.</div></li>
 <li class="mdrs-step"><div class="mdrs-list-content">Promote the preview deployment to production.</div></li>
 </ol>
-</div><hr>
+</div>
+<hr>
 <h2>Dynamic Variables</h2>
 <p>Every value on this page is alive. The <code>:::define</code> block at the top of this document declares typed variables (strings, numbers, booleans, arrays, and objects) with full expression support: arithmetic (<code>+ - * / %</code>), comparison (<code>== != &gt; &lt; &gt;= &lt;=</code>), logical (<code>&amp;&amp; || !</code>), and cross-references via <code>this.*</code>.</p>
 <h3>What was declared</h3>
@@ -1344,7 +1384,9 @@ engine_stats: { directives: 14, chart_types: 5, since: 2026, stable: true }
 <hr>
 <h2>Media Embeds</h2>
 <p>A single <code>:::embed url=&quot;...&quot;</code> line handles provider detection, responsive aspect-ratio wrapping, and iframe security. No manual HTML needed, and no closing line:</p>
-<div class="mdrs-embed"><iframe src="https://www.youtube.com/embed/Ec08db2hP10" loading="lazy" allowfullscreen title="Embedded content"></iframe></div><div class="mdrs-embed"><iframe src="https://www.youtube.com/embed/VyPwEZTIpVc" loading="lazy" allowfullscreen title="Embedded content"></iframe></div><p>Unrecognized providers fall back to a styled external link instead of a broken iframe:</p>
+<div class="mdrs-embed"><iframe src="https://www.youtube.com/embed/Ec08db2hP10" loading="lazy" allowfullscreen title="Embedded content"></iframe></div>
+<div class="mdrs-embed"><iframe src="https://www.youtube.com/embed/VyPwEZTIpVc" loading="lazy" allowfullscreen title="Embedded content"></iframe></div>
+<p>Unrecognized providers fall back to a styled external link instead of a broken iframe:</p>
 <p><a href="https://example.com/some-video" class="mdrs-external-link" target="_blank" rel="noopener noreferrer">https://example.com/some-video<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-external-link"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></p>
 <hr>
 <h2>Feature Matrix</h2>
@@ -1417,47 +1459,16 @@ engine_stats: { directives: 14, chart_types: 5, since: 2026, stable: true }
 <hr>
 <h2>Collapsible Sections</h2>
 <p>Use <code>:::details</code> with a required <code>summary</code>. The content is regular Markdown, and details can be nested:</p>
-<details class="mdrs-details">
- <summary class="mdrs-details-summary">
- <span class="mdrs-details-title">What does server-side rendered math actually mean?</span>
- <span class="mdrs-details-icon" aria-hidden="true">
- <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-up-down"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
- <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-down-up"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg>
- </span>
- </summary>
- <div class="mdrs-details-body">
- <p>KaTeX compiles LaTeX expressions into HTML and MathML markup during the SSR pass on the server. The browser receives fully-formed math output: no JavaScript bundle, no render flash, no layout shift. This is why formulas on this page appear instantly even with JavaScript disabled.</p>
- </div>
-</details><details class="mdrs-details">
- <summary class="mdrs-details-summary">
- <span class="mdrs-details-title">How are Mermaid diagrams loaded without blocking the page?</span>
- <span class="mdrs-details-icon" aria-hidden="true">
- <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-up-down"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
- <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-down-up"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg>
- </span>
- </summary>
- <div class="mdrs-details-body">
- <p>The markdown compiler replaces each mermaid fence with a lightweight placeholder div. A client-side observer watches for viewport intersection, then dynamically imports the Mermaid library and renders the SVG in place. The diagram never blocks initial page load.</p>
-<details class="mdrs-details">
- <summary class="mdrs-details-summary">
- <span class="mdrs-details-title">Nested example</span>
- <span class="mdrs-details-icon" aria-hidden="true">
- <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-up-down"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
- <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-down-up"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg>
- </span>
- </summary>
- <div class="mdrs-details-body">
- <p>Details can contain any other block, including code and lists:</p>
+<details class="mdrs-details"><summary class="mdrs-details-summary"><span class="mdrs-details-title">What does server-side rendered math actually mean?</span><span class="mdrs-details-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-up-down"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-down-up"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg></span></summary><div class="mdrs-details-body"><p>KaTeX compiles LaTeX expressions into HTML and MathML markup during the SSR pass on the server. The browser receives fully-formed math output: no JavaScript bundle, no render flash, no layout shift. This is why formulas on this page appear instantly even with JavaScript disabled.</p></div></details>
+<details class="mdrs-details"><summary class="mdrs-details-summary"><span class="mdrs-details-title">How are Mermaid diagrams loaded without blocking the page?</span><span class="mdrs-details-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-up-down"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-down-up"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg></span></summary><div class="mdrs-details-body"><p>The markdown compiler replaces each mermaid fence with a lightweight placeholder div. A client-side observer watches for viewport intersection, then dynamically imports the Mermaid library and renders the SVG in place. The diagram never blocks initial page load.</p>
+<details class="mdrs-details"><summary class="mdrs-details-summary"><span class="mdrs-details-title">Nested example</span><span class="mdrs-details-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-up-down"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mdrs-icon mdrs-icon-chevrons-down-up"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg></span></summary><div class="mdrs-details-body"><p>Details can contain any other block, including code and lists:</p>
 <ul class="mdrs-list mdrs-list--unordered">
 <li class="mdrs-list-item"><span class="mdrs-list-marker" aria-hidden="true"></span><div class="mdrs-list-content">A list item</div></li>
 <li class="mdrs-list-item"><span class="mdrs-list-marker" aria-hidden="true"></span><div class="mdrs-list-content">Another list item</div></li>
 </ul>
 <pre data-mdrs-filename="nested.sh"><code class="language-bash">echo &quot;inside a nested details block&quot;
-</code></pre>
- </div>
-</details>
- </div>
-</details><hr>
+</code></pre></div></details></div></details>
+<hr>
 <h2>Footnotes</h2>
 <p>The engine compiles <code>[^label]</code> markers into superscript links with numbered back-references<sup><a id="mdrs-fn-ref-1" href="#mdrs-fn-1" data-mdrs-fn-ref="" aria-describedby="mdrs-fn-label">[1]</a></sup>. KaTeX math runs entirely at build time<sup><a id="mdrs-fn-ref-math" href="#mdrs-fn-math" data-mdrs-fn-ref="" aria-describedby="mdrs-fn-label">[2]</a></sup>, and the <code>get()</code> call demonstrated above reads the same JSON as the REST API<sup><a id="mdrs-fn-ref-api" href="#mdrs-fn-api" data-mdrs-fn-ref="" aria-describedby="mdrs-fn-label">[3]</a></sup>.</p>
 <section class="mdrs-footnotes mdrs-references" data-mdrs-footnotes="">

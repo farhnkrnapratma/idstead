@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { describe, expect, test } from 'bun:test';
-import { renderMarkdown } from '../packages/mdrs/core/src/markdown.ts';
+import { renderMarkdown } from '@mdrs/core/lazy';
 
 const cdn = 'https://cdn.example.com';
 

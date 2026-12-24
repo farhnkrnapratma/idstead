@@ -60,6 +60,7 @@ export function buildContentSecurityPolicy(env: CspEnv = {}): string {
         'default-src': ["'self'"],
         'script-src': [
             "'self'",
+            "'wasm-unsafe-eval'",
             ...SCRIPT_SOURCES,
             ...SVELTE_EVENT_REPLAY,
             ...(env.analytics?.script ?? []),

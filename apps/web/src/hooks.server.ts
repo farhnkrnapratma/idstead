@@ -5,7 +5,7 @@
 import { sequence } from '@sveltejs/kit/hooks';
 import * as Sentry from '@sentry/sveltekit';
 import { redirect } from '@sveltejs/kit';
-import type { Handle } from '@sveltejs/kit/hooks';
+import type { Handle, ServerInit } from '@sveltejs/kit/hooks';
 import { writeFreezeHandle } from '#lib/server/writeFreeze.ts';
 import { csrfHandle } from '#lib/server/csrf.ts';
 import * as publicEnv from '$app/env/public';
@@ -14,6 +14,7 @@ import { assetNames, serveIdentityAsset } from '#lib/server/profileAssets.ts';
 import { publicResponse } from '#lib/server/publicResponse.ts';
 import { privateRequestIntegrations } from '#lib/server/sentryPrivacy.ts';
 import { htmlContentSecurityPolicy } from '#lib/server/csp.ts';
+import { loadMdrs } from '#lib/server/mdrs.ts';
 import { inlineScriptHashes } from '#lib/server/cspHashes.ts';
 import { apiErrorEnvelope, needsApiEnvelope } from '#lib/server/apiEnvelope.ts';
 import { checkRateLimit, clientIp } from '#lib/server/rateLimit.ts';
@@ -262,5 +263,7 @@ export const handle: Handle = sequence(
     pageDataCache,
     writeFreezeHandle
 );
+
+export const init: ServerInit = loadMdrs;
 
 export const handleError = Sentry.handleErrorWithSentry();

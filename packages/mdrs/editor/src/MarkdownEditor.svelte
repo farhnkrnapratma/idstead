@@ -7,7 +7,8 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 <script lang="ts">
     import { onMount } from 'svelte';
     import type { Attachment } from 'svelte/attachments';
-    import { renderMarkdown, injectHeadingIds, prefixHashLinks } from '@mdrs/core';
+    import { renderMarkdown, injectHeadingIds, prefixHashLinks } from '@mdrs/core/lazy';
+    import { loadMdrsEngine } from '@mdrs/dom/engine.ts';
     import 'katex/dist/katex.min.css';
     import './editor.css';
     import { applyCodeThemeVariables } from '@mdrs/dom/codeBlocks.ts';
@@ -55,7 +56,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
         stickyTopClass = 'top-0',
         stickyBottomClass = 'bottom-0',
         class: className = '',
-        render = markdown => renderMarkdown(markdown),
+        render = async markdown => renderMarkdown(markdown),
         onblur,
         onImageUpload,
         onVideoUpload,
@@ -98,7 +99,10 @@ SPDX-License-Identifier: MIT OR Apache-2.0
     $effect(() => {
         if (activeTab !== 'preview') return;
         let active = true;
-        render(value || '')
+        const markdown = value || '';
+        const draw = render;
+        loadMdrsEngine()
+            .then(() => draw(markdown))
             .then(html => {
                 if (!active) return;
                 previewHtml = prefixHashLinks(injectHeadingIds(html));
@@ -135,7 +139,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
         prefixLines: prefix => codeArea?.prefixLines(prefix),
         insertBlock: (opening, closing) => codeArea?.insertBlock(opening, closing),
         insertDefine: () => codeArea?.insertDefine(),
-        insertVerbatim: () => codeArea?.insertVerbatim(),
+        insertLiteral: () => codeArea?.insertLiteral(),
         undo: () => codeArea?.undo(),
         redo: () => codeArea?.redo(),
         cut: () => codeArea?.cut(),

@@ -4,7 +4,7 @@
 
 import { sequence } from '@sveltejs/kit/hooks';
 import * as Sentry from '@sentry/sveltekit';
-import type { Handle } from '@sveltejs/kit/hooks';
+import type { Handle, ServerInit } from '@sveltejs/kit/hooks';
 import { writeFreezeHandle } from '#lib/server/writeFreeze.ts';
 import * as publicEnv from '$app/env/public';
 import { dev } from '$app/env';
@@ -12,6 +12,7 @@ import { assetNames, serveIdentityAsset } from '#lib/server/profileAssets.ts';
 import { accessIdentity, type AccessIdentity } from '#lib/server/accessAuth.ts';
 import { privateRequestIntegrations } from '#lib/server/sentryPrivacy.ts';
 import { htmlContentSecurityPolicy } from '#lib/server/csp.ts';
+import { loadMdrs } from '#lib/server/mdrs.ts';
 import { apiErrorEnvelope, needsApiEnvelope } from '#lib/server/apiEnvelope.ts';
 import { persistAcrossHmr } from '#lib/server/hmrCache.ts';
 
@@ -128,5 +129,7 @@ export const handle: Handle = sequence(
     responseHandle,
     writeFreezeHandle
 );
+
+export const init: ServerInit = loadMdrs;
 
 export const handleError = Sentry.handleErrorWithSentry();

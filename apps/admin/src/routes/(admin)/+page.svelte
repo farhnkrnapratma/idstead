@@ -175,7 +175,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     import { BrandIcon, CommentThread } from '#lib/index.ts';
     import CodeTabs from '@mdrs/dom/CodeTabs.svelte';
     import { formatReadTime, sanitizeInput } from '@idstead/domain';
-    import { decodeHtmlEntities } from '@mdrs/core';
+    import { decodeHtmlEntities } from '@idstead/domain/entities.ts';
     import ActionMenu from '@idstead/ui/components/ActionMenu.svelte';
     import ArticleMeta from '#lib/article/ArticleMeta.svelte';
 
