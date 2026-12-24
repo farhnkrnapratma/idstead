@@ -110,6 +110,39 @@ jobs:
                           bunx --no-install commitlint --from "$(git merge-base origin/main HEAD)" --to HEAD
                       fi
 
+    release-gate:
+        executor: node
+        steps:
+            - checkout
+            - setup-bun
+            - run:
+                  name: Fetch tags
+                  command: git fetch --quiet --force --tags origin
+            - run: bun tooling/release-gate.ts "$CIRCLE_TAG" --notes release-notes.md
+            - persist_to_workspace:
+                  root: .
+                  paths:
+                      - release-notes.md
+
+    github-release:
+        executor: node
+        steps:
+            - attach_workspace:
+                  at: .
+            - run:
+                  name: Create the GitHub release
+                  command: |
+                      prerelease=false
+                      case "$CIRCLE_TAG" in *-alpha.* | *-beta.* | *-rc.*) prerelease=true ;; esac
+                      jq -n --arg tag "$CIRCLE_TAG" --rawfile body release-notes.md --argjson pre "$prerelease" \
+                          '{tag_name: $tag, name: $tag, body: $body, prerelease: $pre}' |
+                          curl -fsS -X POST \
+                              -H "Authorization: Bearer $GITHUB_TOKEN" \
+                              -H "Accept: application/vnd.github+json" \
+                              -H "X-GitHub-Api-Version: 2022-11-28" \
+                              --data @- \
+                              "https://api.github.com/repos/$CIRCLE_PROJECT_USERNAME/$CIRCLE_PROJECT_REPONAME/releases" > /dev/null
+
 workflows:
     ci:
         jobs:
@@ -118,3 +151,16 @@ workflows:
                   context: codecov
             - secrets
             - commitlint
+    release:
+        jobs:
+            - release-gate:
+                  filters: &release-tags
+                      branches:
+                          ignore: /.*/
+                      tags:
+                          only: /^v.*/
+            - github-release:
+                  context: github-release
+                  requires:
+                      - release-gate
+                  filters: *release-tags
