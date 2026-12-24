@@ -78,6 +78,8 @@ for (const [name, target] of [
     ['publishedPostsErrorPath', 'tooling/publishedPostsErrorPath.test.ts'],
     ['apiAuthorResume', 'tooling/apiAuthorResume.test.ts'],
     ['webProfileCard', 'tooling/webProfileCard.test.ts'],
+    ['mdrsSanitizerLoad', 'tooling/mdrsSanitizerLoad.test.ts'],
+    ['clientInitHooks', 'tooling/clientInitHooks.test.ts'],
     ['headingActions', 'tooling/headingActions.test.ts'],
     ['publicResumeDocument', 'tooling/publicResumeDocument.test.ts'],
     ['mdrsValidation', 'tooling/mdrsValidation.test.ts'],

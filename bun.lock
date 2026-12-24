@@ -12,6 +12,7 @@
         "@faker-js/faker": "^10.6.0",
         "@happy-dom/global-registrator": "^21.0.4",
         "@jridgewell/sourcemap-codec": "^1.6.0",
+        "@mdrs/core": "0.1.0-alpha.9",
         "@opentelemetry/api": "^1.10.0",
         "@types/bun": "1.5.0",
         "@types/node": "^26.6.12",
