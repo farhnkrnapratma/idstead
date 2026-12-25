@@ -3,9 +3,12 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { Database } from 'bun:sqlite';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { faker } from '@faker-js/faker';
+import { contentKey } from '../packages/data/src/d1/client.ts';
+import { localResumeDocument } from './localResumeFixture.ts';
 
 type Counts = Record<
     'posts' | 'comments' | 'reports' | 'feedback' | 'views' | 'activity' | 'subscribers',
@@ -122,6 +125,10 @@ export function emptyDatabase(db: Database) {
     }
 }
 
+export const SEED_POST_PATH = 'posts/seed/post.md';
+export const SEED_POST_MARKDOWN =
+    '# Seed post\n\nThis body is stored in the local R2 bucket by `bun run seed:local`.\n';
+
 type Post = { id: string; title: string };
 type SeedComment = { id: string; postId: string };
 type Template = {
@@ -149,7 +156,7 @@ function seedPosts(db: Database, count: number, template: Template, now: number)
             title,
             faker.lorem.sentences({ min: 1, max: 2 }).slice(0, 250),
             Math.random() < 0.85 ? 1 : 0,
-            template?.storage_path ?? `posts/seed/${index + 1}.md`,
+            template?.storage_path ?? SEED_POST_PATH,
             template?.banner_path ?? null,
             template?.banner_version ?? null,
             faker.number.int({ min: 1, max: 25 }),
@@ -299,6 +306,38 @@ function seedSubscribers(db: Database, count: number, now: number) {
     }
 }
 
+function seedProfile(db: Database): string | null {
+    if (db.query('SELECT 1 FROM db_profiles LIMIT 1').get()) return null;
+    const id = faker.string.uuid();
+    const identity = faker.string.uuid();
+    db.prepare(
+        `INSERT INTO db_identity_versions (id, profile_id, avatar_source, banner_source)
+         VALUES (?, ?, 'custom', 'custom')`
+    ).run(identity, id);
+    db.prepare(
+        `INSERT INTO db_profiles (id, name, username, headline, job_title, bio, avatar, email, city,
+         postal_code, country, site_url, avatar_version, banner_version)
+         VALUES (?, ?, 'author', ?, ?, ?, '', 'author@example.com', ?, ?, ?, 'https://example.com', ?, ?)`
+    ).run(
+        id,
+        faker.person.fullName(),
+        faker.lorem.sentence({ min: 3, max: 6 }),
+        faker.person.jobTitle(),
+        faker.lorem.paragraph(),
+        faker.location.city(),
+        faker.location.zipCode(),
+        faker.location.country(),
+        identity,
+        identity
+    );
+    const resume = localResumeDocument();
+    db.prepare(
+        `INSERT INTO db_documents (id, author_id, filename, file_url, hash, is_active, version)
+         VALUES (?, ?, ?, ?, ?, 1, '1.0')`
+    ).run(faker.string.uuid(), id, resume.filename, resume.url, resume.sha256);
+    return id;
+}
+
 export function seedDatabase(db: Database, counts: Counts, seed = 42, now = Date.now()) {
     faker.seed(seed);
     db.run('PRAGMA foreign_keys = OFF');
@@ -308,6 +347,7 @@ export function seedDatabase(db: Database, counts: Counts, seed = 42, now = Date
         )
         .get() as Template;
     db.transaction(() => {
+        seedProfile(db);
         seedPosts(db, counts.posts, template, now);
         const posts = db
             .query('SELECT id, title FROM db_posts WHERE published = 1')
@@ -354,6 +394,43 @@ function restoreBaseline(db: Database, baseline: string) {
     db.run('DETACH DATABASE baseline');
 }
 
+export function localBucketName(root: string): string {
+    const config = Bun.JSONC.parse(readFileSync(join(root, 'apps/web/wrangler.jsonc'), 'utf8')) as {
+        r2_buckets?: { binding: string; bucket_name: string }[];
+    };
+    const bucket = config.r2_buckets?.find(entry => entry.binding === 'ASSET_BUCKET');
+    if (!bucket) throw new Error('apps/web/wrangler.jsonc has no ASSET_BUCKET binding.');
+    return bucket.bucket_name;
+}
+
+function putLocalObject(root: string, key: string, body: string) {
+    const dir = mkdtempSync(join(tmpdir(), 'idstead-seed-'));
+    try {
+        const file = join(dir, 'object');
+        writeFileSync(file, body);
+        const result = Bun.spawnSync(
+            [
+                'bunx',
+                'wrangler',
+                'r2',
+                'object',
+                'put',
+                `${localBucketName(root)}/${key}`,
+                '--local',
+                '--persist-to',
+                join(root, '.wrangler/state'),
+                '--file',
+                file
+            ],
+            { cwd: join(root, 'apps/web'), stdout: 'pipe', stderr: 'pipe' }
+        );
+        if (result.exitCode !== 0)
+            throw new Error(`Could not store ${key} in local R2: ${result.stderr.toString()}`);
+    } finally {
+        rmSync(dir, { recursive: true, force: true });
+    }
+}
+
 if (import.meta.main) {
     const mode = process.argv[2];
     const modes = ['empty', 'restore', ...Object.keys(SEED_PROFILES)];
@@ -383,5 +460,12 @@ if (import.meta.main) {
         .filter(([, n]) => n > 0)
         .map(([table, n]) => `${table}=${n}`);
     console.log(`Local D1 is now '${mode}': ${totals.join(', ') || 'no rows'}`);
+    const usesSeedPost = db
+        .query('SELECT 1 FROM db_posts WHERE storage_path = ? LIMIT 1')
+        .get(SEED_POST_PATH);
     db.close();
+    if (usesSeedPost) {
+        putLocalObject(root, contentKey(SEED_POST_PATH), SEED_POST_MARKDOWN);
+        console.log(`Stored ${contentKey(SEED_POST_PATH)} in local R2.`);
+    }
 }
