@@ -32,7 +32,7 @@ sequenceDiagram
 
 ## Versioning
 
-File name: `Resume-{Name}-{sha256[0..7]}-v{major}.{minor}.pdf`. The first resume is `v1.0`. There is no patch number. Older names such as `-v1.0.13.pdf` are read as `1.0`.
+File name: `Resume-{Name}-{sha256[0..7]}-v{major}.{minor}.pdf`. The first resume is `v1.0`. There is no patch number: `parseResumeVersion()` (`packages/lib/src/resumeVersion.ts`) reads only `-v{major}.{minor}.pdf`.
 
 The bump is decided by `resumeVersionBump()` (`packages/lib/src/resumeVersion.ts`), which compares the new content snapshot with the snapshot of the active version.
 

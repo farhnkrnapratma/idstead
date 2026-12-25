@@ -46,6 +46,13 @@ Building, testing and releasing Idstead itself is covered in [CONTRIBUTING.md](.
 | [02 Environment variables](03-reference/02-environment-variables.md) | You need every variable and binding, and which app reads it |
 | [03 Color schemes](03-reference/03-color-schemes.md) | You need the base16 slots, the import formats or the color utilities |
 | [04 API v1](03-reference/04-api-v1/README.md) | You need an endpoint, parameter, response shape or error code of `api.example.com/v1` |
+| &nbsp;&nbsp;[Parameters](03-reference/04-api-v1/01-parameters.md) | You need the shared query parameters, aliases and output negotiation |
+| &nbsp;&nbsp;[Errors](03-reference/04-api-v1/02-errors.md) | You need the error envelope and every error code |
+| &nbsp;&nbsp;[Blog](03-reference/04-api-v1/03-blog.md) | You need the post list, post body, comments or views endpoints |
+| &nbsp;&nbsp;[Author and resume](03-reference/04-api-v1/04-author.md) | You need the author profile or the resume in any format |
+| &nbsp;&nbsp;[Search](03-reference/04-api-v1/05-search.md) | You need post search |
+| &nbsp;&nbsp;[Discovery](03-reference/04-api-v1/06-discovery.md) | You need the API root, the OpenAPI spec or the discovery documents on the site |
+| &nbsp;&nbsp;[Analytics](03-reference/04-api-v1/07-analytics.md) | You need the analytics settings the site loads |
 | [05 Agent Registry Discovery](03-reference/05-agent-registry-discovery.md) | You need the `/api/ard/**` endpoints on the site |
 | [06 Endpoints](03-reference/06-endpoints.md) | You need every route on every host, with its guard |
 | [07 Database schema](03-reference/07-database-schema.md) | You need a D1 table, column, trigger or migration |

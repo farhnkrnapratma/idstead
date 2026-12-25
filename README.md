@@ -69,7 +69,7 @@ bun run setup apply    # creates and deploys the instance
 
 - **Your own site:** profile, blog, projects, resume, funding, contact and legal pages on your domain.
 - **Rich posts:** write in [MDRS](docs/03-reference/09-mdrs.md), a Markdown superset with callouts, tabs, math, diagrams and live data, with search, comments and a newsletter built in.
-- **Readable by machines:** Markdown and plain-text versions of every page, an Atom feed, a sitemap, `llms.txt` and `.well-known` documents.
+- **Readable by machines:** every page as Markdown through `Accept: text/markdown`, `.md` and `.txt` files of posts and legal pages, an Atom feed, a sitemap, `llms.txt` and `.well-known` documents.
 - **A public API** at `/v1`, read-only, with an OpenAPI description.
 - **A private admin portal** behind Cloudflare Access, for posts, moderation, profile, resume, analytics and theme.
 - **An identity home:** WebFinger, avatars by email hash, and [Sign in with Idstead](docs/02-guides/07-enable-sign-in-with-idstead.md) through OpenID Connect.

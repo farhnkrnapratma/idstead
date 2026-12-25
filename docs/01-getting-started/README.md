@@ -80,7 +80,3 @@ All three paths run the same steps and end in the same place:
 ---
 
 [Index](../README.md) · [Next: Set up with the setup script →](01-setup-script.md)
-
----
-
-[Index](../README.md) · [Next: Set up with the setup script →](01-setup-script.md)
