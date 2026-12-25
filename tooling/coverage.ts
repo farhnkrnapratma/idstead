@@ -108,6 +108,8 @@ for (const [name, target] of [
     ['identityProviderSettings', 'tooling/identityProviderSettings.test.ts'],
     ['postEditor', 'tooling/postEditor.test.ts'],
     ['resumeDownloadMenuFull', 'tooling/resumeDownloadMenuFull.test.ts'],
+    ['seedLocal', 'tooling/seedLocal.test.ts'],
+    ['localResumeFixture', 'tooling/localResumeFixture.test.ts'],
     ['contactAndProjectsPages', 'tooling/contactAndProjectsPages.test.ts'],
     ['routes', 'tooling/routes']
 ] as const) {

@@ -65,8 +65,11 @@ Output:
 ```text
 $ bun tooling/seedLocal.ts small
 Saved the current local data as <repository>/.wrangler/state/seed-baseline.sqlite.
-Local D1 is now 'small': db_cache_generations=12, db_posts=10, db_post_stats=10, db_comments=80, db_comment_reports=20, db_views=3000, db_admin_notifications=219, db_subscribers=50, db_oidc_subject=1, db_activity_log=400, db_feedback_events=120
+Local D1 is now 'small': db_cache_generations=14, db_identity_versions=1, db_profiles=1, db_documents=1, db_posts=10, db_post_stats=10, db_comments=80, db_comment_reports=20, db_views=3000, db_admin_notifications=217, db_subscribers=50, db_oidc_subject=1, db_activity_log=400, db_feedback_events=120
+Stored content/posts/seed/post.md in local R2.
 ```
+
+When the database has no profile, the seed adds one (`author@example.com`) and an active resume document served from `http://127.0.0.1:8790`, the fixture the live API suite starts. Set `RESUME_FIXTURE_PORT` to use another port, for both the seed and the suite. Every seeded post reads one body, stored in the local R2 bucket.
 
 | Size | Effect |
 | --- | --- |
@@ -143,6 +146,8 @@ In a second terminal:
 ```sh
 API_TEST_BASE_URL=http://localhost:8787 bun test tests/apiV1.test.ts
 ```
+
+Against `localhost`, the suite serves the seeded resume PDF on `127.0.0.1:8790` (or `RESUME_FIXTURE_PORT`) and stops it when it ends. Run `bun run seed:local small` first so every test has data.
 
 The suite sends about 50 requests. The rate limit is 60 per minute, so wait a minute between runs.
 
