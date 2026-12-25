@@ -130,6 +130,19 @@ describe('renderWranglerConfigs', () => {
         for (const text of Object.values(rendered)) expect(text).not.toContain('{{');
     });
 
+    test('binds only Workers AI remotely in local development', async () => {
+        const rendered = await renderWranglerConfigs(resolveInstanceConfig(example));
+        const remote: string[] = [];
+        const walk = (value: unknown, path: string) => {
+            if (!value || typeof value !== 'object') return;
+            if ((value as { remote?: unknown }).remote === true) remote.push(path);
+            for (const [key, child] of Object.entries(value)) walk(child, `${path}.${key}`);
+        };
+        for (const [file, text] of Object.entries(rendered))
+            walk(Bun.JSONC.parse(text), file.split('/apps/')[1].split('/')[0]);
+        expect(remote).toEqual(['web.ai']);
+    });
+
     test('leaves out the www route when the redirect is off', async () => {
         const rendered = await renderWranglerConfigs(
             resolveInstanceConfig({ domains: { site: 'example.org', redirectWww: false } })
