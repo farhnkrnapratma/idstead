@@ -13,6 +13,7 @@ const PREFIX_ALLOWLIST = new Set(['tests/naming.test.ts']);
 
 const INSTANCE_FILES = new Set([
     'CLAUDE.md',
+    'CODE_OF_CONDUCT.md',
     'README.md',
     'SECURITY.md',
     'idstead.jsonc',
