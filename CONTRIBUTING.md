@@ -1,5 +1,7 @@
 # Contributing
 
+Everyone taking part in this project follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 This guide is for people who change Idstead itself: set it up locally, run the checks, follow the branch and commit rules, and keep the docs accurate. To run your own instance, start with the [documentation](docs/README.md) instead. Code conventions for the coding agent are in [CLAUDE.md](CLAUDE.md).
 
 ## Contents

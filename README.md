@@ -86,7 +86,7 @@ The [documentation](docs/README.md) is split by what you need:
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, checks, branches and commits.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, checks, branches and commits. Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Security
 
