@@ -38,3 +38,7 @@ default = 'graphify update .'
 
 [verify]
 default = ["test", "check", "fmt.check"]
+
+[release]
+default = 'bun tooling/release-gate.ts'
+test = 'bun test tests/releaseGate.test.ts tests/releaseGateRepo.test.ts'
