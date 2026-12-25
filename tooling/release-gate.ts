@@ -7,7 +7,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const LABELS = ['alpha', 'beta', 'rc'] as const;
 type Label = (typeof LABELS)[number];
-export type Version = { minor: number; patch: number; pre?: { label: Label; n: number } };
+type Version = { minor: number; patch: number; pre?: { label: Label; n: number } };
 
 export function parseVersion(tag: string): Version | null {
     const m = /^v?0\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(alpha|beta|rc)\.([1-9]\d*))?$/.exec(tag);
@@ -17,7 +17,7 @@ export function parseVersion(tag: string): Version | null {
     return v;
 }
 
-export function format(v: Version): string {
+function format(v: Version): string {
     return `0.${v.minor}.${v.patch}${v.pre ? `-${v.pre.label}.${v.pre.n}` : ''}`;
 }
 
