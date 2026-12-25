@@ -155,6 +155,26 @@ describe('release gate on a real repository', () => {
         ]);
     });
 
+    test.serial('never accepts a 1.x release and moves from 0.9.4 to 0.10.0', () => {
+        repo(
+            section('1.0.0', '2026-12-26') +
+                section('0.10.0', '2026-12-26') +
+                section('0.9.4', '2026-12-25')
+        );
+        tag('v0.9.4', '2026-12-25T10:00:00+07:00');
+        commit('feat: next');
+        tag('v1.0.0', '2026-12-26T10:00:00+07:00');
+        expect(main(['v1.0.0'])).toEqual(['v1.0.0: not a v0.y.z[-alpha|beta|rc.N] tag']);
+        run('git', ['tag', '-d', 'v1.0.0']);
+        tag('v1.0.0-alpha.1', '2026-12-26T10:00:00+07:00');
+        expect(main(['v1.0.0-alpha.1'])).toEqual([
+            'v1.0.0-alpha.1: not a v0.y.z[-alpha|beta|rc.N] tag'
+        ]);
+        run('git', ['tag', '-d', 'v1.0.0-alpha.1']);
+        tag('v0.10.0', '2026-12-26T10:00:00+07:00');
+        expect(main(['v0.10.0'])).toEqual([]);
+    });
+
     test.serial('rejects a tag older than the previous release', () => {
         repo(section('0.1.0-alpha.1', '2026-12-26'));
         tag('v0.1.0-alpha.2', '2026-12-25T10:00:00+07:00');
