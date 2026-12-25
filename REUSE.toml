@@ -12,6 +12,7 @@ path = [
     "bun.lock",
     "flake.lock",
     ".gitflow",
+    "KEYS",
     "run.toml",
     "apps/web/_headers",
     "apps/*/src/app.html",
