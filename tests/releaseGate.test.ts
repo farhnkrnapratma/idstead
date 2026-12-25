@@ -18,6 +18,8 @@ test('parses only zero-based dotted versions', () => {
     expect(v('v0.1.0-alpha.1')).toEqual({ minor: 1, patch: 0, pre: { label: 'alpha', n: 1 } });
     for (const bad of [
         'v1.0.0',
+        'v1.0.0-alpha.1',
+        'v2.3.4',
         'v0.1.0-alpha1',
         'v0.1.0-alpha.0',
         'v2026.12.22.4',
@@ -58,7 +60,8 @@ test('allows exactly one step', () => {
         ['0.1.0-rc.2', '0.1.0'],
         ['0.1.0', '0.1.1'],
         ['0.1.0', '0.2.0-alpha.1'],
-        ['0.1.3', '0.2.0']
+        ['0.1.3', '0.2.0'],
+        ['0.9.4', '0.10.0']
     ];
     const bad = [
         ['0.1.0-alpha.1', '0.1.0-alpha.3'],
@@ -74,8 +77,8 @@ test('allows exactly one step', () => {
 });
 
 test('dates are calendar days in Asia/Jakarta', () => {
-    expect(jakartaDate(Date.UTC(2026, 11, 24, 16, 59) / 1000)).toBe('2026-12-24');
-    expect(jakartaDate(Date.UTC(2026, 11, 24, 17, 0) / 1000)).toBe('2026-12-25');
+    expect(jakartaDate(Date.UTC(2026, 11, 24, 16, 59) / 1000)).toBe('2026-12-24'); // 23:59 WIB
+    expect(jakartaDate(Date.UTC(2026, 11, 24, 17, 0) / 1000)).toBe('2026-12-25'); // 00:00 WIB
 });
 
 test('reads the dated changelog section without link references', () => {
