@@ -3,16 +3,26 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { Database } from 'bun:sqlite';
-import { expect, test } from 'bun:test';
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { expect, spyOn, test } from 'bun:test';
+import {
+    existsSync,
+    mkdirSync,
+    mkdtempSync,
+    readdirSync,
+    readFileSync,
+    rmSync,
+    writeFileSync
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
     contentTables,
     emptyDatabase,
     localBucketName,
+    SEED_POST_MARKDOWN,
     SEED_POST_PATH,
-    seedDatabase
+    seedDatabase,
+    storeSeedPost
 } from './seedLocal.ts';
 import { localResumeDocument } from './localResumeFixture.ts';
 
@@ -128,6 +138,86 @@ test('localBucketName reads the ASSET_BUCKET binding from the rendered web confi
         writeFileSync(config, '{ "r2_buckets": [] }');
         expect(() => localBucketName(root)).toThrow('has no ASSET_BUCKET binding');
     } finally {
+        rmSync(root, { recursive: true, force: true });
+    }
+});
+
+function seedRoot() {
+    const root = mkdtempSync(join(tmpdir(), 'seed-r2-'));
+    mkdirSync(join(root, 'apps/web'), { recursive: true });
+    writeFileSync(
+        join(root, 'apps/web/wrangler.jsonc'),
+        '{ "r2_buckets": [{ "binding": "ASSET_BUCKET", "bucket_name": "idstead-assets" }] }'
+    );
+    return root;
+}
+
+test('storeSeedPost skips local R2 when no post uses the seed body', () => {
+    const root = seedRoot();
+    const spawn = spyOn(Bun, 'spawnSync');
+    try {
+        expect(storeSeedPost(migratedDatabase(), root)).toBe(false);
+        expect(spawn).not.toHaveBeenCalled();
+    } finally {
+        spawn.mockRestore();
+        rmSync(root, { recursive: true, force: true });
+    }
+});
+
+test('storeSeedPost writes the seed body to the local ASSET_BUCKET with wrangler', () => {
+    const root = seedRoot();
+    const db = migratedDatabase();
+    seedDatabase(db, COUNTS);
+    let file = '';
+    let body = '';
+    const spawn = spyOn(Bun, 'spawnSync').mockImplementation(((command: string[]) => {
+        file = command[command.length - 1] as string;
+        body = readFileSync(file, 'utf8');
+        return { exitCode: 0, stderr: Buffer.from('') };
+    }) as unknown as typeof Bun.spawnSync);
+    try {
+        expect(storeSeedPost(db, root)).toBe(true);
+        expect(spawn).toHaveBeenCalledTimes(1);
+        expect(spawn.mock.calls[0]).toEqual([
+            [
+                'bunx',
+                'wrangler',
+                'r2',
+                'object',
+                'put',
+                `idstead-assets/content/${SEED_POST_PATH}`,
+                '--local',
+                '--persist-to',
+                join(root, '.wrangler/state'),
+                '--file',
+                file
+            ],
+            { cwd: join(root, 'apps/web'), stdout: 'pipe', stderr: 'pipe' }
+        ] as never);
+        expect(body).toBe(SEED_POST_MARKDOWN);
+        expect(existsSync(file)).toBe(false);
+    } finally {
+        spawn.mockRestore();
+        rmSync(root, { recursive: true, force: true });
+    }
+});
+
+test('storeSeedPost reports a failed wrangler upload and removes the temporary file', () => {
+    const root = seedRoot();
+    const db = migratedDatabase();
+    seedDatabase(db, COUNTS);
+    let file = '';
+    const spawn = spyOn(Bun, 'spawnSync').mockImplementation(((command: string[]) => {
+        file = command[command.length - 1] as string;
+        return { exitCode: 1, stderr: Buffer.from('bucket missing') };
+    }) as unknown as typeof Bun.spawnSync);
+    try {
+        expect(() => storeSeedPost(db, root)).toThrow(
+            `Could not store content/${SEED_POST_PATH} in local R2: bucket missing`
+        );
+        expect(existsSync(file)).toBe(false);
+    } finally {
+        spawn.mockRestore();
         rmSync(root, { recursive: true, force: true });
     }
 });

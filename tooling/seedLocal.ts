@@ -431,6 +431,14 @@ function putLocalObject(root: string, key: string, body: string) {
     }
 }
 
+export function storeSeedPost(db: Database, root: string): boolean {
+    const used = db
+        .query('SELECT 1 FROM db_posts WHERE storage_path = ? LIMIT 1')
+        .get(SEED_POST_PATH);
+    if (used) putLocalObject(root, contentKey(SEED_POST_PATH), SEED_POST_MARKDOWN);
+    return used !== null;
+}
+
 if (import.meta.main) {
     const mode = process.argv[2];
     const modes = ['empty', 'restore', ...Object.keys(SEED_PROFILES)];
@@ -460,12 +468,7 @@ if (import.meta.main) {
         .filter(([, n]) => n > 0)
         .map(([table, n]) => `${table}=${n}`);
     console.log(`Local D1 is now '${mode}': ${totals.join(', ') || 'no rows'}`);
-    const usesSeedPost = db
-        .query('SELECT 1 FROM db_posts WHERE storage_path = ? LIMIT 1')
-        .get(SEED_POST_PATH);
+    const storedSeedPost = storeSeedPost(db, root);
     db.close();
-    if (usesSeedPost) {
-        putLocalObject(root, contentKey(SEED_POST_PATH), SEED_POST_MARKDOWN);
-        console.log(`Stored ${contentKey(SEED_POST_PATH)} in local R2.`);
-    }
+    if (storedSeedPost) console.log(`Stored ${contentKey(SEED_POST_PATH)} in local R2.`);
 }
