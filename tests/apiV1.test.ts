@@ -2,7 +2,12 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { describe, expect, setDefaultTimeout, test } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, setDefaultTimeout, test } from 'bun:test';
+import {
+    localResumeDocument,
+    localResumePdf,
+    localResumePort
+} from '../tooling/localResumeFixture.ts';
 
 setDefaultTimeout(20_000);
 
@@ -10,6 +15,36 @@ const baseUrl = process.env.API_TEST_BASE_URL?.replace(/\/+$/, '').replace(/\/v1
 const UUID_RE = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
 const POST_ID_RE = /^[0-9a-f]{64}$/;
 const SHA256_RE = /^[0-9a-f]{64}$/;
+const localTarget = baseUrl
+    ? ['localhost', '127.0.0.1'].includes(new URL(baseUrl).hostname)
+    : false;
+let resumeServer: ReturnType<typeof Bun.serve> | undefined;
+
+beforeAll(() => {
+    if (!localTarget) return;
+    const resume = localResumeDocument();
+    const port = localResumePort();
+    try {
+        resumeServer = Bun.serve({
+            hostname: '127.0.0.1',
+            port,
+            fetch: request =>
+                new URL(request.url).pathname === resume.path
+                    ? new Response(localResumePdf(), {
+                          headers: { 'Content-Type': 'application/pdf' }
+                      })
+                    : new Response('Not found', { status: 404 })
+        });
+    } catch (error) {
+        throw new Error(
+            `Could not serve the seed resume on 127.0.0.1:${port}; free the port or set RESUME_FIXTURE_PORT for both seed:local and this suite. ${error}`
+        );
+    }
+});
+
+afterAll(() => {
+    resumeServer?.stop(true);
+});
 
 async function request(path: string, init: RequestInit = {}) {
     const response = await fetch(`${baseUrl}${path}`, { redirect: 'manual', ...init });
