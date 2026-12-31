@@ -61,6 +61,7 @@ for (const [name, target] of [
     ['ardSearchMissingSite', 'tooling/ardSearchMissingSite.test.ts'],
     ['mdrsRoutes', 'tooling/mdrsRoutes.test.ts'],
     ['webManifestRoute', 'tooling/webManifestRoute.test.ts'],
+    ['securityTxtRoute', 'tooling/securityTxtRoute.test.ts'],
     ['shortcutPlacement', 'tooling/shortcutPlacement.test.ts'],
     ['shortcutStoreDisable', 'tooling/shortcutStoreDisable.test.ts'],
     ['activityLogHelpers', 'tooling/activityLogHelpers.test.ts'],
