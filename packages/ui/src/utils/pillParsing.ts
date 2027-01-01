@@ -7,7 +7,7 @@ export function tryEscapeComma(
     cursor: number
 ): { value: string; cursor: number } | null {
     if (cursor > 0 && value[cursor - 1] === '\\') {
-        return { value: value.slice(0, cursor - 1) + ',' + value.slice(cursor), cursor };
+        return { value: `${value.slice(0, cursor - 1)},${value.slice(cursor)}`, cursor };
     }
     return null;
 }

@@ -74,7 +74,7 @@ SPDX-License-Identifier: AGPL-3.0-only
             label: 'Topics',
             mode: 'multi',
             options: allProjectTags.map(t => ({ value: t, label: t })),
-            selected: projectFilterStore.filters['tag'] || [],
+            selected: projectFilterStore.filters.tag || [],
             onSelect: value => projectFilterStore.toggleMultiFilter('tag', value),
             searchable: true,
             searchPlaceholder: 'Search topics...'
@@ -97,16 +97,16 @@ SPDX-License-Identifier: AGPL-3.0-only
                 p =>
                     p.name.toLowerCase().includes(q)
                     || p.desc.toLowerCase().includes(q)
-                    || (p.lang && p.lang.toLowerCase().includes(q))
+                    || (p.lang?.toLowerCase().includes(q))
             );
         }
 
-        const selectedTags = projectFilterStore.filters['tag'] || [];
+        const selectedTags = projectFilterStore.filters.tag || [];
         if (selectedTags.length > 0) {
-            list = list.filter(p => p.tags && p.tags.some(t => selectedTags.includes(t)));
+            list = list.filter(p => p.tags?.some(t => selectedTags.includes(t)));
         }
 
-        const selectedLanguages = projectFilterStore.filters['language'] || [];
+        const selectedLanguages = projectFilterStore.filters.language || [];
         if (selectedLanguages.length > 0) {
             list = list.filter(p => p.lang && selectedLanguages.includes(p.lang));
         }
@@ -177,7 +177,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     siteUrl={data.author?.siteUrl || ''} />
 
 {#snippet filterableTag(tag: string)}
-    {const isSelected = $derived(projectFilterStore.filters['tag']?.includes(tag) ?? false)}
+    {const isSelected = $derived(projectFilterStore.filters.tag?.includes(tag) ?? false)}
     <Tag
         variant={isSelected ? 'accent-active' : 'accent'}
         onclick={() => projectFilterStore.toggleMultiFilter('tag', tag)}
@@ -231,7 +231,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                     searchable
                                     label="Topics"
                                     options={allProjectTags.map(t => ({ value: t, label: t }))}
-                                    value={projectFilterStore.filters['tag'] || []}
+                                    value={projectFilterStore.filters.tag || []}
                                     onChange={val =>
                                         projectFilterStore.toggleMultiFilter('tag', val)} />
                             {/if}
@@ -276,9 +276,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                             {#snippet languageTag()}
                                 <ProjectLanguageTag
                                     {project}
-                                    languageSelected={projectFilterStore.filters[
-                                        'language'
-                                    ]?.includes(project.lang ?? '') ?? false}
+                                    languageSelected={projectFilterStore.filters.language?.includes(project.lang ?? '') ?? false}
                                     onLanguageSelect={language =>
                                         projectFilterStore.toggleMultiFilter(
                                             'language',

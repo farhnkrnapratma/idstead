@@ -345,9 +345,6 @@ describe('ARD entry normalization', () => {
 });
 
 describe('ARD lexical search and explore', () => {
-    const request = (extra: Record<string, unknown> = {}) =>
-        validateArdSearchRequest({ query: { text: 'posts' }, ...extra });
-
     test('ranks, pages and honors federation', () => {
         const all = searchArdEntries({ query: { text: 'posts blog' }, pageSize: 1 }, base, entries);
         expect(all.results).toHaveLength(1);

@@ -106,7 +106,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
     const computedYDomain = $derived.by(() => {
         const allValues = rawData
             .flatMap(d => seriesList.map(s => Number(d[s.key])))
-            .filter(v => typeof v === 'number' && !isNaN(v));
+            .filter(v => typeof v === 'number' && !Number.isNaN(v));
         if (!allValues.length) return [0, 100];
         const minVal = Math.min(...allValues);
         const maxVal = Math.max(...allValues);

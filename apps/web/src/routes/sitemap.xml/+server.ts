@@ -35,9 +35,9 @@ export const GET: RequestHandler = async ({ request, fetch, platform }) => {
               { path: '/feedback', updated: undefined as string | undefined },
               ...legal
                   .filter(page => publishedLegalSlugs([page]).length > 0)
-                  .map(page => ({ path: '/' + page.slug, updated: validDate(page.updated_at) })),
+                  .map(page => ({ path: `/${page.slug}`, updated: validDate(page.updated_at) })),
               ...posts.map(post => ({
-                  path: '/blog/' + encodeURIComponent(post.slug),
+                  path: `/blog/${encodeURIComponent(post.slug)}`,
                   updated: validDate(post.updated_at) ?? validDate(post.created_at)
               }))
           ];
@@ -50,11 +50,11 @@ export const GET: RequestHandler = async ({ request, fetch, platform }) => {
         error(404, 'Sitemap page not found.');
     const body =
         entries.length > 10000 && page === 0
-            ? `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Array.from({ length: Math.ceil(entries.length / 10000) }, (_, i) => `<sitemap><loc>${xml(siteUrl + '/sitemap.xml?page=' + (i + 1))}</loc></sitemap>`).join('')}</sitemapindex>`
+            ? `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Array.from({ length: Math.ceil(entries.length / 10000) }, (_, i) => `<sitemap><loc>${xml(`${siteUrl}/sitemap.xml?page=${i + 1}`)}</loc></sitemap>`).join('')}</sitemapindex>`
             : `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${(page ? entries.slice((page - 1) * 10000, page * 10000) : entries).join('\n')}</urlset>`;
     return publicResponse(
         request,
-        '<?xml version="1.0" encoding="UTF-8"?>\n' + body,
+        `<?xml version="1.0" encoding="UTF-8"?>\n${body}`,
         'application/xml; charset=utf-8',
         300
     );

@@ -456,7 +456,7 @@ export function createCodeActionControls(
         triggerToast(`Downloaded ${filename}`);
     });
 
-    if (!shouldHideLineNumbers || !shouldHideLineNumbers()) {
+    if (!shouldHideLineNumbers?.()) {
         kebabPanel.appendChild(lineNumbersRow.row);
     }
     kebabPanel.appendChild(wrapRow.row);

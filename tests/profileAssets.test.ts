@@ -206,7 +206,7 @@ describe('reading identity objects', () => {
 
 describe('serveIdentityAsset', () => {
     const serve = (path: string, init: RequestInit = {}, pf: unknown = platform()) => {
-        const url = new URL('https://site.test' + path);
+        const url = new URL(`https://site.test${path}`);
         return assets.serveIdentityAsset(new Request(url, init), url, pf as never);
     };
     const realFetch = globalThis.fetch;

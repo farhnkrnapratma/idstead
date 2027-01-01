@@ -19,7 +19,7 @@ const UUID = '0f8fad5b-d9cb-469f-a165-70867728950e';
 const UUID2 = '1f8fad5b-d9cb-469f-a165-70867728950e';
 
 function input(method: string, query = '', body?: unknown, headers: Record<string, string> = {}) {
-    const url = new URL('https://admin.test/api/internal/admin/activity?' + query);
+    const url = new URL(`https://admin.test/api/internal/admin/activity?${query}`);
     return {
         url,
         request: new Request(url, {

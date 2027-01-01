@@ -1346,7 +1346,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     const resumeLastUpdated = $derived.by(() => {
         if (!resumeDocState?.updatedAt) return '';
         const d = new Date(resumeDocState.updatedAt);
-        if (isNaN(d.getTime())) return '';
+        if (Number.isNaN(d.getTime())) return '';
         return formatAdminDateTime(d, undefined, adminDisplayStore.current);
     });
 
@@ -1904,7 +1904,7 @@ SPDX-License-Identifier: AGPL-3.0-only
         (e.currentTarget as HTMLInputElement).value = '';
     }
 
-    const statusFilter = $derived(filterStore.filters['status']?.[0] || 'all');
+    const statusFilter = $derived(filterStore.filters.status?.[0] || 'all');
 
     let postTags = $state<string[]>([]);
     const allPostTags = $derived(postTags);
@@ -1939,7 +1939,7 @@ SPDX-License-Identifier: AGPL-3.0-only
             label: 'Tag',
             mode: 'multi',
             options: allPostTags.map(t => ({ value: t, label: decodeHtmlEntities(t) })),
-            selected: filterStore.filters['tag'] || [],
+            selected: filterStore.filters.tag || [],
             onSelect: value => filterStore.toggleMultiFilter('tag', value),
             searchable: true,
             searchPlaceholder: 'Search tags...'
@@ -2239,7 +2239,7 @@ SPDX-License-Identifier: AGPL-3.0-only
         const params: Record<string, string> = { page: String(postsPage) };
         if (postsSearch) params.q = postsSearch;
         if (statusFilter !== 'all') params.status = statusFilter;
-        const tags = filterStore.filters['tag'] ?? [];
+        const tags = filterStore.filters.tag ?? [];
         if (tags.length) params.tag = tags.join(',');
         if (filterStore.sort.field !== 'date') params.sort = filterStore.sort.field;
         if (filterStore.sort.direction !== 'desc') params.dir = filterStore.sort.direction;
@@ -3683,7 +3683,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                         searchable
                                         label="Tag"
                                         options={allPostTags.map(t => ({ value: t, label: decodeHtmlEntities(t) }))}
-                                        value={filterStore.filters['tag'] || []}
+                                        value={filterStore.filters.tag || []}
                                         onChange={val =>
                                             filterStore.toggleMultiFilter('tag', val)} />
                                 {/if}
@@ -3851,9 +3851,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                                             {const cleanTag =
                                                                 $derived(decodeHtmlEntities(tag))}
                                                             {const isSelected =
-                                                                $derived(filterStore.filters[
-                                                                    'tag'
-                                                                ]?.includes(tag) ?? false)}
+                                                                $derived(filterStore.filters.tag?.includes(tag) ?? false)}
                                                             <Tag
                                                                 variant={isSelected ?
                                                                     'accent-active'
@@ -4708,7 +4706,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 
                                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                                     <FormField
-                                        id={'exp-title-' + idx}
+                                        id={`exp-title-${idx}`}
                                         label="Title"
                                         variant="floating"
                                         required
@@ -4716,7 +4714,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                         error={experienceErrors[exp.id!]?.title}
                                         valid={experienceValid[exp.id!]?.title}>
                                         <Input
-                                            id={'exp-title-' + idx}
+                                            id={`exp-title-${idx}`}
                                             bind:value={exp.title}
                                             maxlength={50}
                                             error={!!experienceErrors[exp.id!]?.title}
@@ -4735,7 +4733,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                     </FormField>
 
                                     <FormField
-                                        id={'exp-type-' + idx}
+                                        id={`exp-type-${idx}`}
                                         label="Employment type"
                                         variant="floating"
                                         required
@@ -4763,7 +4761,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                 </div>
 
                                 <FormField
-                                    id={'exp-company-' + idx}
+                                    id={`exp-company-${idx}`}
                                     label="Company or organization"
                                     variant="floating"
                                     required
@@ -4771,7 +4769,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                     error={experienceErrors[exp.id!]?.company}
                                     valid={experienceValid[exp.id!]?.company}>
                                     <Input
-                                        id={'exp-company-' + idx}
+                                        id={`exp-company-${idx}`}
                                         bind:value={exp.company}
                                         maxlength={100}
                                         error={!!experienceErrors[exp.id!]?.company}
@@ -4791,7 +4789,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 
                                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                                     <FormField
-                                        id={'exp-location-' + idx}
+                                        id={`exp-location-${idx}`}
                                         label="Location"
                                         variant="floating"
                                         required
@@ -4799,7 +4797,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                         error={experienceErrors[exp.id!]?.location}
                                         valid={experienceValid[exp.id!]?.location}>
                                         <Input
-                                            id={'exp-location-' + idx}
+                                            id={`exp-location-${idx}`}
                                             bind:value={exp.location}
                                             maxlength={100}
                                             error={!!experienceErrors[exp.id!]?.location}
@@ -4822,7 +4820,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                     </FormField>
 
                                     <FormField
-                                        id={'exp-loctype-' + idx}
+                                        id={`exp-loctype-${idx}`}
                                         label="Location type"
                                         variant="floating"
                                         required
@@ -4852,7 +4850,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                                     <div class="grid grid-cols-2 gap-2">
                                         <FormField
-                                            id={'exp-start-month-' + idx}
+                                            id={`exp-start-month-${idx}`}
                                             label="Start month"
                                             variant="floating"
                                             required
@@ -4866,7 +4864,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                                 onChange={() => onDateInput('experience', exp)} />
                                         </FormField>
                                         <FormField
-                                            id={'exp-start-year-' + idx}
+                                            id={`exp-start-year-${idx}`}
                                             label="Start year"
                                             variant="floating"
                                             required
@@ -4890,7 +4888,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                     <div>
                                         <div class="grid grid-cols-2 gap-2">
                                             <FormField
-                                                id={'exp-end-month-' + idx}
+                                                id={`exp-end-month-${idx}`}
                                                 label="End month"
                                                 variant="floating">
                                                 <Dropdown
@@ -4907,7 +4905,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                                         onDateInput('experience', exp)} />
                                             </FormField>
                                             <FormField
-                                                id={'exp-end-year-' + idx}
+                                                id={`exp-end-year-${idx}`}
                                                 label="End year"
                                                 variant="floating">
                                                 <Dropdown
@@ -4947,7 +4945,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                 {#if experienceErrors[exp.id!]?.dates}<FieldMessage
                                         message={experienceErrors[exp.id!].dates} />{/if}
                                 <FormField
-                                    id={'exp-desc-' + idx}
+                                    id={`exp-desc-${idx}`}
                                     label="Description"
                                     variant="floating"
                                     required
@@ -4956,7 +4954,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                     valid={experienceValid[exp.id!]?.description}
                                     counter={`${(exp.description || '').length}/1000`}>
                                     <Textarea
-                                        id={'exp-desc-' + idx}
+                                        id={`exp-desc-${idx}`}
                                         bind:value={exp.description}
                                         rows={3}
                                         maxlength={1000}
@@ -5098,7 +5096,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 
                                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                                     <FormField
-                                        id={'edu-inst-' + idx}
+                                        id={`edu-inst-${idx}`}
                                         label="Institution"
                                         variant="floating"
                                         required
@@ -5106,7 +5104,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                         error={educationErrors[edu.id!]?.institution}
                                         valid={educationValid[edu.id!]?.institution}>
                                         <Input
-                                            id={'edu-inst-' + idx}
+                                            id={`edu-inst-${idx}`}
                                             bind:value={edu.institution}
                                             maxlength={100}
                                             error={!!educationErrors[edu.id!]?.institution}
@@ -5129,7 +5127,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                     </FormField>
 
                                     <FormField
-                                        id={'edu-degree-' + idx}
+                                        id={`edu-degree-${idx}`}
                                         label="Degree"
                                         variant="floating"
                                         required
@@ -5137,7 +5135,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                         error={educationErrors[edu.id!]?.degree}
                                         valid={educationValid[edu.id!]?.degree}>
                                         <Input
-                                            id={'edu-degree-' + idx}
+                                            id={`edu-degree-${idx}`}
                                             bind:value={edu.degree}
                                             maxlength={100}
                                             error={!!educationErrors[edu.id!]?.degree}
@@ -5156,7 +5154,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                     </FormField>
 
                                     <FormField
-                                        id={'edu-field-' + idx}
+                                        id={`edu-field-${idx}`}
                                         label="Field of Study"
                                         variant="floating"
                                         required
@@ -5164,7 +5162,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                         error={educationErrors[edu.id!]?.field}
                                         valid={educationValid[edu.id!]?.field}>
                                         <Input
-                                            id={'edu-field-' + idx}
+                                            id={`edu-field-${idx}`}
                                             bind:value={edu.field}
                                             maxlength={100}
                                             error={!!educationErrors[edu.id!]?.field}
@@ -5187,13 +5185,13 @@ SPDX-License-Identifier: AGPL-3.0-only
                                     </FormField>
 
                                     <FormField
-                                        id={'edu-grade-' + idx}
+                                        id={`edu-grade-${idx}`}
                                         label="Grade (optional)"
                                         variant="floating"
                                         error={educationErrors[edu.id!]?.grade}
                                         valid={educationValid[edu.id!]?.grade}>
                                         <Input
-                                            id={'edu-grade-' + idx}
+                                            id={`edu-grade-${idx}`}
                                             bind:value={edu.grade}
                                             maxlength={50}
                                             error={!!educationErrors[edu.id!]?.grade}
@@ -5215,7 +5213,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                                     <div class="grid grid-cols-2 gap-2">
                                         <FormField
-                                            id={'edu-start-month-' + idx}
+                                            id={`edu-start-month-${idx}`}
                                             label="Start month"
                                             variant="floating"
                                             required
@@ -5229,7 +5227,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                                 onChange={() => onDateInput('education', edu)} />
                                         </FormField>
                                         <FormField
-                                            id={'edu-start-year-' + idx}
+                                            id={`edu-start-year-${idx}`}
                                             label="Start year"
                                             variant="floating"
                                             required
@@ -5253,7 +5251,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                     <div>
                                         <div class="grid grid-cols-2 gap-2">
                                             <FormField
-                                                id={'edu-end-month-' + idx}
+                                                id={`edu-end-month-${idx}`}
                                                 label="End month"
                                                 variant="floating">
                                                 <Dropdown
@@ -5270,7 +5268,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                                         onDateInput('education', edu)} />
                                             </FormField>
                                             <FormField
-                                                id={'edu-end-year-' + idx}
+                                                id={`edu-end-year-${idx}`}
                                                 label="End year"
                                                 variant="floating">
                                                 <Dropdown
@@ -5310,7 +5308,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                 {#if educationErrors[edu.id!]?.dates}<FieldMessage
                                         message={educationErrors[edu.id!].dates} />{/if}
                                 <FormField
-                                    id={'edu-desc-' + idx}
+                                    id={`edu-desc-${idx}`}
                                     label="Description"
                                     variant="floating"
                                     required
@@ -5319,7 +5317,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                     valid={educationValid[edu.id!]?.description}
                                     counter={`${(edu.description || '').length}/1000`}>
                                     <Textarea
-                                        id={'edu-desc-' + idx}
+                                        id={`edu-desc-${idx}`}
                                         bind:value={edu.description}
                                         rows={3}
                                         maxlength={1000}
@@ -5936,7 +5934,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                             </div>
 
                             <FormField
-                                id={'sk-cat-' + idx}
+                                id={`sk-cat-${idx}`}
                                 label="Area of Expertise"
                                 variant="floating"
                                 required
@@ -5944,7 +5942,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                 error={skillsErrors[item.id!]?.category}
                                 valid={skillsValid[item.id!]?.category}>
                                 <Input
-                                    id={'sk-cat-' + idx}
+                                    id={`sk-cat-${idx}`}
                                     bind:value={item.category}
                                     maxlength={100}
                                     error={!!skillsErrors[item.id!]?.category}
@@ -5964,12 +5962,12 @@ SPDX-License-Identifier: AGPL-3.0-only
                             </FormField>
 
                             <FormField
-                                id={'sk-list-' + idx}
+                                id={`sk-list-${idx}`}
                                 label="Skills"
                                 variant="floating"
                                 counter={`${item.skills.length}/20`}>
                                 <PillInput
-                                    id={'sk-list-' + idx}
+                                    id={`sk-list-${idx}`}
                                     bind:value={item.skills}
                                     itemLabel="Skill"
                                     placeholderEmpty="Type skill and press comma..."
@@ -6098,7 +6096,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 
                             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                                 <FormField
-                                    id={'soc-icon-' + idx}
+                                    id={`soc-icon-${idx}`}
                                     label="Icon"
                                     variant="floating"
                                     required
@@ -6106,7 +6104,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                     error={socialErrors[item.id!]?.icon}
                                     valid={socialValid[item.id!]?.icon}>
                                     <Input
-                                        id={'soc-icon-' + idx}
+                                        id={`soc-icon-${idx}`}
                                         bind:value={item.icon}
                                         placeholder="Ex: bi-github or <Github />"
                                         oninput={() => listInput('social', idx, 'icon', 'Icon')}
@@ -6131,7 +6129,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                 </FormField>
 
                                 <FormField
-                                    id={'soc-plat-' + idx}
+                                    id={`soc-plat-${idx}`}
                                     label="Platform"
                                     variant="floating"
                                     required
@@ -6139,7 +6137,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                     error={socialErrors[item.id!]?.platform}
                                     valid={socialValid[item.id!]?.platform}>
                                     <Input
-                                        id={'soc-plat-' + idx}
+                                        id={`soc-plat-${idx}`}
                                         bind:value={item.platform}
                                         maxlength={50}
                                         error={!!socialErrors[item.id!]?.platform}
@@ -6159,7 +6157,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                             </div>
 
                             <FormField
-                                id={'soc-url-' + idx}
+                                id={`soc-url-${idx}`}
                                 label="URL"
                                 variant="floating"
                                 required
@@ -6167,7 +6165,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                 error={socialErrors[item.id!]?.url}
                                 valid={socialValid[item.id!]?.url}>
                                 <Input
-                                    id={'soc-url-' + idx}
+                                    id={`soc-url-${idx}`}
                                     bind:value={item.url}
                                     maxlength={100}
                                     error={!!socialErrors[item.id!]?.url}
@@ -6179,13 +6177,13 @@ SPDX-License-Identifier: AGPL-3.0-only
                             </FormField>
 
                             <FormField
-                                id={'soc-desc-' + idx}
+                                id={`soc-desc-${idx}`}
                                 label="Description"
                                 variant="floating"
                                 hideAsterisk
                                 counter={`${(item.description || '').length}/1000`}>
                                 <Textarea
-                                    id={'soc-desc-' + idx}
+                                    id={`soc-desc-${idx}`}
                                     bind:value={item.description}
                                     placeholder="Describe this social link..."
                                     rows={2}
@@ -6315,7 +6313,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 
                             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                                 <FormField
-                                    id={'sp-icon-' + idx}
+                                    id={`sp-icon-${idx}`}
                                     label="Icon"
                                     variant="floating"
                                     required
@@ -6323,7 +6321,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                     error={sponsorshipErrors[item.id!]?.icon}
                                     valid={sponsorshipValid[item.id!]?.icon}>
                                     <Input
-                                        id={'sp-icon-' + idx}
+                                        id={`sp-icon-${idx}`}
                                         bind:value={item.icon}
                                         placeholder="Ex: bi-currency-dollar or <Heart />"
                                         oninput={() =>
@@ -6349,7 +6347,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                 </FormField>
 
                                 <FormField
-                                    id={'sp-plat-' + idx}
+                                    id={`sp-plat-${idx}`}
                                     label="Platform"
                                     variant="floating"
                                     required
@@ -6357,7 +6355,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                     error={sponsorshipErrors[item.id!]?.platform}
                                     valid={sponsorshipValid[item.id!]?.platform}>
                                     <Input
-                                        id={'sp-plat-' + idx}
+                                        id={`sp-plat-${idx}`}
                                         bind:value={item.platform}
                                         maxlength={50}
                                         error={!!sponsorshipErrors[item.id!]?.platform}
@@ -6376,7 +6374,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                 </FormField>
 
                                 <FormField
-                                    id={'sp-val-' + idx}
+                                    id={`sp-val-${idx}`}
                                     label="Display Text"
                                     variant="floating"
                                     required
@@ -6384,7 +6382,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                     error={sponsorshipErrors[item.id!]?.displayValue}
                                     valid={sponsorshipValid[item.id!]?.displayValue}>
                                     <Input
-                                        id={'sp-val-' + idx}
+                                        id={`sp-val-${idx}`}
                                         bind:value={item.displayValue}
                                         maxlength={50}
                                         error={!!sponsorshipErrors[item.id!]?.displayValue}
@@ -6403,7 +6401,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                 </FormField>
 
                                 <FormField
-                                    id={'sp-url-' + idx}
+                                    id={`sp-url-${idx}`}
                                     label="URL"
                                     variant="floating"
                                     required
@@ -6411,7 +6409,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                     error={sponsorshipErrors[item.id!]?.url}
                                     valid={sponsorshipValid[item.id!]?.url}>
                                     <Input
-                                        id={'sp-url-' + idx}
+                                        id={`sp-url-${idx}`}
                                         bind:value={item.url}
                                         maxlength={100}
                                         error={!!sponsorshipErrors[item.id!]?.url}
@@ -6425,13 +6423,13 @@ SPDX-License-Identifier: AGPL-3.0-only
                             </div>
 
                             <FormField
-                                id={'sp-desc-' + idx}
+                                id={`sp-desc-${idx}`}
                                 label="Description"
                                 variant="floating"
                                 hideAsterisk
                                 counter={`${(item.description || '').length}/1000`}>
                                 <Textarea
-                                    id={'sp-desc-' + idx}
+                                    id={`sp-desc-${idx}`}
                                     bind:value={item.description}
                                     placeholder="Describe why they must sponsoring you..."
                                     rows={2}
@@ -6561,7 +6559,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 
                             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                                 <FormField
-                                    id={'ct-icon-' + idx}
+                                    id={`ct-icon-${idx}`}
                                     label="Icon"
                                     variant="floating"
                                     required
@@ -6569,7 +6567,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                     error={contactErrors[item.id!]?.icon}
                                     valid={contactValid[item.id!]?.icon}>
                                     <Input
-                                        id={'ct-icon-' + idx}
+                                        id={`ct-icon-${idx}`}
                                         bind:value={item.icon}
                                         placeholder="Ex: bi-envelope or <Mail />"
                                         oninput={() => listInput('contact', idx, 'icon', 'Icon')}
@@ -6594,7 +6592,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                 </FormField>
 
                                 <FormField
-                                    id={'ct-plat-' + idx}
+                                    id={`ct-plat-${idx}`}
                                     label="Platform"
                                     variant="floating"
                                     required
@@ -6602,7 +6600,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                     error={contactErrors[item.id!]?.platform}
                                     valid={contactValid[item.id!]?.platform}>
                                     <Input
-                                        id={'ct-plat-' + idx}
+                                        id={`ct-plat-${idx}`}
                                         bind:value={item.platform}
                                         maxlength={50}
                                         error={!!contactErrors[item.id!]?.platform}
@@ -6621,7 +6619,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                 </FormField>
 
                                 <FormField
-                                    id={'ct-val-' + idx}
+                                    id={`ct-val-${idx}`}
                                     label="Display Text"
                                     variant="floating"
                                     required
@@ -6629,7 +6627,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                     error={contactErrors[item.id!]?.displayValue}
                                     valid={contactValid[item.id!]?.displayValue}>
                                     <Input
-                                        id={'ct-val-' + idx}
+                                        id={`ct-val-${idx}`}
                                         bind:value={item.displayValue}
                                         maxlength={50}
                                         error={!!contactErrors[item.id!]?.displayValue}
@@ -6648,7 +6646,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                 </FormField>
 
                                 <FormField
-                                    id={'ct-url-' + idx}
+                                    id={`ct-url-${idx}`}
                                     label="URL"
                                     variant="floating"
                                     required
@@ -6656,7 +6654,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                     error={contactErrors[item.id!]?.href}
                                     valid={contactValid[item.id!]?.href}>
                                     <Input
-                                        id={'ct-url-' + idx}
+                                        id={`ct-url-${idx}`}
                                         bind:value={item.href}
                                         maxlength={100}
                                         error={!!contactErrors[item.id!]?.href}
@@ -6670,13 +6668,13 @@ SPDX-License-Identifier: AGPL-3.0-only
                             </div>
 
                             <FormField
-                                id={'ct-desc-' + idx}
+                                id={`ct-desc-${idx}`}
                                 label="Description"
                                 variant="floating"
                                 hideAsterisk
                                 counter={`${(item.description || '').length}/1000`}>
                                 <Textarea
-                                    id={'ct-desc-' + idx}
+                                    id={`ct-desc-${idx}`}
                                     bind:value={item.description}
                                     placeholder="Describe this contact channel..."
                                     rows={2}

@@ -181,7 +181,7 @@ describe('POST /api/internal/admin/data/delete-all', () => {
                 syncError: false,
                 removeAssetsError: false
             });
-            (state as any)[failure] = failure === 'deleteResume' ? false : true;
+            (state as any)[failure] = failure !== 'deleteResume';
             state.calls = [];
             const response = await quiet(() => post());
             expect(await code(response)).toBe('DATA_DELETE_CLEANUP_FAILED');

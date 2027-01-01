@@ -118,7 +118,7 @@ for (const file of files) {
         test(`rich ${file} ${search}`, async () => {
             const module = (await import(root + file)) as { default: never };
             const variants = routed ? [{ data: lenient(2) }] : [lenient(2), { data: lenient(2) }];
-            (page as unknown as { url: URL }).url = new URL('https://dom.test/' + search);
+            (page as unknown as { url: URL }).url = new URL(`https://dom.test/${search}`);
             let rendered = 0;
             for (const props of variants as Record<string, unknown>[]) {
                 (page as { data: unknown }).data = props.data ?? lenient(2);

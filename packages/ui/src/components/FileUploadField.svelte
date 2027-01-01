@@ -57,7 +57,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 
     function handleFileChange(e: Event) {
         const input = e.target as HTMLInputElement;
-        if (input.files && input.files[0]) {
+        if (input.files?.[0]) {
             onFileSelect?.(input.files[0]);
             input.value = '';
         }
@@ -68,7 +68,7 @@ SPDX-License-Identifier: AGPL-3.0-only
         isDragging = false;
         if (isDisabled) return;
 
-        if (e.dataTransfer?.files && e.dataTransfer.files[0]) {
+        if (e.dataTransfer?.files?.[0]) {
             onFileSelect?.(e.dataTransfer.files[0]);
         }
     }

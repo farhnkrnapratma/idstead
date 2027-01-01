@@ -4,7 +4,6 @@
 
 import { describe, expect, test } from 'bun:test';
 import {
-    FakeObserver,
     fakeApi,
     flush,
     installHooks,
@@ -42,7 +41,7 @@ describe('turnstile with a configured site key', () => {
             sitekey: 'key',
             'before-interactive-callback': () => void seen.push('before'),
             'after-interactive-callback': () => void seen.push('after'),
-            callback: token => void seen.push('token:' + token),
+            callback: token => void seen.push(`token:${token}`),
             'error-callback': () => void seen.push('error'),
             'expired-callback': () => void seen.push('expired'),
             'timeout-callback': () => void seen.push('timeout')

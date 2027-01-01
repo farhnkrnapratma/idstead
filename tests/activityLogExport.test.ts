@@ -59,7 +59,7 @@ describe('generateActivityLogPdf', () => {
 
     test('renders rows and paginates', async () => {
         const rows = Array.from({ length: 80 }, (_, index) =>
-            row({ summary: `entry ${index} ` + 'x'.repeat(200), actor: null, ip: null })
+            row({ summary: `entry ${index} ${'x'.repeat(200)}`, actor: null, ip: null })
         );
         const bytes = await generateActivityLogPdf(rows);
         expect(header(bytes)).toBe('%PDF-');

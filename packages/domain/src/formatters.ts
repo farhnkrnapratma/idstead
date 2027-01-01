@@ -23,7 +23,7 @@ const RELATIVE_UNITS: RelativeUnit[] = [
 function toDate(input: string | Date | null | undefined): Date | null {
     if (!input) return null;
     const date = typeof input === 'string' ? new Date(input) : input;
-    return isNaN(date.getTime()) ? null : date;
+    return Number.isNaN(date.getTime()) ? null : date;
 }
 
 function matchRelativeUnit(diffSeconds: number): RelativeUnit {
@@ -101,7 +101,7 @@ export function formatBadgeCount(count?: number | null, max = 99): string {
 export function formatExactDateTime(input: string | Date | null | undefined): string {
     if (!input) return '';
     const date = typeof input === 'string' ? new Date(input) : input;
-    if (isNaN(date.getTime())) return '';
+    if (Number.isNaN(date.getTime())) return '';
     return date.toLocaleString('en-US', {
         month: 'short',
         day: 'numeric',
@@ -118,7 +118,7 @@ export function formatAbsoluteDate(
 ): string {
     if (!input) return '';
     const date = typeof input === 'string' ? new Date(input) : input;
-    if (isNaN(date.getTime())) return '';
+    if (Number.isNaN(date.getTime())) return '';
     const isCurrentYear = date.getFullYear() === new Date().getFullYear();
     return date.toLocaleDateString('en-US', {
         month: monthFormat,

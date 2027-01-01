@@ -133,7 +133,7 @@ function creditUrl(value: unknown): string | null {
     const text = creditText(value, BANNER_CREDIT_LIMITS.url, 'bannerCreditUrl');
     if (text === null) return null;
     const url = URL.canParse(text) ? new URL(text) : null;
-    if (!url || url.protocol !== 'https:' || url.username || url.password)
+    if (url?.protocol !== 'https:' || url.username || url.password)
         throw new ContentLicenseSettingsError('bannerCreditUrl', 'Enter a full https:// URL.');
     return url.href;
 }

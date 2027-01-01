@@ -2,7 +2,6 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { deflate } from 'pako';
 import { crc32, encodePng } from '../packages/lib/src/png.ts';
 import { iconSizes } from '../packages/lib/src/siteIdentity.ts';
 

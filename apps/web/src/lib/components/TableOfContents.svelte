@@ -306,7 +306,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                     style:stroke-dashoffset={activeSegment ? -activeSegment.start : undefined} />
             </svg>
 
-            {#each headings as heading, index (heading.id + '-' + index)}
+            {#each headings as heading, index (`${heading.id}-${index}`)}
                 {const isActive = $derived(activeHeadingId === heading.id)}
                 {const depth = $derived(depths[index] ?? 0)}
                 {const previousDepth = $derived(index > 0 ? (depths[index - 1] ?? 0) : depth)}

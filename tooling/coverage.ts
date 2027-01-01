@@ -148,7 +148,7 @@ for (const [path, file] of [...merged].sort(([a], [b]) => a.localeCompare(b))) {
     functionsHit += file.functionsHit;
 }
 mkdirSync(join(root, 'coverage'), { recursive: true });
-writeFileSync(join(root, 'coverage/lcov.info'), out.join('\n') + '\n');
+writeFileSync(join(root, 'coverage/lcov.info'), `${out.join('\n')}\n`);
 rmSync(work, { recursive: true, force: true });
 
 const linePct = (100 * linesHit) / lines;

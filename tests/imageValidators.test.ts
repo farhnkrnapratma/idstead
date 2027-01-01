@@ -11,7 +11,6 @@ import {
     box,
     concat,
     ico,
-    pngChunk,
     rebuildPng,
     riff,
     sizes,
@@ -25,7 +24,6 @@ import {
 import { inspectAvif } from '../packages/lib/src/avif.ts';
 import { inspectWebp } from '../packages/lib/src/webp.ts';
 import { BANNER_HEIGHT, BANNER_LIMIT, BANNER_WIDTH } from '../packages/lib/src/blogBanner.ts';
-import { crc32, encodePng } from '../packages/lib/src/png.ts';
 import { iconSizes } from '../packages/lib/src/siteIdentity.ts';
 import {
     validateAvatar,

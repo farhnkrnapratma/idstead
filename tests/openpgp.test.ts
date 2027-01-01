@@ -115,7 +115,7 @@ describe('key discovery', () => {
 
     test('only keeps keyserver URLs that are safe to paste into a shell', () => {
         expect(
-            safeKeyserverUrl('https://keys.openpgp.org/vks/v1/by-fingerprint/' + FPR)
+            safeKeyserverUrl(`https://keys.openpgp.org/vks/v1/by-fingerprint/${FPR}`)
         ).not.toBeNull();
         expect(
             safeKeyserverUrl(
