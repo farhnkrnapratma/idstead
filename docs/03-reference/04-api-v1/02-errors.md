@@ -33,7 +33,7 @@ How it is built:
 
 - Handlers return a flat `{code, message, details?}` through `apiError()`, or throw `ApiRequestError`.
 - The worker middleware wraps that into the envelope with `apiErrorEnvelope()` (`packages/lib/src/server/apiEnvelope.ts`).
-- Messages that leak database internals (PostgREST, RLS, column names) are replaced with a generic message, and their `details` are dropped.
+- Messages that leak database internals (SQLite and D1 errors, constraint failures, column names) are replaced with a generic message, and their `details` are dropped.
 
 ## Codes
 

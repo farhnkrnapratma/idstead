@@ -101,8 +101,8 @@ A detached signature carries only the issuer's key ID. The signer's name and ema
 ## Data
 
 - `db_documents` (public read): `filename`, `file_url`, `hash` (SHA-256), `checksums` (`sha256`, `sha512`, `md5`, `b2`), `version`, `signed_at`, `signer_fingerprint`, `is_active`.
-- `db_openpgp_keys` (public read of the active row; writes through the service role): `fingerprint`, `armored`, `user_ids`, `algorithm`, `key_created_at`, `expires_at`, `keyservers`, `is_active`.
-- `db_document_snapshots` (service role only): the content snapshot per document. It holds contact details, so it is not on the public table.
+- `db_openpgp_keys` (public read of the active row; writes through the `service` stores): `fingerprint`, `armored`, `user_ids`, `algorithm`, `key_created_at`, `expires_at`, `keyservers`, `is_active`.
+- `db_document_snapshots` (`service` stores only): the content snapshot per document. It holds contact details, so it is not on the public table.
 
 ## Source
 

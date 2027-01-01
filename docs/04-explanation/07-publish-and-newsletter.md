@@ -95,7 +95,7 @@ sequenceDiagram
 1. **Subscribe:**
     - `POST /api/internal/subscribe` (same-origin + Turnstile) creates or refreshes a `pending` row with `confirm_token_hash`, then emails a link to `/subscribe/confirm?token=…`.
     - Active addresses, and pending addresses inside the 5-minute resend cooldown, get the same "check your inbox" response, so the endpoint does not reveal who has subscribed.
-2. **Confirm:** `/subscribe/confirm` (service-role) sets the row to `active`.
+2. **Confirm:** `/subscribe/confirm` (through `serviceData()`) sets the row to `active`.
 3. **Unsubscribe:**
     - Every email links to `/unsubscribe?token={unsubscribe_token}`. Opening the link does not unsubscribe: `GET` stores the token in a short-lived httpOnly cookie and shows a confirm button, and the page's form action (`POST /unsubscribe`) sets `unsubscribed`. Link scanners that prefetch the URL therefore cannot unsubscribe anyone.
     - `POST /api/internal/subscribe/unsubscribe-request` emails a fresh link.

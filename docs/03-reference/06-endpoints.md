@@ -10,7 +10,7 @@ rg -n "^app\.get" apps/api/src/index.ts
 
 ## idstead-api: `api.example.com` (public, read-only)
 
-All routes are `GET`/`HEAD` (`OPTIONS` returns 204), rate-limited to 60 requests per minute per IP, use the anon client, and are CORS `*`. Full reference: [API v1](04-api-v1/README.md).
+All routes are `GET`/`HEAD` (`OPTIONS` returns 204), rate-limited to 60 requests per minute per IP, read only the `public` stores, and are CORS `*`. Full reference: [API v1](04-api-v1/README.md).
 
 | Route                                  | Handler                                       |
 | -------------------------------------- | --------------------------------------------- |
@@ -31,7 +31,7 @@ All routes are `GET`/`HEAD` (`OPTIONS` returns 204), rate-limited to 60 requests
 
 ### Pages
 
-`/`, `/projects`, `/blog`, `/blog/[slug]`, `/resume`, `/funding`, `/contact`, `/feedback`, `/privacy`, `/terms`, `/security`, `/ai-disclosure`, `/subscribe/confirm`, `/unsubscribe`. These are server loads with the anon client, except that the subscribe/unsubscribe pages use service-role. `GET /unsubscribe?token=` only stores the token in a short-lived httpOnly cookie and shows a confirm button; the page's default form action (`POST /unsubscribe`) unsubscribes. The legal pages answer 404 while their `db_legals` row is missing or empty, and the root layout returns the published ones as `legalPages`, so the footer, consent notices, Spotlight, keyboard shortcuts and the sitemap leave the others out. `/home` redirects 308 to `/`; the homepage replaces a legacy `/#section` URL with the matching page.
+`/`, `/projects`, `/blog`, `/blog/[slug]`, `/resume`, `/funding`, `/contact`, `/feedback`, `/privacy`, `/terms`, `/security`, `/ai-disclosure`, `/subscribe/confirm`, `/unsubscribe`. These are server loads that read the `public` stores, except that the subscribe and unsubscribe pages write through `serviceData()`. `GET /unsubscribe?token=` only stores the token in a short-lived httpOnly cookie and shows a confirm button; the page's default form action (`POST /unsubscribe`) unsubscribes. The legal pages answer 404 while their `db_legals` row is missing or empty, and the root layout returns the published ones as `legalPages`, so the footer, consent notices, Spotlight, keyboard shortcuts and the sitemap leave the others out. `/home` redirects 308 to `/`; the homepage replaces a legacy `/#section` URL with the matching page.
 
 ### Files and feeds (GET)
 
