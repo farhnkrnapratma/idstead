@@ -136,12 +136,15 @@ function previousRelease(tag: string): { t: string; v: Version } | undefined {
         .at(-1);
 }
 
-function checkOrder(tag: string, version: Version, day: string, subject: string): string[] {
+type Release = { day: string; taggedOn: string; hotfix: () => boolean };
+
+function checkOrder(tag: string, version: Version, release: Release): string[] {
     const errors: string[] = [];
+    const { day } = release;
     const compact = day.replaceAll('-', '');
     if (version.pre && version.pre.date !== compact)
         errors.push(
-            `${tag} is dated ${version.pre.date}, but it was tagged on ${compact} (Asia/Jakarta)`
+            `${tag} is dated ${version.pre.date}, but ${release.taggedOn} ${compact} (Asia/Jakarta)`
         );
     const prev = previousRelease(tag);
     if (!prev) {
@@ -159,8 +162,7 @@ function checkOrder(tag: string, version: Version, day: string, subject: string)
         errors.push(`${tag} is more than one step after ${prev.t}`);
     if (version.pre) return errors;
     const prevDay = jakartaDate(Number(tagMeta(prev.t)[0]));
-    const hotfix = isHotfix(subject, git('log', '-1', '--format=%B', `${tag}^{commit}`));
-    if (prevDay >= day && !hotfix)
+    if (prevDay >= day && !release.hotfix())
         errors.push(
             `${tag} (${day}) must be on a later day than ${prev.t} (${prevDay}), Asia/Jakarta; hotfixes are exempt`
         );
@@ -179,19 +181,35 @@ function checkChangelog(version: Version, day: string, notesPath?: string): stri
     return errors;
 }
 
-export function main(argv: string[] = process.argv.slice(2)): string[] {
+function preflight(tag: string, version: Version, nowSeconds: number): string[] {
+    const day = jakartaDate(nowSeconds);
+    const hotfix = () => git('branch', '--show-current').startsWith('hotfix/');
+    return [
+        ...checkOrder(tag, version, { day, taggedOn: 'it would be tagged on', hotfix }),
+        ...checkChangelog(version, day)
+    ];
+}
+
+export function main(
+    argv: string[] = process.argv.slice(2),
+    nowSeconds = Math.floor(Date.now() / 1000)
+): string[] {
     const args = [...argv];
     const notesAt = args.indexOf('--notes');
     const notesPath = notesAt >= 0 ? args.splice(notesAt, 2)[1] : undefined;
+    const preflightAt = args.indexOf('--preflight');
+    if (preflightAt >= 0) args.splice(preflightAt, 1);
     const tag = args[0] ?? process.env.CIRCLE_TAG ?? '';
     const version = parseVersion(tag);
     if (!version || !tag.startsWith('v'))
         return [`${tag || '(no tag)'}: not a vX.Y.Z[-alpha|beta|rc.YYYYMMDD.N] tag`];
+    if (preflightAt >= 0) return preflight(tag, version, nowSeconds);
     const [when, subject] = tagMeta(tag);
     const day = jakartaDate(Number(when));
+    const hotfix = () => isHotfix(subject, git('log', '-1', '--format=%B', `${tag}^{commit}`));
     return [
         ...checkSignature(tag),
-        ...checkOrder(tag, version, day, subject),
+        ...checkOrder(tag, version, { day, taggedOn: 'it was tagged on', hotfix }),
         ...checkChangelog(version, day, notesPath)
     ];
 }

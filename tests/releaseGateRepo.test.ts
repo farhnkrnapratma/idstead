@@ -281,4 +281,30 @@ describe('release gate on a real repository', () => {
         tag('v0.1.0-alpha.20261227.1', '2026-12-27T10:00:00+07:00');
         expect(main(['v0.1.0-alpha.20261227.1'])).toEqual([]);
     });
+
+    test.serial('preflight checks a version before its tag exists, on the day it runs', () => {
+        repo(section('0.1.0-alpha.20270103.1', '2027-01-03'));
+        const at = (iso: string) => Date.parse(iso) / 1000;
+        expect(
+            main(['--preflight', 'v0.1.0-alpha.20270103.1'], at('2027-01-03T23:59:00+07:00'))
+        ).toEqual([]);
+        expect(
+            main(['--preflight', 'v0.1.0-alpha.20270103.1'], at('2027-01-03T17:00:00Z'))
+        ).toEqual([
+            'v0.1.0-alpha.20270103.1 is dated 20270103, but it would be tagged on 20270104 (Asia/Jakarta)',
+            'CHANGELOG.md dates 0.1.0-alpha.20270103.1 2027-01-03, the tag is 2027-01-04'
+        ]);
+        expect(main(['--preflight', 'v0.1.0-alpha.1'])).toEqual([`v0.1.0-alpha.1: ${NOT_A_TAG}`]);
+    });
+
+    test.serial('preflight exempts a same-day final release only on a hotfix branch', () => {
+        repo(section('0.1.0', '2027-01-03') + section('0.1.0-rc.20270103.1', '2027-01-03'));
+        tag('v0.1.0-rc.20270103.1', '2027-01-03T09:00:00+07:00');
+        const now = Date.parse('2027-01-03T15:00:00+07:00') / 1000;
+        expect(main(['v0.1.0', '--preflight'], now)).toEqual([
+            'v0.1.0 (2027-01-03) must be on a later day than v0.1.0-rc.20270103.1 (2027-01-03), Asia/Jakarta; hotfixes are exempt'
+        ]);
+        run('git', ['checkout', '-q', '-b', 'hotfix/urgent']);
+        expect(main(['v0.1.0', '--preflight'], now)).toEqual([]);
+    });
 });

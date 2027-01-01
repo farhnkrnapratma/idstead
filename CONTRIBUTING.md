@@ -279,11 +279,12 @@ git-flow config sync
 Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) with any major version. Pre-releases are `X.Y.Z-(alpha|beta|rc).YYYYMMDD.N`: `YYYYMMDD` is the date of the tag in Asia/Jakarta, the same date as its `CHANGELOG.md` section, and `N` starts at 1 each day. Final releases are `X.Y.Z`. The first release is `0.1.0-alpha.YYYYMMDD.1`, then `-beta`, `-rc` and the final release. Each release takes exactly one step. Pre-releases may follow each other on the same day; a final release must fall on a later calendar day (Asia/Jakarta) than the previous release, and hotfixes are exempt.
 
 1. Collect user-facing changes under `## [Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md) ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/)) as they land on `develop`.
-2. On the release branch, move them under `## [<version>] - <YYYY-MM-DD>`, dated the day the tag is created.
-3. Tag `main` after the merge with an annotated, GPG-signed tag: `git-flow release finish` and `git-flow hotfix finish` sign it and write the message from `.gitflow` (`chore(release): <version>` or `hotfix: <version>`). By hand: `git tag -s v<version> -m "chore(release): <version>"`.
-4. Push the tag. CircleCI's `release-gate` job checks the signature against [`KEYS`](KEYS), the version step, the date and the changelog section, then `github-release` publishes that section as the GitHub release.
+2. On the release branch, move them under `## [<version>] - <YYYY-MM-DD>`, dated the day the tag is created. If the release moves to another day, change the date in the version and in the section first.
+3. On the day of the release, run `bun tooling/release-gate.ts --preflight v<version>` on the release branch just before merging it into `main`. It checks the version step, the date against today in Asia/Jakarta and the changelog section, without a tag.
+4. Tag `main` right after the merge with an annotated, GPG-signed tag: `git-flow release finish` and `git-flow hotfix finish` sign it and write the message from `.gitflow` (`chore(release): <version>` or `hotfix: <version>`). By hand: `git tag -s v<version> -m "chore(release): <version>"`.
+5. Push the tag. CircleCI's `release-gate` job checks the signature against [`KEYS`](KEYS), the version step, the date and the changelog section, then `github-release` publishes that section as the GitHub release.
 
-`main` deploys on push, so the gate checks the tag after the deploy; run `bun tooling/release-gate.ts v<version>` locally before pushing the tag. A hotfix is exempt from the date rule only when the tag message starts with `hotfix:` and the tagged commit's message contains `hotfix/<name>`: when a hotfix pull request is squash-merged, keep `hotfix/<name>` in the squash commit body.
+`main` deploys on push, before the gate checks the tag, so the preflight is the last check before the deploy. Merge and tag on the same Asia/Jakarta day. A hotfix is exempt from the date rule only when the tag message starts with `hotfix:` and the tagged commit's message contains `hotfix/<name>`: when a hotfix pull request is squash-merged, keep `hotfix/<name>` in the squash commit body.
 
 ## Writing docs
 
