@@ -12,6 +12,8 @@ const OWNER_HANDLE = /farhnkrnapratma/i;
 const PREFIX_ALLOWLIST = new Set(['tests/naming.test.ts']);
 
 const INSTANCE_FILES = new Set([
+    '.github/ISSUE_TEMPLATE/config.yml',
+    'ACCESSIBILITY.md',
     'CLAUDE.md',
     'CODE_OF_CONDUCT.md',
     'README.md',

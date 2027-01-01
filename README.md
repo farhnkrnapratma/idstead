@@ -92,6 +92,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, checks, branches and com
 
 Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md), not in a public issue.
 
+## Accessibility
+
+Idstead aims for WCAG 2.2 AA. [ACCESSIBILITY.md](ACCESSIBILITY.md) lists the goals, the known limitations and how to report a barrier.
+
 ## License
 
 Idstead is licensed under the [GNU Affero General Public License v3.0 only](LICENSE). The MDRS packages in `packages/mdrs/` are licensed under MIT OR Apache-2.0. Site content belongs to each site's owner, and the Idstead name and marks are not covered by any code license. See [LICENSING.md](LICENSING.md) and [TRADEMARKS.md](TRADEMARKS.md).
