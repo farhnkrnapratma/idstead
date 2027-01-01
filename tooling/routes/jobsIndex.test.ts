@@ -238,4 +238,46 @@ describe('jobs worker', () => {
         state.failing = new Set();
         state.due = [];
     });
+
+    test('queues a scheduled post newsletter so a failed send is retried', async () => {
+        const waits: Promise<unknown>[] = [];
+        const ctx = { waitUntil: (promise: Promise<unknown>) => void waits.push(promise) };
+        const env = { HOURLY_CRON: '0 * * * *', PUBLISH_CRON: '* * * * *' };
+        const queued: unknown[] = [];
+        slot.workerBinding = async (name: string) =>
+            name === 'NEWSLETTER_QUEUE'
+                ? { send: async (body: unknown) => void queued.push(body) }
+                : undefined;
+        state.due = [POST_ID];
+        await worker.scheduled({ cron: '* * * * *' }, env, ctx);
+        await Promise.all(waits);
+        expect(queued).toEqual([{ postId: POST_ID }]);
+        expect(state.notified).toEqual([]);
+
+        state.notify = { reason: 'send-failed', sent: 1, failed: 2 };
+        const delivery = message(queued[0]);
+        await worker.queue(batch('idstead-newsletter', delivery), {});
+        expect(delivery.retried).toEqual({ delaySeconds: 300 });
+        expect(delivery.acked).toBe(false);
+        delete slot.workerBinding;
+        state.due = [];
+    });
+
+    test('sends a scheduled post newsletter directly when the queue rejects it', async () => {
+        const waits: Promise<unknown>[] = [];
+        const ctx = { waitUntil: (promise: Promise<unknown>) => void waits.push(promise) };
+        const env = { HOURLY_CRON: '0 * * * *', PUBLISH_CRON: '* * * * *' };
+        slot.workerBinding = async () => ({
+            send: async () => {
+                throw new Error('queue down');
+            }
+        });
+        state.due = [POST_ID];
+        await worker.scheduled({ cron: '* * * * *' }, env, ctx);
+        await Promise.all(waits);
+        expect(state.notified.map(args => args[2])).toEqual([POST_ID]);
+        expect(sentry.exceptions.map(error => (error as Error).message)).toEqual(['queue down']);
+        delete slot.workerBinding;
+        state.due = [];
+    });
 });

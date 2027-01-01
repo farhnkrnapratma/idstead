@@ -41,6 +41,7 @@
         "$app/env/public": "../../packages/lib/src/server/workerAppEnv.ts"
     },
     "queues": {
+        "producers": [{ "binding": "NEWSLETTER_QUEUE", "queue": "idstead-newsletter" }],
         "consumers": [
             {
                 "queue": "idstead-newsletter",

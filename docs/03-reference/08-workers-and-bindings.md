@@ -9,7 +9,7 @@ This page lists each Worker of an instance with its routes, bindings and trigger
 | `idstead-web` | `example.com`, `www.example.com` (custom domains) | `ASSETS` (static assets), `AI` (Workers AI, `remote: true`), `ASSET_BUCKET` (R2 bucket `idstead-assets`), `API_RATE_LIMITER` (namespace `1001`, 60 requests per 60 s) |
 | `idstead-admin` | `admin.example.com` | `ASSETS`, `ASSET_BUCKET`, `API_RATE_LIMITER` (namespace `1003`), queue producer `NEWSLETTER_QUEUE` → `idstead-newsletter` |
 | `idstead-api` | `api.example.com` | `API_RATE_LIMITER` (namespace `1002`), a `Text` rule for `**/*.md` (bundles `README.md`) |
-| `idstead-jobs` | none (`workers_dev: false`) | `ASSET_BUCKET`, queue consumers on `idstead-newsletter` (`max_batch_size 10`, `max_retries 5`, `dead_letter_queue idstead-newsletter-dlq`) and `idstead-newsletter-dlq` (`max_retries 0`, reports to Sentry), crons from `jobs.cron`, `jobs.hourlyCron` and `jobs.publishCron`, and an alias of `$app/env/*` to `packages/lib/src/server/workerAppEnv.ts` |
+| `idstead-jobs` | none (`workers_dev: false`) | `ASSET_BUCKET`, queue producer `NEWSLETTER_QUEUE` → `idstead-newsletter`, queue consumers on `idstead-newsletter` (`max_batch_size 10`, `max_retries 5`, `dead_letter_queue idstead-newsletter-dlq`) and `idstead-newsletter-dlq` (`max_retries 0`, reports to Sentry), crons from `jobs.cron`, `jobs.hourlyCron` and `jobs.publishCron`, and an alias of `$app/env/*` to `packages/lib/src/server/workerAppEnv.ts` |
 
 Once `cloudflare.database.id` is set, every Worker also binds the D1 database as `DB`, with migrations from `packages/data/d1/migrations`.
 
