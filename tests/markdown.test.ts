@@ -714,9 +714,9 @@ describe('scanner robustness', () => {
     test('adversarial input renders in bounded time', async () => {
         const started = performance.now();
         await render('`'.repeat(200_000));
-        await render('$$ ' + 'a '.repeat(100_000));
-        await render(':::define\nn: 1\n:::\n' + '['.repeat(100_000));
-        await render(':::define\nn: 1\n:::\n' + '${'.repeat(50_000));
+        await render(`$$ ${'a '.repeat(100_000)}`);
+        await render(`:::define\nn: 1\n:::\n${'['.repeat(100_000)}`);
+        await render(`:::define\nn: 1\n:::\n${'${'.repeat(50_000)}`);
         await render(':::math\n:::verbatim\nx\n'.repeat(10_000));
         expect(performance.now() - started).toBeLessThan(5000);
     });

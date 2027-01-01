@@ -98,7 +98,7 @@ function logResumeActivity(
 }
 
 export function formatAuthorSlug(name?: string): string {
-    if (!name || !name.trim()) return 'Resume-Profile';
+    if (!name?.trim()) return 'Resume-Profile';
     const cleanName = decodeHtmlEntities(name);
     const words = cleanName
         .trim()

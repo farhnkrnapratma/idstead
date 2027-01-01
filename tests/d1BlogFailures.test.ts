@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { expect, test } from 'bun:test';
-import { createD1CommentRepository, createD1RenderStore } from '../packages/data/src/d1/blog.ts';
+import { createD1RenderStore } from '../packages/data/src/d1/blog.ts';
 
 const failingDb = {
     prepare: () => {

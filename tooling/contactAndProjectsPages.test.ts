@@ -45,21 +45,6 @@ const author = {
     avatar: ''
 };
 
-const contact = [
-    {
-        platform: 'Email',
-        displayValue: 'ada@example.com',
-        href: 'mailto:ada@example.com',
-        icon: 'mail'
-    },
-    {
-        platform: 'Mastodon',
-        displayValue: '@ada',
-        href: 'https://social.example/@ada',
-        icon: 'mastodon'
-    }
-];
-
 const project = (name: string, extra: Record<string, unknown> = {}) => ({
     name,
     fullName: `ada/${name}`,

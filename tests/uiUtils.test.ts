@@ -192,7 +192,7 @@ describe('popoverPosition', () => {
         ) as () => void;
         await settle();
         expect(node.getAttribute('data-placement')).toBe('bottom');
-        expect(Number.parseInt(node.style.left)).toBeLessThanOrEqual(700);
+        expect(Number.parseInt(node.style.left, 10)).toBeLessThanOrEqual(700);
         detach();
         const reattached = popoverPosition({
             placement: 'top-end',

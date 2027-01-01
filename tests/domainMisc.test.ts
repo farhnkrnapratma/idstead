@@ -168,7 +168,7 @@ describe('keyserver URLs', () => {
         expect(safeKeyserverUrl('https://a.com:99999999/x')).toBeNull();
         expect(safeKeyserverUrl('https://u@a.com/x')).toBeNull();
         expect(safeKeyserverUrl(5)).toBeNull();
-        expect(safeKeyserverUrl('https://a.com/' + 'x'.repeat(500))).toBeNull();
+        expect(safeKeyserverUrl(`https://a.com/${'x'.repeat(500)}`)).toBeNull();
     });
 });
 

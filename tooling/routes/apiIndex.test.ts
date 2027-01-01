@@ -32,7 +32,7 @@ mock.module('../../packages/lib/src/server/api/blog.ts', () => ({
     getSearch: route('search')
 }));
 mock.module('../../packages/lib/src/server/api/root.ts', () => ({
-    getRoot: async (context: any, readme: string) => {
+    getRoot: async (_context: any, readme: string) => {
         state.contexts.push({ route: 'root', readme: typeof readme });
         return state.handler();
     }

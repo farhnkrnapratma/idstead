@@ -17,7 +17,7 @@ export function matchFuzzy(
 
     if (options.regex) {
         const re = compileSearchRegex(queryText, options);
-        if (re && re.test(target)) {
+        if (re?.test(target)) {
             return { matched: true, score: 80 };
         }
         return { matched: false, score: 0 };
@@ -111,7 +111,7 @@ export function highlightChunks(
                 const lastSlash = trimmed.lastIndexOf('/');
                 pattern = trimmed.substring(1, lastSlash);
                 const customFlags = trimmed.substring(lastSlash + 1);
-                flags = customFlags.includes('g') ? customFlags : customFlags + 'g';
+                flags = customFlags.includes('g') ? customFlags : `${customFlags}g`;
             }
             if (!pattern) return [{ text, match: false }];
             const regex = new RegExp(`(${pattern})`, flags);

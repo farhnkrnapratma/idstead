@@ -27,26 +27,24 @@ function sanitizeText(str?: string | null): string {
 }
 
 function formatTimestamp(iso: string): string {
-    return new Date(iso).toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
+    return `${new Date(iso).toISOString().replace('T', ' ').slice(0, 19)} UTC`;
 }
 
 export function formatActivityLogText(rows: ActivityLogRow[]): string {
     if (!rows.length) return 'No activity in the selected range.\n';
-    return (
-        rows
-            .map(row =>
-                [
-                    `time: ${formatTimestamp(row.created_at)}`,
-                    `category: ${row.category}`,
-                    `action: ${row.action}`,
-                    `actor: ${row.actor ?? 'unknown'}`,
-                    `summary: ${sanitizeText(row.summary)}`,
-                    `ip: ${row.ip ?? 'n/a'}`,
-                    `user_agent: ${sanitizeText(row.user_agent) || 'n/a'}`
-                ].join('\n')
-            )
-            .join('\n\n') + '\n'
-    );
+    return `${rows
+        .map(row =>
+            [
+                `time: ${formatTimestamp(row.created_at)}`,
+                `category: ${row.category}`,
+                `action: ${row.action}`,
+                `actor: ${row.actor ?? 'unknown'}`,
+                `summary: ${sanitizeText(row.summary)}`,
+                `ip: ${row.ip ?? 'n/a'}`,
+                `user_agent: ${sanitizeText(row.user_agent) || 'n/a'}`
+            ].join('\n')
+        )
+        .join('\n\n')}\n`;
 }
 
 const PAGE_WIDTH = 612;

@@ -41,7 +41,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     let feedTitle = $derived(
         name ?
             `${name}${siteUrl ? ` (${siteUrl}/blog)` : ''} — RSS Feed`
-        :   `${siteUrl ? siteUrl.replace(/^https?:\/\//, '') + '/blog' : 'Blog'} — RSS Feed`
+        :   `${siteUrl ? `${siteUrl.replace(/^https?:\/\//, '')}/blog` : 'Blog'} — RSS Feed`
     );
 
     const isBlogPost = $derived(page.route.id === '/blog/[slug]');

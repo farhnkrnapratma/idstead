@@ -11,7 +11,7 @@ import { exercise } from './support/exercise.ts';
 mock.module('$app/env/public', () => ({ PUBLIC_API_BASE_URL: 'https://api.example.com' }));
 
 const root = new URL('../', import.meta.url).pathname;
-const file = root + 'apps/admin/src/routes/(admin)/+page.svelte';
+const file = `${root}apps/admin/src/routes/(admin)/+page.svelte`;
 
 Element.prototype.animate = () =>
     ({

@@ -33,7 +33,7 @@ test('reads a JSON object and rejects other media, sizes and shapes', async () =
 
     const streamed = new ReadableStream({
         start(controller) {
-            controller.enqueue(new TextEncoder().encode('{"a":"' + 'x'.repeat(5000)));
+            controller.enqueue(new TextEncoder().encode(`{"a":"${'x'.repeat(5000)}`));
             controller.enqueue(new TextEncoder().encode('"}'));
             controller.close();
         }

@@ -45,7 +45,7 @@ mock.module('../../packages/lib/src/server/blogPostSave.ts', () => ({
     savePostOperation: async (
         _operations: unknown,
         _actor: string,
-        input: any,
+        _input: any,
         putBanners: () => Promise<void>,
         render: string | null
     ) => {

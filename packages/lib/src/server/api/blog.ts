@@ -127,7 +127,7 @@ function metaMarkdown(meta: PublicPostMeta & Partial<PostStats>) {
     if (meta.tags.length) lines.push(`- **Tags**: ${meta.tags.join(', ')}`);
     lines.push(`- **Content**: \`${contentPath(meta.id)}\``);
     if (meta.excerpt) lines.push('', `> ${meta.excerpt}`);
-    return lines.join('\n') + '\n';
+    return `${lines.join('\n')}\n`;
 }
 
 function metaText(meta: PublicPostMeta & PostStats) {
@@ -142,7 +142,7 @@ function metaText(meta: PublicPostMeta & PostStats) {
         `Content: ${contentPath(meta.id)}`
     ];
     if (meta.excerpt) lines.push('', meta.excerpt);
-    return lines.join('\n') + '\n';
+    return `${lines.join('\n')}\n`;
 }
 
 export async function getBlog(ctx: ApiContext) {

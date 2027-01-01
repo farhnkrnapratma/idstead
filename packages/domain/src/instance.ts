@@ -123,7 +123,7 @@ function accessSettings(value: unknown): InstanceConfig['access'] {
 function sourceUrl(value: unknown): string | null {
     if (value === undefined || value === null) return null;
     const url = typeof value === 'string' && URL.canParse(value) ? new URL(value) : null;
-    if (!url || url.protocol !== 'https:' || url.username || url.password)
+    if (url?.protocol !== 'https:' || url.username || url.password)
         throw new InstanceConfigError('source must be an https:// URL.');
     return url.href;
 }

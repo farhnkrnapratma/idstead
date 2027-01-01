@@ -47,8 +47,8 @@ ${profile?.bio ? `<subtitle>${xml(profile.bio)}</subtitle>` : ''}
 ${posts
     .map(
         post => `<entry><title>${xml(post.title)}</title>
-<link href="${xml(base + '/blog/' + encodeURIComponent(post.slug))}" rel="alternate" type="text/html"/>
-<link href="${xml(base + '/blog/' + encodeURIComponent(post.slug) + '.md')}" rel="alternate" type="text/markdown"/>
+<link href="${xml(`${base}/blog/${encodeURIComponent(post.slug)}`)}" rel="alternate" type="text/html"/>
+<link href="${xml(`${base}/blog/${encodeURIComponent(post.slug)}.md`)}" rel="alternate" type="text/markdown"/>
 <id>tag:${xml(host)},2026:post:${xml(post.id)}</id><published>${post.published}</published><updated>${post.updated}</updated>
 <summary type="text">${xml(post.excerpt || '')}</summary>${post.content_license && post.content_license !== siteLicense.license ? `<rights>${xml(licenseNotice(contentLicense(post.content_license)))}</rights>` : ''}</entry>`
     )

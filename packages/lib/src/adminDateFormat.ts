@@ -71,7 +71,7 @@ export function formatAdminDate(
     axis = false
 ) {
     const value = new Date(input);
-    if (isNaN(value.getTime())) return '';
+    if (Number.isNaN(value.getTime())) return '';
     const named = partsOf(value, timeZone, {
         weekday: 'short',
         month: 'short',
@@ -111,7 +111,7 @@ export function formatAdminTime(
     timeFormat: AdminTimeFormat = DEFAULT_ADMIN_DISPLAY.timeFormat
 ) {
     const value = new Date(input);
-    if (isNaN(value.getTime())) return '';
+    if (Number.isNaN(value.getTime())) return '';
     const twelveHour = timeFormat.endsWith('a');
     const padHour = timeFormat.startsWith('HH') || timeFormat.startsWith('hh');
     const withSeconds = timeFormat.includes(':ss');

@@ -51,7 +51,7 @@ describe('workspaceOptions', () => {
         });
         expect(overview.options.from).toBe('2026-06-08T12:00:00.000Z');
         expect(options('section=reports').options).toMatchObject({ range: 'all', from: null });
-        expect(options('section=comments&id=' + UUID).options.range).toBe('all');
+        expect(options(`section=comments&id=${UUID}`).options.range).toBe('all');
         expect(options('preview=true&history=false&meta=false').options).toMatchObject({
             limit: 5,
             events: false,

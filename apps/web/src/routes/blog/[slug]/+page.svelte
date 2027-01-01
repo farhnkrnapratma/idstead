@@ -473,7 +473,7 @@ SPDX-License-Identifier: AGPL-3.0-only
         '@type': 'BlogPosting',
         headline: post.title,
         description: post.excerpt || post.title,
-        url: siteUrl + '/blog/' + post.slug,
+        url: `${siteUrl}/blog/${post.slug}`,
         datePublished: post.created_at,
         author: { '@type': 'Person', name: author?.name || '', url: siteUrl },
         ...(data.license.url ? { license: data.license.url } : {})
@@ -516,7 +516,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     {/if}
     <link
         rel="canonical"
-        href={siteUrl + '/blog/' + post.slug} />
+        href={`${siteUrl}/blog/${post.slug}`} />
 
     <meta
         property="og:type"
@@ -526,7 +526,7 @@ SPDX-License-Identifier: AGPL-3.0-only
         content="en_US" />
     <meta
         property="og:url"
-        content={siteUrl + '/blog/' + post.slug} />
+        content={`${siteUrl}/blog/${post.slug}`} />
     <meta
         property="og:title"
         content={post.title} />
@@ -555,7 +555,7 @@ SPDX-License-Identifier: AGPL-3.0-only
         content="summary_large_image" />
     <meta
         property="twitter:url"
-        content={siteUrl + '/blog/' + post.slug} />
+        content={`${siteUrl}/blog/${post.slug}`} />
     <meta
         property="twitter:title"
         content={post.title} />
