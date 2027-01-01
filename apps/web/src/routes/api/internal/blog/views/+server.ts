@@ -22,8 +22,14 @@ export const POST: RequestHandler = async ({ request, url, getClientAddress, pla
     const data = serviceData(platform);
     if (!data) return apiError(503, 'BLOG_VIEW_UNAVAILABLE', 'View counting is not configured.');
 
+    let body: { postId?: unknown } | null;
     try {
-        const body = await request.json();
+        body = await request.json();
+    } catch {
+        return apiError(400, 'INVALID_JSON_BODY', 'Invalid JSON body.');
+    }
+
+    try {
         const publicId = typeof body?.postId === 'string' ? body.postId.trim() : '';
         if (!publicId) {
             return apiError(400, 'BLOG_VIEW_POST_ID_REQUIRED', 'postId is required.');
