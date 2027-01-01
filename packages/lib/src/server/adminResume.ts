@@ -472,14 +472,6 @@ export async function processResumeGenerate(
     }
 }
 
-export async function processResumeUpload(
-    req: Request,
-    platform?: unknown,
-    getClientAddress?: () => string
-): Promise<Response> {
-    return processResumeGenerate(req, platform, getClientAddress);
-}
-
 export async function processResumeDelete(
     req: Request,
     platform?: unknown,
