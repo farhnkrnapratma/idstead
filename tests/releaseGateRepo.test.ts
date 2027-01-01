@@ -98,135 +98,187 @@ afterAll(() => {
     restore('GIT_CONFIG_NOSYSTEM');
 });
 
+const NOT_A_TAG = 'not a vX.Y.Z[-alpha|beta|rc.YYYYMMDD.N] tag';
+
 describe('release gate on a real repository', () => {
     test.serial('passes the first signed release and writes its notes', () => {
-        const dir = repo(section('0.1.0-alpha.1', '2026-12-25'));
-        tag('v0.1.0-alpha.1', '2026-12-25T10:00:00+07:00');
-        expect(main(['v0.1.0-alpha.1', '--notes', 'notes.md'])).toEqual([]);
+        const dir = repo(section('0.1.0-alpha.20261225.1', '2026-12-25'));
+        tag('v0.1.0-alpha.20261225.1', '2026-12-25T10:00:00+07:00');
+        expect(main(['v0.1.0-alpha.20261225.1', '--notes', 'notes.md'])).toEqual([]);
         expect(readFileSync(join(dir, 'notes.md'), 'utf8')).toBe(
-            '### Added\n\n- Item for 0.1.0-alpha.1.\n'
+            '### Added\n\n- Item for 0.1.0-alpha.20261225.1.\n'
         );
     });
 
-    test.serial('rejects a tag that is not a zero-based version', () => {
-        repo(section('0.1.0-alpha.1', '2026-12-25'));
-        expect(main(['v2026.12.25.1'])).toEqual([
-            'v2026.12.25.1: not a v0.y.z[-alpha|beta|rc.N] tag'
+    test.serial(
+        'rejects a tag that is not a SemVer version, including the undated pre-release form',
+        () => {
+            repo(section('0.1.0-alpha.1', '2026-12-25'));
+            expect(main(['v2026.12.25.1'])).toEqual([`v2026.12.25.1: ${NOT_A_TAG}`]);
+            expect(main(['v0.1.0-alpha.1'])).toEqual([`v0.1.0-alpha.1: ${NOT_A_TAG}`]);
+            expect(main(['v0.1.0-alpha.20270231.1'])).toEqual([
+                `v0.1.0-alpha.20270231.1: ${NOT_A_TAG}`
+            ]);
+            expect(main([])).toEqual([`(no tag): ${NOT_A_TAG}`]);
+        }
+    );
+
+    test.serial('requires the first release to be v0.1.0-alpha.YYYYMMDD.1', () => {
+        repo(section('0.1.0-alpha.20261225.2', '2026-12-25'));
+        tag('v0.1.0-alpha.20261225.2', '2026-12-25T10:00:00+07:00');
+        expect(main(['v0.1.0-alpha.20261225.2'])).toEqual([
+            'the first release must be v0.1.0-alpha.YYYYMMDD.1, not v0.1.0-alpha.20261225.2'
         ]);
-        expect(main([])).toEqual(['(no tag): not a v0.y.z[-alpha|beta|rc.N] tag']);
     });
 
-    test.serial('requires the first release to be v0.1.0-alpha.1', () => {
-        repo(section('0.1.0-alpha.2', '2026-12-25'));
-        tag('v0.1.0-alpha.2', '2026-12-25T10:00:00+07:00');
-        expect(main(['v0.1.0-alpha.2'])).toEqual([
-            'the first release must be v0.1.0-alpha.1, not v0.1.0-alpha.2'
+    test.serial("requires the pre-release date to be the tag's day in Asia/Jakarta", () => {
+        repo(section('0.1.0-alpha.20261226.1', '2026-12-25'));
+        tag('v0.1.0-alpha.20261226.1', '2026-12-25T23:00:00+07:00');
+        expect(main(['v0.1.0-alpha.20261226.1'])).toEqual([
+            'v0.1.0-alpha.20261226.1 is dated 20261226, but it was tagged on 20261225 (Asia/Jakarta)'
         ]);
+        repo(section('0.1.0-alpha.20261226.1', '2026-12-26'));
+        tag('v0.1.0-alpha.20261226.1', '2026-12-25T17:30:00Z');
+        expect(main(['v0.1.0-alpha.20261226.1'])).toEqual([]);
     });
 
     test.serial('rejects lightweight and unsigned tags', () => {
-        repo(section('0.1.0-alpha.1', '2026-12-25'));
-        tag('v0.1.0-alpha.1', '2026-12-25T10:00:00+07:00', 'lightweight');
-        expect(main(['v0.1.0-alpha.1'])).toContain(
-            'v0.1.0-alpha.1 is a lightweight tag; use git tag -s'
+        repo(section('0.1.0-alpha.20261225.1', '2026-12-25'));
+        tag('v0.1.0-alpha.20261225.1', '2026-12-25T10:00:00+07:00', 'lightweight');
+        expect(main(['v0.1.0-alpha.20261225.1'])).toContain(
+            'v0.1.0-alpha.20261225.1 is a lightweight tag; use git tag -s'
         );
-        run('git', ['tag', '-d', 'v0.1.0-alpha.1']);
-        tag('v0.1.0-alpha.1', '2026-12-25T10:00:00+07:00', 'annotated');
-        expect(main(['v0.1.0-alpha.1'])).toEqual([
-            'v0.1.0-alpha.1 has no good signature from a key in KEYS'
+        run('git', ['tag', '-d', 'v0.1.0-alpha.20261225.1']);
+        tag('v0.1.0-alpha.20261225.1', '2026-12-25T10:00:00+07:00', 'annotated');
+        expect(main(['v0.1.0-alpha.20261225.1'])).toEqual([
+            'v0.1.0-alpha.20261225.1 has no good signature from a key in KEYS'
         ]);
     });
 
     test.serial('requires KEYS in the repository', () => {
-        repo(section('0.1.0-alpha.1', '2026-12-25'), false);
-        tag('v0.1.0-alpha.1', '2026-12-25T10:00:00+07:00');
-        expect(main(['v0.1.0-alpha.1'])).toEqual([
+        repo(section('0.1.0-alpha.20261225.1', '2026-12-25'), false);
+        tag('v0.1.0-alpha.20261225.1', '2026-12-25T10:00:00+07:00');
+        expect(main(['v0.1.0-alpha.20261225.1'])).toEqual([
             'KEYS (the public signing key) is missing from the repository'
         ]);
     });
 
     test.serial('allows exactly one version step after the previous release', () => {
-        repo(section('0.1.0-alpha.3', '2026-12-26') + section('0.1.0-alpha.1', '2026-12-25'));
-        tag('v0.1.0-alpha.1', '2026-12-25T10:00:00+07:00');
+        repo(
+            section('0.1.0-alpha.20261225.3', '2026-12-25') +
+                section('0.1.0-alpha.20261225.1', '2026-12-25')
+        );
+        tag('v0.1.0-alpha.20261225.1', '2026-12-25T10:00:00+07:00');
         commit('feat: next');
-        tag('v0.1.0-alpha.3', '2026-12-26T10:00:00+07:00');
-        expect(main(['v0.1.0-alpha.3'])).toEqual([
-            'v0.1.0-alpha.3 is more than one step after v0.1.0-alpha.1'
+        tag('v0.1.0-alpha.20261225.3', '2026-12-25T12:00:00+07:00');
+        expect(main(['v0.1.0-alpha.20261225.3'])).toEqual([
+            'v0.1.0-alpha.20261225.3 is more than one step after v0.1.0-alpha.20261225.1'
         ]);
     });
 
-    test.serial('never accepts a 1.x release and moves from 0.9.4 to 0.10.0', () => {
+    test.serial('restarts N at 1 on a later day and on the next label', () => {
+        repo(
+            section('0.1.0-beta.20261226.1', '2026-12-26') +
+                section('0.1.0-alpha.20261226.2', '2026-12-26') +
+                section('0.1.0-alpha.20261226.1', '2026-12-26') +
+                section('0.1.0-alpha.20261225.1', '2026-12-25')
+        );
+        tag('v0.1.0-alpha.20261225.1', '2026-12-25T10:00:00+07:00');
+        commit('feat: later day');
+        tag('v0.1.0-alpha.20261226.2', '2026-12-26T09:00:00+07:00');
+        expect(main(['v0.1.0-alpha.20261226.2'])).toEqual([
+            'v0.1.0-alpha.20261226.2 is more than one step after v0.1.0-alpha.20261225.1'
+        ]);
+        run('git', ['tag', '-d', 'v0.1.0-alpha.20261226.2']);
+        tag('v0.1.0-alpha.20261226.1', '2026-12-26T09:00:00+07:00');
+        expect(main(['v0.1.0-alpha.20261226.1'])).toEqual([]);
+        commit('feat: beta');
+        tag('v0.1.0-beta.20261226.1', '2026-12-26T15:00:00+07:00');
+        expect(main(['v0.1.0-beta.20261226.1'])).toEqual([]);
+    });
+
+    test.serial('moves from 0.9.4 to 0.10.0 or 1.0.0, one SemVer step', () => {
         repo(
             section('1.0.0', '2026-12-26') +
+                section('1.1.1', '2026-12-26') +
                 section('0.10.0', '2026-12-26') +
                 section('0.9.4', '2026-12-25')
         );
         tag('v0.9.4', '2026-12-25T10:00:00+07:00');
         commit('feat: next');
-        tag('v1.0.0', '2026-12-26T10:00:00+07:00');
-        expect(main(['v1.0.0'])).toEqual(['v1.0.0: not a v0.y.z[-alpha|beta|rc.N] tag']);
-        run('git', ['tag', '-d', 'v1.0.0']);
-        tag('v1.0.0-alpha.1', '2026-12-26T10:00:00+07:00');
-        expect(main(['v1.0.0-alpha.1'])).toEqual([
-            'v1.0.0-alpha.1: not a v0.y.z[-alpha|beta|rc.N] tag'
-        ]);
-        run('git', ['tag', '-d', 'v1.0.0-alpha.1']);
+        tag('v1.1.1', '2026-12-26T10:00:00+07:00');
+        expect(main(['v1.1.1'])).toEqual(['v1.1.1 is more than one step after v0.9.4']);
+        run('git', ['tag', '-d', 'v1.1.1']);
         tag('v0.10.0', '2026-12-26T10:00:00+07:00');
         expect(main(['v0.10.0'])).toEqual([]);
+        run('git', ['tag', '-d', 'v0.10.0']);
+        tag('v1.0.0', '2026-12-26T10:00:00+07:00');
+        expect(main(['v1.0.0'])).toEqual([]);
     });
 
     test.serial('rejects a tag older than the previous release', () => {
-        repo(section('0.1.0-alpha.1', '2026-12-26'));
-        tag('v0.1.0-alpha.2', '2026-12-25T10:00:00+07:00');
+        repo(section('0.1.0-alpha.20261226.1', '2026-12-26'));
+        tag('v0.1.0-beta.20261225.1', '2026-12-25T10:00:00+07:00');
         commit('fix: later');
-        tag('v0.1.0-alpha.1', '2026-12-26T10:00:00+07:00');
-        expect(main(['v0.1.0-alpha.1'])).toEqual([
-            'v0.1.0-alpha.1 is not newer than v0.1.0-alpha.2'
+        tag('v0.1.0-alpha.20261226.1', '2026-12-26T10:00:00+07:00');
+        expect(main(['v0.1.0-alpha.20261226.1'])).toEqual([
+            'v0.1.0-alpha.20261226.1 is not newer than v0.1.0-beta.20261225.1'
         ]);
     });
 
-    test.serial('requires a later Jakarta day unless the release is a hotfix', () => {
-        repo(section('0.1.0-alpha.2', '2026-12-25') + section('0.1.0-alpha.1', '2026-12-25'));
-        tag('v0.1.0-alpha.1', '2026-12-25T10:00:00+07:00');
+    test.serial('lets pre-releases follow on the same day', () => {
+        repo(
+            section('0.1.0-alpha.20261225.2', '2026-12-25') +
+                section('0.1.0-alpha.20261225.1', '2026-12-25')
+        );
+        tag('v0.1.0-alpha.20261225.1', '2026-12-25T10:00:00+07:00');
         commit('fix: same day');
-        tag('v0.1.0-alpha.2', '2026-12-25T23:59:00+07:00');
-        expect(main(['v0.1.0-alpha.2'])).toEqual([
-            'v0.1.0-alpha.2 (2026-12-25) must be on a later day than v0.1.0-alpha.1 (2026-12-25), Asia/Jakarta; hotfixes are exempt'
+        tag('v0.1.0-alpha.20261225.2', '2026-12-25T23:59:00+07:00');
+        expect(main(['v0.1.0-alpha.20261225.2'])).toEqual([]);
+    });
+
+    test.serial('requires a later Jakarta day for a final release unless it is a hotfix', () => {
+        repo(section('0.1.0', '2026-12-25') + section('0.1.0-rc.20261225.1', '2026-12-25'));
+        tag('v0.1.0-rc.20261225.1', '2026-12-25T10:00:00+07:00');
+        commit('fix: same day');
+        tag('v0.1.0', '2026-12-25T23:59:00+07:00');
+        expect(main(['v0.1.0'])).toEqual([
+            'v0.1.0 (2026-12-25) must be on a later day than v0.1.0-rc.20261225.1 (2026-12-25), Asia/Jakarta; hotfixes are exempt'
         ]);
-        run('git', ['tag', '-d', 'v0.1.0-alpha.2']);
+        run('git', ['tag', '-d', 'v0.1.0']);
         commit("Merge branch 'hotfix/broken-feed'");
-        tag('v0.1.0-alpha.2', '2026-12-25T23:59:00+07:00', 'signed', 'hotfix: 0.1.0-alpha.2');
-        expect(main(['v0.1.0-alpha.2'])).toEqual([]);
+        tag('v0.1.0', '2026-12-25T23:59:00+07:00', 'signed', 'hotfix: 0.1.0');
+        expect(main(['v0.1.0'])).toEqual([]);
     });
 
     test.serial('requires a dated, non-empty changelog section', () => {
         repo('');
-        tag('v0.1.0-alpha.1', '2026-12-25T10:00:00+07:00');
-        expect(main(['v0.1.0-alpha.1'])).toEqual([
-            'CHANGELOG.md has no "## [0.1.0-alpha.1] - 2026-12-25" section'
+        tag('v0.1.0-alpha.20261225.1', '2026-12-25T10:00:00+07:00');
+        expect(main(['v0.1.0-alpha.20261225.1'])).toEqual([
+            'CHANGELOG.md has no "## [0.1.0-alpha.20261225.1] - 2026-12-25" section'
         ]);
-        repo('## [0.1.0-alpha.1] - 2026-12-24\n\n### Added\n\n- Early.\n');
-        tag('v0.1.0-alpha.1', '2026-12-25T10:00:00+07:00');
-        expect(main(['v0.1.0-alpha.1'])).toEqual([
-            'CHANGELOG.md dates 0.1.0-alpha.1 2026-12-24, the tag is 2026-12-25'
+        repo('## [0.1.0-alpha.20261225.1] - 2026-12-24\n\n### Added\n\n- Early.\n');
+        tag('v0.1.0-alpha.20261225.1', '2026-12-25T10:00:00+07:00');
+        expect(main(['v0.1.0-alpha.20261225.1'])).toEqual([
+            'CHANGELOG.md dates 0.1.0-alpha.20261225.1 2026-12-24, the tag is 2026-12-25'
         ]);
-        repo('## [0.1.0-alpha.1] - 2026-12-25\n');
-        tag('v0.1.0-alpha.1', '2026-12-25T10:00:00+07:00');
-        expect(main(['v0.1.0-alpha.1'])).toEqual([
-            'CHANGELOG.md section for 0.1.0-alpha.1 is empty'
+        repo('## [0.1.0-alpha.20261225.1] - 2026-12-25\n');
+        tag('v0.1.0-alpha.20261225.1', '2026-12-25T10:00:00+07:00');
+        expect(main(['v0.1.0-alpha.20261225.1'])).toEqual([
+            'CHANGELOG.md section for 0.1.0-alpha.20261225.1 is empty'
         ]);
     });
 
     test.serial('picks the newest of several earlier releases', () => {
         repo(
-            section('0.1.0-alpha.3', '2026-12-27') +
-                section('0.1.0-alpha.2', '2026-12-26') +
-                section('0.1.0-alpha.1', '2026-12-25')
+            section('0.1.0-alpha.20261227.1', '2026-12-27') +
+                section('0.1.0-alpha.20261226.1', '2026-12-26') +
+                section('0.1.0-alpha.20261225.1', '2026-12-25')
         );
-        tag('v0.1.0-alpha.2', '2026-12-26T10:00:00+07:00');
-        tag('v0.1.0-alpha.1', '2026-12-25T10:00:00+07:00');
+        tag('v0.1.0-alpha.20261226.1', '2026-12-26T10:00:00+07:00');
+        tag('v0.1.0-alpha.20261225.1', '2026-12-25T10:00:00+07:00');
         commit('feat: next');
-        tag('v0.1.0-alpha.3', '2026-12-27T10:00:00+07:00');
-        expect(main(['v0.1.0-alpha.3'])).toEqual([]);
+        tag('v0.1.0-alpha.20261227.1', '2026-12-27T10:00:00+07:00');
+        expect(main(['v0.1.0-alpha.20261227.1'])).toEqual([]);
     });
 });

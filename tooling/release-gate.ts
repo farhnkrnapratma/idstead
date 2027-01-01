@@ -7,43 +7,71 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const LABELS = ['alpha', 'beta', 'rc'] as const;
 type Label = (typeof LABELS)[number];
-type Version = { minor: number; patch: number; pre?: { label: Label; n: number } };
+type Version = {
+    major: number;
+    minor: number;
+    patch: number;
+    pre?: { label: Label; date: string; n: number };
+};
+
+export function isCalendarDate(yyyymmdd: string): boolean {
+    const [y, m, d] = [yyyymmdd.slice(0, 4), yyyymmdd.slice(4, 6), yyyymmdd.slice(6)].map(Number);
+    const t = new Date(Date.UTC(y, m - 1, d));
+    return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d;
+}
 
 export function parseVersion(tag: string): Version | null {
-    const m = /^v?0\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(alpha|beta|rc)\.([1-9]\d*))?$/.exec(tag);
-    if (!m) return null;
-    const v: Version = { minor: Number(m[1]), patch: Number(m[2]) };
-    if (m[3]) v.pre = { label: m[3] as Label, n: Number(m[4]) };
+    const m =
+        /^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(alpha|beta|rc)\.([1-9]\d{7})\.([1-9]\d*))?$/.exec(
+            tag
+        );
+    if (!m || (m[5] && !isCalendarDate(m[5]))) return null;
+    const v: Version = { major: Number(m[1]), minor: Number(m[2]), patch: Number(m[3]) };
+    if (m[4]) v.pre = { label: m[4] as Label, date: m[5], n: Number(m[6]) };
     return v;
 }
 
-function format(v: Version): string {
-    return `0.${v.minor}.${v.patch}${v.pre ? `-${v.pre.label}.${v.pre.n}` : ''}`;
+export function format(v: Version): string {
+    return `${v.major}.${v.minor}.${v.patch}${v.pre ? `-${v.pre.label}.${v.pre.date}.${v.pre.n}` : ''}`;
 }
 
 export function compare(a: Version, b: Version): number {
     const rank = (v: Version) => (v.pre ? LABELS.indexOf(v.pre.label) : LABELS.length);
+    const day = (v: Version) => Number(v.pre?.date ?? 0);
     return (
+        a.major - b.major ||
         a.minor - b.minor ||
         a.patch - b.patch ||
         rank(a) - rank(b) ||
+        day(a) - day(b) ||
         (a.pre?.n ?? 0) - (b.pre?.n ?? 0)
     );
 }
 
+type PreRelease = NonNullable<Version['pre']>;
+
+function sameCore(a: Version, b: Version): boolean {
+    return a.major === b.major && a.minor === b.minor && a.patch === b.patch;
+}
+
+function isNextPreRelease(prev: PreRelease, next: PreRelease | undefined): boolean {
+    if (!next) return prev.label === 'rc';
+    if (next.date < prev.date) return false;
+    if (next.label !== prev.label)
+        return LABELS.indexOf(next.label) === LABELS.indexOf(prev.label) + 1 && next.n === 1;
+    return next.n === (next.date === prev.date ? prev.n + 1 : 1);
+}
+
+function isBump(prev: Version, next: Version): boolean {
+    if (next.major === prev.major + 1) return next.minor === 0 && next.patch === 0;
+    if (next.major !== prev.major) return false;
+    if (next.minor === prev.minor + 1) return next.patch === 0;
+    return next.minor === prev.minor && next.patch === prev.patch + 1;
+}
+
 export function isNextStep(prev: Version, next: Version): boolean {
-    const same = prev.minor === next.minor && prev.patch === next.patch;
-    if (prev.pre) {
-        const i = LABELS.indexOf(prev.pre.label);
-        if (!same) return false;
-        if (!next.pre) return prev.pre.label === 'rc';
-        if (next.pre.label === prev.pre.label) return next.pre.n === prev.pre.n + 1;
-        return LABELS.indexOf(next.pre.label) === i + 1 && next.pre.n === 1;
-    }
-    const bump =
-        (next.minor === prev.minor && next.patch === prev.patch + 1) ||
-        (next.minor === prev.minor + 1 && next.patch === 0);
-    return bump && (!next.pre || next.pre.n === 1);
+    if (prev.pre) return sameCore(prev, next) && isNextPreRelease(prev.pre, next.pre);
+    return isBump(prev, next) && (!next.pre || next.pre.n === 1);
 }
 
 export function jakartaDate(unixSeconds: number): string {
@@ -98,7 +126,7 @@ function checkSignature(tag: string): string[] {
 }
 
 function previousRelease(tag: string): { t: string; v: Version } | undefined {
-    return git('tag', '--list', 'v0.*')
+    return git('tag', '--list', 'v*')
         .split('\n')
         .flatMap(t => {
             const v = parseVersion(t);
@@ -109,15 +137,27 @@ function previousRelease(tag: string): { t: string; v: Version } | undefined {
 }
 
 function checkOrder(tag: string, version: Version, day: string, subject: string): string[] {
-    const prev = previousRelease(tag);
-    if (!prev)
-        return format(version) === '0.1.0-alpha.1'
-            ? []
-            : [`the first release must be v0.1.0-alpha.1, not ${tag}`];
     const errors: string[] = [];
+    const compact = day.replaceAll('-', '');
+    if (version.pre && version.pre.date !== compact)
+        errors.push(
+            `${tag} is dated ${version.pre.date}, but it was tagged on ${compact} (Asia/Jakarta)`
+        );
+    const prev = previousRelease(tag);
+    if (!prev) {
+        const first =
+            version.pre?.label === 'alpha' &&
+            version.major === 0 &&
+            version.minor === 1 &&
+            version.patch === 0 &&
+            version.pre.n === 1;
+        if (!first) errors.push(`the first release must be v0.1.0-alpha.YYYYMMDD.1, not ${tag}`);
+        return errors;
+    }
     if (compare(version, prev.v) <= 0) errors.push(`${tag} is not newer than ${prev.t}`);
     else if (!isNextStep(prev.v, version))
         errors.push(`${tag} is more than one step after ${prev.t}`);
+    if (version.pre) return errors;
     const prevDay = jakartaDate(Number(tagMeta(prev.t)[0]));
     const hotfix = isHotfix(subject, git('log', '-1', '--format=%B', `${tag}^{commit}`));
     if (prevDay >= day && !hotfix)
@@ -146,7 +186,7 @@ export function main(argv: string[] = process.argv.slice(2)): string[] {
     const tag = args[0] ?? process.env.CIRCLE_TAG ?? '';
     const version = parseVersion(tag);
     if (!version || !tag.startsWith('v'))
-        return [`${tag || '(no tag)'}: not a v0.y.z[-alpha|beta|rc.N] tag`];
+        return [`${tag || '(no tag)'}: not a vX.Y.Z[-alpha|beta|rc.YYYYMMDD.N] tag`];
     const [when, subject] = tagMeta(tag);
     const day = jakartaDate(Number(when));
     return [
