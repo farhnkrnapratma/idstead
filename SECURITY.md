@@ -28,7 +28,7 @@ In scope are flaws in the code that any instance would inherit, in particular:
 - **Data access**: Row Level Security policies, database functions, and every code path that uses the service-role client.
 - **The public API** (`/v1/**`) and the agent discovery API (`/api/ard/**`): input validation, filter escaping, rate limiting and CORS. `/v1` is read-only by design, so a mutating handler reachable under it is itself a finding.
 - **The internal interface** (`/api/internal/**`): same-origin enforcement, Turnstile verification, comment moderation, the newsletter and the contact form.
-- **Rendering**: the MDRS engine and its HTML sanitiser, the content security policy and response headers.
+- **Rendering**: the MDRS engine and its HTML sanitizer, the content security policy and response headers.
 - **Background work**: the newsletter queue consumer and the scheduled cleanups.
 
 Out of scope:
@@ -39,11 +39,11 @@ Out of scope:
 
 ### Known design boundaries
 
-- **Editorial content is a trusted-author channel.** Posts and legal pages are Markdown written by the site owner and rendered through an allow-list sanitiser. A sanitiser bypass, or a way for anyone else to write that content, is in scope.
+- **Editorial content is a trusted-author channel.** Posts and legal pages are Markdown written by the site owner and rendered through an allow-list sanitizer. A sanitizer bypass, or a way for anyone else to write that content, is in scope.
 - Same-origin enforcement accepts a request without an `Origin` header when it is a `GET` or `HEAD`, or when `Sec-Fetch-Site` is `same-origin`.
 
 ## What to expect
 
-Idstead is maintained by one person, so response times are best-effort: an acknowledgment within a few days, triage as soon as reasonably possible, and a fix prioritised by severity (authentication bypass, Row Level Security bypass and data exposure first). Please allow time for a fix before any public disclosure. There is no bug bounty, but valid reports are credited, with your permission, in the advisory and release notes.
+Idstead is maintained by one person, so response times are best-effort: an acknowledgment within a few days, triage as soon as reasonably possible, and a fix prioritized by severity (authentication bypass, Row Level Security bypass and data exposure first). Please allow time for a fix before any public disclosure. There is no bug bounty, but valid reports are credited, with your permission, in the advisory and release notes.
 
 The protections already in place are described in [Security model](docs/04-explanation/14-security-model.md).
