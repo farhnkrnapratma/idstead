@@ -198,6 +198,12 @@ describe('POST /api/internal/blog/views', () => {
         const response = await call({ postId: PUBLIC_ID });
         expect(response.status).toBe(500);
         expect(await code(response)).toBe('BLOG_VIEW_TRACKING_FAILED');
-        expect(await code(await call(null, { raw: '{' }))).toBe('BLOG_VIEW_TRACKING_FAILED');
+    });
+
+    test('rejects a malformed JSON body as a bad request', async () => {
+        const response = await call(null, { raw: '{' });
+        expect(response.status).toBe(400);
+        expect(await code(response)).toBe('INVALID_JSON_BODY');
+        expect(state.recorded).toEqual([]);
     });
 });
