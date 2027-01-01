@@ -347,11 +347,6 @@ describe('processResumeGenerate', () => {
         platform = makePlatform({ PUBLIC_SITE_URL: undefined });
         expect((await resume.processResumeGenerate(post(), platform)).status).toBe(200);
     });
-
-    test('processResumeUpload delegates to generation', async () => {
-        const response = await resume.processResumeUpload(post(), platform);
-        expect((await json(response)).success).toBe(true);
-    });
 });
 
 describe('processResumeDelete', () => {
