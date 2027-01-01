@@ -5,7 +5,11 @@
 import * as Sentry from '@sentry/cloudflare';
 import { dataStores } from '#lib/server/data.ts';
 import { notifyNewPost } from '#lib/server/subscriberBroadcast.ts';
-import { isNewsletterMessage, type NewsletterMessage } from '#lib/server/newsletterQueue.ts';
+import {
+    enqueueNewsletter,
+    isNewsletterMessage,
+    type NewsletterMessage
+} from '#lib/server/newsletterQueue.ts';
 import { cleanupBlogAssets } from '#lib/server/blogBannerStorage.ts';
 import { cleanupAssets } from '#lib/server/profileAssets.ts';
 import { refreshPostRenders } from '#lib/server/postRender.ts';
@@ -81,12 +85,21 @@ async function hourly(env: Env) {
     await service.maintenance.pruneLockoutFailures().catch(error => Sentry.captureException(error));
 }
 
+async function queueScheduledNewsletter(env: Env, postId: string) {
+    const queued = await enqueueNewsletter({ postId }).catch(error => {
+        Sentry.captureException(error);
+        return false;
+    });
+    if (!queued)
+        await notifyNewPost(dataStores({ env }).service.writers.newsletter, { env }, postId);
+}
+
 async function publishScheduled(env: Env) {
     const service = dataStores({ env }).service;
     const published = await service.adminPosts.posts.publishDue();
     if (!published.length) return;
     const results = await Promise.allSettled([
-        ...published.map(postId => notifyNewPost(service.writers.newsletter, { env }, postId)),
+        ...published.map(postId => queueScheduledNewsletter(env, postId)),
         refreshRenders(env)
     ]);
     results
