@@ -276,7 +276,7 @@ git-flow config sync
 
 ## Releases
 
-Versions follow ZeroVer: the major is always 0, versions are `0.y.z[-alpha|beta|rc.N]`, and there is never a `1.0.0`. The first release is `0.1.0-alpha.1`, then `-beta.N`, `-rc.N` and `0.1.0`. Each release raises exactly one number, and a release tag must fall on a later calendar day (Asia/Jakarta) than the previous one; hotfixes are exempt.
+Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) with any major version. Pre-releases are `X.Y.Z-(alpha|beta|rc).YYYYMMDD.N`: `YYYYMMDD` is the date of the tag in Asia/Jakarta, the same date as its `CHANGELOG.md` section, and `N` starts at 1 each day. Final releases are `X.Y.Z`. The first release is `0.1.0-alpha.YYYYMMDD.1`, then `-beta`, `-rc` and the final release. Each release takes exactly one step. Pre-releases may follow each other on the same day; a final release must fall on a later calendar day (Asia/Jakarta) than the previous release, and hotfixes are exempt.
 
 1. Collect user-facing changes under `## [Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md) ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/)) as they land on `develop`.
 2. On the release branch, move them under `## [<version>] - <YYYY-MM-DD>`, dated the day the tag is created.
