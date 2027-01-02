@@ -4,7 +4,7 @@
 
 This API is **not** part of `/v1` and has its own error shape.
 
-## Common behaviour
+## Common behavior
 
 - CORS `Access-Control-Allow-Origin: *`.
 - The same rate limit as the rest of `example.com/api/*`: 60 requests per 60 s per IP.

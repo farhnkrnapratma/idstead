@@ -1,6 +1,6 @@
 # Public write endpoints
 
-These endpoints are unversioned and first-party only. They are called by the site's own pages and are not part of the public API. Before a handler runs, the hook has already applied its `/api/*` behaviour: OPTIONS preflight, rate limiting, `no-store`, `noindex`, and the error envelope.
+These endpoints are unversioned and first-party only. They are called by the site's own pages and are not part of the public API. Before a handler runs, the hook has already applied its `/api/*` behavior: OPTIONS preflight, rate limiting, `no-store`, `noindex`, and the error envelope.
 
 ```mermaid
 sequenceDiagram

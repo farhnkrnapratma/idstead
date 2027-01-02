@@ -229,7 +229,7 @@ The writes run in the D1 data stores (`packages/data/src/d1/`), each as one `bat
 
 | Table | Contents |
 | --- | --- |
-| `db_oidc_subject` | One row: the instance's random `subject` (32 hex), the `sub` claim of every token. Kept by delete-all so connected apps still recognise the owner. |
+| `db_oidc_subject` | One row: the instance's random `subject` (32 hex), the `sub` claim of every token. Kept by delete-all so connected apps still recognize the owner. |
 | `db_oidc_clients` | Registered apps: public `client_id`, `name`, `redirect_uris` (JSON array, 1–10), `secret_hash` (SHA-256 of the client secret; `NULL` for public clients that use PKCE only). |
 | `db_oidc_grants` | Consent per client: random `public_id`, `scopes` (JSON array), `created_at`, `last_used_at`, `revoked_at`. A partial unique index allows one active grant per client. |
 | `db_oidc_codes` | Authorization codes by `code_hash`, with the grant, `redirect_uri`, `scopes`, `nonce`, the S256 `code_challenge`, `auth_time`, `expires_at` and `used_at`. Spending a code twice revokes its grant. |

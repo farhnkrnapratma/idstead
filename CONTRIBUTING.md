@@ -307,7 +307,7 @@ The docs follow one split by purpose. Each page has one purpose:
     bunx @mermaid-js/mermaid-cli@11 -i docs/04-explanation/02-web-request-pipeline.md -o /tmp/out.md
     ```
 
-- **API changes:** update `packages/lib/src/openapi.ts`, `apps/api/src/README.md` (served live at `GET /v1`) and `docs/03-reference/04-api-v1/` together. `tests/apiV1.test.ts`, `tests/apiV1Handlers.test.ts` and `tests/apiParams.test.ts` pin the behaviour.
+- **API changes:** update `packages/lib/src/openapi.ts`, `apps/api/src/README.md` (served live at `GET /v1`) and `docs/03-reference/04-api-v1/` together. `tests/apiV1.test.ts`, `tests/apiV1Handlers.test.ts` and `tests/apiParams.test.ts` pin the behavior.
 
 ## Before you push
 
@@ -327,7 +327,7 @@ bun run build
 - **Prefer Tailwind utilities** over hand-written CSS, and reuse the shared components.
 - **Never hardcode content** (name, bio, links, resume). It comes from the database.
 - **API changes:** breaking changes go under a new version (`/v2`). See [Writing docs](#writing-docs) for the files to update together.
-- **Docs:** when behaviour changes, update the matching page in `docs/`.
+- **Docs:** when behavior changes, update the matching page in `docs/`.
 
 ## Licensing
 

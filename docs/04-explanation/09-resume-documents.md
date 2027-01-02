@@ -12,7 +12,7 @@ sequenceDiagram
 
     B->>G: { force?: boolean }
     G->>DB: profile, experiences, education, skills, links, GitHub projects
-    G->>G: resumeSnapshot(): normalised content
+    G->>G: resumeSnapshot(): normalized content
     G->>DB: active db_documents row + its db_document_snapshots content
     G->>G: resumeVersionBump(previous, next)
     alt nothing changed and not forced

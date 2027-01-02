@@ -133,7 +133,7 @@ The manual re-send route (`POST /api/internal/admin/posts/notify`) answers `502 
 - `packages/lib/src/server/newsletterQueue.ts`, `subscriberBroadcast.ts`, `subscribers.ts`
 - `apps/jobs/src/index.ts`, `apps/jobs/wrangler.jsonc`
 - `packages/lib/src/server/newsletterQueue.ts`, `subscriberBroadcast.ts`, `subscribers.ts`, `unsubscribeRequest.ts`
-- `packages/data/src/subscribers.ts` (`SubscriberRepository`, `NewsletterStore`) and its adapter `packages/data/src/d1/subscribers.ts`, the only code that queries `db_subscribers`; `tests/contracts/subscriberRepository.contract.ts` pins their behaviour
+- `packages/data/src/subscribers.ts` (`SubscriberRepository`, `NewsletterStore`) and its adapter `packages/data/src/d1/subscribers.ts`, the only code that queries `db_subscribers`; `tests/contracts/subscriberRepository.contract.ts` pins their behavior
 - `apps/web/src/routes/api/internal/subscribe/**`, `subscribe/confirm`, `unsubscribe`
 - `apps/admin/src/routes/api/internal/admin/posts/{+server.ts,notify/+server.ts}`
 
