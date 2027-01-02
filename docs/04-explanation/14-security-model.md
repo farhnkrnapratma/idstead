@@ -7,7 +7,7 @@ This page describes how the system protects itself. To report a vulnerability, s
 | Surface | Who calls it | Guard |
 | --- | --- | --- |
 | `api.example.com/v1` | anyone | read-only (`GET`/`HEAD`/`OPTIONS`), public repositories only, rate limit |
-| `example.com` pages, `/.well-known`, `/api/ard` | anyone | anon client for reads; ARD index read with service-role; rate limit on `/api/*` |
+| `example.com` pages, `/.well-known`, `/api/ard` | anyone | `public` stores for reads; the ARD index read from the `service` stores; rate limit on `/api/*` |
 | `example.com/api/internal/**` | the site's own pages | same-origin, Turnstile on anything that sends mail or stores text, rate limit |
 | `admin.example.com` pages | the admin | Cloudflare Access in front of the host, then the Access token checked in the hooks |
 | `admin.example.com/api/internal/**` | the admin UI | same-origin + `verifyAdminRequest()` (Access token) |

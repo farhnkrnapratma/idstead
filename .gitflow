@@ -10,6 +10,7 @@
 	prefix = hotfix/
 	autoUpdate = false
 	tag = true
+	tagprefix = v
 	worktree = false
 [gitflow "branch.support"]
 	type = topic
@@ -63,4 +64,11 @@
 	prefix = release/
 	autoUpdate = false
 	tag = true
+	tagprefix = v
 	worktree = false
+[gitflow "release.finish"]
+	sign = true
+	message = chore(release): %s
+[gitflow "hotfix.finish"]
+	sign = true
+	message = hotfix: %s

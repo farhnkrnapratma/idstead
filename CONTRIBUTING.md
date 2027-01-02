@@ -13,6 +13,7 @@ This guide is for people who change Idstead itself: set it up locally, run the c
 - [Tooling](#tooling)
 - [Branches](#branches)
 - [Commits](#commits)
+- [Releases](#releases)
 - [Writing docs](#writing-docs)
 - [Before you push](#before-you-push)
 - [Rules of thumb](#rules-of-thumb)
@@ -249,10 +250,11 @@ Biome enforces these import boundaries: the GritQL plugins in `tooling/biome/` (
 
 ## Branches
 
-This repo uses [git-flow-next](https://git-flow.sh/) with the classic preset. The config lives in `.git/config`. On a fresh clone, run:
+This repo uses [git-flow-next](https://git-flow.sh/) with the classic preset. The shared settings (tag prefix `v`, signed tags and tag messages) are in `.gitflow`. On a fresh clone, run:
 
 ```sh
 git-flow init --preset=classic --defaults --main main
+git-flow config sync
 ```
 
 | Branch | From | Merges into | Notes |
@@ -271,6 +273,18 @@ git-flow init --preset=classic --defaults --main main
     ```sh
     printf '%s' "docs: add v1 API reference" | bunx commitlint
     ```
+
+## Releases
+
+Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) with any major version. Pre-releases are `X.Y.Z-(alpha|beta|rc).YYYYMMDD.N`: `YYYYMMDD` is the date of the tag in Asia/Jakarta, the same date as its `CHANGELOG.md` section, and `N` starts at 1 each day. Final releases are `X.Y.Z`. The first release is `0.1.0-alpha.YYYYMMDD.1`, then `-beta`, `-rc` and the final release. Each release takes exactly one step. Pre-releases may follow each other on the same day; a final release must fall on a later calendar day (Asia/Jakarta) than the previous release, and hotfixes are exempt.
+
+1. Collect user-facing changes under `## [Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md) ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/)) as they land on `develop`.
+2. On the release branch, move them under `## [<version>] - <YYYY-MM-DD>`, dated the day the tag is created. If the release moves to another day, change the date in the version and in the section first.
+3. On the day of the release, run `bun tooling/release-gate.ts --preflight v<version>` on the release branch just before merging it into `main`. It checks the version step, the date against today in Asia/Jakarta and the changelog section, without a tag.
+4. Tag `main` right after the merge with an annotated, GPG-signed tag: `git-flow release finish` and `git-flow hotfix finish` sign it and write the message from `.gitflow` (`chore(release): <version>` or `hotfix: <version>`). By hand: `git tag -s v<version> -m "chore(release): <version>"`.
+5. Push the tag. CircleCI's `release-gate` job checks the signature against [`KEYS`](KEYS), the version step, the date and the changelog section, then `github-release` publishes that section as the GitHub release.
+
+`main` deploys on push, before the gate checks the tag, so the preflight is the last check before the deploy. Merge and tag on the same Asia/Jakarta day. A hotfix is exempt from the date rule only when the tag message starts with `hotfix:` and the tagged commit's message contains `hotfix/<name>`: when a hotfix pull request is squash-merged, keep `hotfix/<name>` in the squash commit body.
 
 ## Writing docs
 
@@ -293,7 +307,7 @@ The docs follow one split by purpose. Each page has one purpose:
     bunx @mermaid-js/mermaid-cli@11 -i docs/04-explanation/02-web-request-pipeline.md -o /tmp/out.md
     ```
 
-- **API changes:** update `packages/lib/src/openapi.ts`, `apps/api/src/README.md` (served live at `GET /v1`) and `docs/03-reference/04-api-v1/` together. `tests/apiV1.test.ts`, `tests/apiV1Handlers.test.ts` and `tests/apiParams.test.ts` pin the behaviour.
+- **API changes:** update `packages/lib/src/openapi.ts`, `apps/api/src/README.md` (served live at `GET /v1`) and `docs/03-reference/04-api-v1/` together. `tests/apiV1.test.ts`, `tests/apiV1Handlers.test.ts` and `tests/apiParams.test.ts` pin the behavior.
 
 ## Before you push
 
@@ -313,7 +327,7 @@ bun run build
 - **Prefer Tailwind utilities** over hand-written CSS, and reuse the shared components.
 - **Never hardcode content** (name, bio, links, resume). It comes from the database.
 - **API changes:** breaking changes go under a new version (`/v2`). See [Writing docs](#writing-docs) for the files to update together.
-- **Docs:** when behaviour changes, update the matching page in `docs/`.
+- **Docs:** when behavior changes, update the matching page in `docs/`.
 
 ## Licensing
 

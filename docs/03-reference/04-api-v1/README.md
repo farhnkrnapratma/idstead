@@ -37,7 +37,7 @@ curl https://api.example.com/v1/blog
 
 Outside `/v1`, `GET /` redirects 301 to `/v1`, and `GET /robots.txt` returns `User-agent: * / Allow: /`.
 
-## Behaviour on every response
+## Behavior on every response
 
 **Methods**
 
